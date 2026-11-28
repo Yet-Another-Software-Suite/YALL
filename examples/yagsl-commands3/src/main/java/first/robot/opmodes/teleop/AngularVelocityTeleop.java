@@ -1,31 +1,24 @@
-package frc.robot.opmodes.teleop;
+package first.robot.opmodes.teleop;
 
-import static org.wpilib.units.Units.Radians;
-
-import frc.robot.Robot;
+import first.robot.Robot;
 import org.wpilib.command3.Command;
 import org.wpilib.command3.button.CommandXboxController;
 import org.wpilib.command3.button.RobotModeTriggers;
-import org.wpilib.driverstation.Alliance;
-import org.wpilib.driverstation.MatchState;
 import org.wpilib.driverstation.XboxController;
-import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.opmode.OpMode;
 import org.wpilib.opmode.Teleop;
 import yams.commands3.swerve.SwerveInputStream;
 
 /**
- * Field relative drive where the right stick points the way the robot should face (up faces away from the driver station). With the stick centered the robot holds its heading.
+ * Field relative drive where the right stick X spins the robot (right spins clockwise).
  *
  * <p>The left stick translates in every teleop opmode. See {@link DriverButtons} for the buttons they share.
  */
-@Teleop(name = "Heading Control")
-public class HeadingTeleop implements OpMode
+@Teleop(name = "Angular Velocity Control")
+public class AngularVelocityTeleop implements OpMode
 {
 
-  private static final double         HEADING_STICK_DEADBAND = 0.5;
-
-  private final CommandXboxController driverXbox             = new CommandXboxController(0);
+  private final CommandXboxController driverXbox = new CommandXboxController(0);
   private final SwerveInputStream     driveStream;
 
   /**
@@ -34,16 +27,15 @@ public class HeadingTeleop implements OpMode
    *
    * @param robot The robot instance to control.
    */
-  public HeadingTeleop(Robot robot)
+  public AngularVelocityTeleop(Robot robot)
   {
     XboxController hid = driverXbox.getController();
     driveStream = SwerveInputStream.of(robot.swerve.getDrive(), () -> -hid.getLeftY(), () -> -hid.getLeftX())
+        .withControllerRotationAxis(() -> -hid.getRightX())
         .withDeadband(0.05)
         .withScaleTranslation(DriverButtons.NORMAL_SPEED_SCALE)
         .withScaleRotation(DriverButtons.NORMAL_SPEED_SCALE)
-        .withAllianceRelativeControl()
-        .withControllerHeadingAxis(() -> -hid.getRightX(), () -> -hid.getRightY())
-        .withHeadingControl(() -> true);
+        .withAllianceRelativeControl();
 
     Command driveCommand = robot.swerve.run(coroutine -> {
       while (true)
@@ -51,14 +43,9 @@ public class HeadingTeleop implements OpMode
         robot.swerve.drive(driveStream.get());
         coroutine.yield();
       }
-    }).named("Drive Heading");
+    }).named("Drive Angular Velocity");
 
     RobotModeTriggers.teleop().whileTrue(driveCommand);
     DriverButtons.bind(robot, driverXbox, driveStream);
-  }
-
-  private static boolean isRedAlliance()
-  {
-    return MatchState.getAlliance().orElse(Alliance.BLUE) == Alliance.RED;
   }
 }
