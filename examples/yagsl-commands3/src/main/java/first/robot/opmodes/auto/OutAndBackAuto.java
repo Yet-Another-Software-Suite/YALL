@@ -1,9 +1,9 @@
-package frc.robot.opmodes.auto;
+package first.robot.opmodes.auto;
 
 import static org.wpilib.units.Units.Degrees;
 import static org.wpilib.units.Units.Meters;
 
-import frc.robot.Robot;
+import first.robot.Robot;
 import java.util.List;
 import org.wpilib.command3.button.RobotModeTriggers;
 import org.wpilib.math.geometry.Rotation2d;

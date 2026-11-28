@@ -1,6 +1,6 @@
-package frc.robot.opmodes.teleop;
+package first.robot.opmodes.teleop;
 
-import frc.robot.Robot;
+import first.robot.Robot;
 import org.wpilib.command3.Command;
 import org.wpilib.command3.button.CommandXboxController;
 import org.wpilib.command3.button.RobotModeTriggers;
@@ -10,15 +10,17 @@ import org.wpilib.opmode.Teleop;
 import yams.commands3.swerve.SwerveInputStream;
 
 /**
- * Field relative drive where the right stick X spins the robot (right spins clockwise).
+ * Slow (30% speed), robot relative drive where the right stick X spins the robot. For demos and driving around people: the left stick moves the robot the way it is facing, not relative to the field.
  *
  * <p>The left stick translates in every teleop opmode. See {@link DriverButtons} for the buttons they share.
  */
-@Teleop(name = "Angular Velocity Control")
-public class AngularVelocityTeleop implements OpMode
+@Teleop(name = "Demo Mode")
+public class DemoModeTeleop implements OpMode
 {
 
-  private final CommandXboxController driverXbox = new CommandXboxController(0);
+  private static final double         DEMO_SPEED_SCALE = 0.3;
+
+  private final CommandXboxController driverXbox       = new CommandXboxController(0);
   private final SwerveInputStream     driveStream;
 
   /**
@@ -27,15 +29,15 @@ public class AngularVelocityTeleop implements OpMode
    *
    * @param robot The robot instance to control.
    */
-  public AngularVelocityTeleop(Robot robot)
+  public DemoModeTeleop(Robot robot)
   {
     XboxController hid = driverXbox.getController();
     driveStream = SwerveInputStream.of(robot.swerve.getDrive(), () -> -hid.getLeftY(), () -> -hid.getLeftX())
         .withControllerRotationAxis(() -> -hid.getRightX())
         .withDeadband(0.05)
-        .withScaleTranslation(DriverButtons.NORMAL_SPEED_SCALE)
-        .withScaleRotation(DriverButtons.NORMAL_SPEED_SCALE)
-        .withAllianceRelativeControl();
+        .withRobotRelative()
+        .withScaleTranslation(DEMO_SPEED_SCALE)
+        .withScaleRotation(DEMO_SPEED_SCALE);
 
     Command driveCommand = robot.swerve.run(coroutine -> {
       while (true)
@@ -43,9 +45,9 @@ public class AngularVelocityTeleop implements OpMode
         robot.swerve.drive(driveStream.get());
         coroutine.yield();
       }
-    }).named("Drive Angular Velocity");
+    }).named("Drive Demo Mode");
 
     RobotModeTriggers.teleop().whileTrue(driveCommand);
-    DriverButtons.bind(robot, driverXbox, driveStream);
+    DriverButtons.bind(robot, driverXbox);
   }
 }

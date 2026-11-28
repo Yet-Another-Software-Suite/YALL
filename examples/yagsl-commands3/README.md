@@ -27,7 +27,7 @@ agree with where the simulated robot is.
 ## How the cameras correct the pose
 
 The cameras live in the swerve drive,
-[`SwerveDriveMechanism`](src/main/java/frc/robot/mechanisms/SwerveDriveMechanism.java), in a YALL `VisionSystem`.
+[`SwerveDriveMechanism`](src/main/java/first/robot/mechanisms/SwerveDriveMechanism.java), in a YALL `VisionSystem`.
 Commands v3 mechanisms have no `periodic()` of their own, so `Robot.robotPeriodic()` calls the mechanism's before
 running the scheduler. It updates the drive's odometry, then the cameras:
 
@@ -78,13 +78,13 @@ YALL builds from this repository's source.
 ## Project layout
 
 ```
-src/main/java/frc/robot/
+src/main/java/first/robot/
   Robot.java                               # updates the swerve drive and its cameras, then runs the scheduler
   mechanisms/SwerveDriveMechanism.java     # the YAGSL swerve drive and its two YALL cameras
   opmodes/teleop/                          # teleop opmodes and driver buttons
   opmodes/auto/                            # autonomous opmodes
 src/main/deploy/swerve/                    # YAGSL's swerve JSON configuration
-src/test/java/frc/robot/RobotTest.java     # simulation smoke test
+src/test/java/first/robot/RobotTest.java   # simulation smoke test
 ```
 
 ## Links

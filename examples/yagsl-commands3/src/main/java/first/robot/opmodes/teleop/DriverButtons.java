@@ -1,8 +1,8 @@
-package frc.robot.opmodes.teleop;
+package first.robot.opmodes.teleop;
 
 import static org.wpilib.units.Units.Meters;
 
-import frc.robot.Robot;
+import first.robot.Robot;
 import org.wpilib.command3.Command;
 import org.wpilib.command3.button.CommandXboxController;
 import org.wpilib.math.geometry.Pose2d;

@@ -2,12 +2,12 @@
 // Open Source Software; you can modify and/or share it under the terms of
 // the WPILib BSD license file in the root directory of this project.
 
-package frc.robot;
+package first.robot;
 
 import static org.wpilib.units.Units.MilliOhms;
 import static org.wpilib.units.Units.Volts;
 
-import frc.robot.mechanisms.SwerveDriveMechanism;
+import first.robot.mechanisms.SwerveDriveMechanism;
 import org.wpilib.command3.Scheduler;
 import org.wpilib.driverstation.internal.DriverStationBackend;
 import org.wpilib.framework.OpModeRobot;
@@ -16,7 +16,7 @@ import org.wpilib.system.DataLogManager;
 import yams.core.motorcontrollers.simulation.BatterySim;
 
 /**
- * Holds the robot's mechanisms shared by the opmodes in {@code frc.robot.opmodes}.
+ * Holds the robot's mechanisms shared by the opmodes in {@code first.robot.opmodes}.
  * {@link OpModeRobot} finds the {@code @Teleop} and {@code @Autonomous} opmodes in this package (and its subpackages)
  * and constructs the one selected on the driver station.
  */
