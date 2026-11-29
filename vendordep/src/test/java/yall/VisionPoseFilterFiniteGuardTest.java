@@ -14,7 +14,7 @@ class VisionPoseFilterFiniteGuardTest {
 
   @Test
   void rejectsNonFinitePoseCoordinatesAndTimestamps() {
-    VisionPoseFilter filter = VisionPoseFilter.defaults();
+    VisionPoseFilter filter = new VisionPoseFilter();
     var nanPose =
         VisionPoseEstimate.unfiltered(
             "cam",
