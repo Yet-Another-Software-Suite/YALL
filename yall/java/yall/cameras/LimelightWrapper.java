@@ -101,7 +101,8 @@ public class LimelightWrapper extends VisionCamera {
   }
 
   private VisionFrame toFrame(LimelightResults results) {
-    double latencyMillis = results.captureLatencyMillis + results.targetingLatencyMillis;
+    double rawLatency = results.captureLatencyMillis + results.targetingLatencyMillis;
+    double latencyMillis = (Double.isFinite(rawLatency) && rawLatency >= 0.0) ? rawLatency : 0.0;
     double timestamp = results.receiveTimestampSeconds - latencyMillis / 1000.0;
     var targets = new ArrayList<VisionTarget>();
     // A Limelight target's tx is positive right of the crosshair, as PhotonVision's yaw is, so it
@@ -229,6 +230,7 @@ public class LimelightWrapper extends VisionCamera {
   public void setRobotToCameraAndOrientation(
       Transform3d robotToCamera, Rotation3d orientation, AngularVelocity yawRate) {
     if (!isSimulated()) {
+      cacheRobotToCamera(robotToCamera);
       limelight.setCameraPose_RobotSpaceOverride(
           new Pose3d(robotToCamera.getTranslation(), robotToCamera.getRotation()), false);
       setRobotOrientation(orientation, yawRate);
