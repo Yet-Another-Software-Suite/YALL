@@ -698,6 +698,15 @@ public class VisionPoseFilter {
       double yawRateDegreesPerSecond,
       double averageTagAreaPercent) {
     var pose = estimate.pose();
+    if (!Double.isFinite(estimate.timestampSeconds())
+        || !Double.isFinite(pose.getX())
+        || !Double.isFinite(pose.getY())
+        || !Double.isFinite(pose.getZ())
+        || !Double.isFinite(pose.getRotation().getX())
+        || !Double.isFinite(pose.getRotation().getY())
+        || !Double.isFinite(pose.getRotation().getZ())) {
+      return Optional.of("non-finite pose");
+    }
     int tags = estimate.tagCount();
     boolean preEnable = isPreEnableAlignmentActive();
     if (tags == 0) {

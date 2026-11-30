@@ -153,6 +153,11 @@ public abstract class VisionCamera implements AutoCloseable {
    */
   protected void applyRobotToCamera(Transform3d robotToCamera) {}
 
+  /** Updates the cached robot-to-camera transform without re-sending it to hardware. */
+  protected void cacheRobotToCamera(Transform3d robotToCamera) {
+    this.robotToCamera = robotToCamera;
+  }
+
   /**
    * The vendor's camera object, for settings YALL doesn't cover. Each wrapper narrows the return
    * type to its vendor's class.
