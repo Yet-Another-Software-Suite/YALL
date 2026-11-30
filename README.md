@@ -1,4 +1,5 @@
 # Yet Another Localization Library (YALL)
+[![CI](https://github.com/Yet-Another-Software-Suite/YALL/actions/workflows/ci.yml/badge.svg)](https://github.com/Yet-Another-Software-Suite/YALL/actions/workflows/ci.yml) [![Release](https://github.com/Yet-Another-Software-Suite/YALL/actions/workflows/update.yml/badge.svg)](https://github.com/Yet-Another-Software-Suite/YALL/actions/workflows/update.yml)
 
 YALL gives PhotonVision, Limelight and Synapse cameras, and QuestNav headsets, one Java API for FRC
 robots. A camera object returns real results on the robot and simulated results in simulation, so
