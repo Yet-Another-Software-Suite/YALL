@@ -57,6 +57,8 @@ class QuestNavWrapperTest {
   private static final Pose2d REAL_START = new Pose2d(3.5, 2.5, Rotation2d.fromDegrees(40));
   private static final Pose2d FAILED_RESET_START = new Pose2d(4, 3, Rotation2d.fromDegrees(50));
   private static final Pose2d OLD_RESPONSE_START = new Pose2d(4.5, 3.5, Rotation2d.fromDegrees(60));
+  private static final Pose2d PRE_RESPONSE_START = new Pose2d(5, 4, Rotation2d.fromDegrees(70));
+  private static final Pose2d RESTART_PENDING_START = new Pose2d(5.5, 4.5, Rotation2d.fromDegrees(80));
 
   private static int simCount;
 
@@ -248,6 +250,12 @@ class QuestNavWrapperTest {
             false);
     assertEquals("tilted", filter.checkWithoutTags(tilted, FIELD, now).orElseThrow());
 
+    var notFinite =
+        VisionPoseEstimate.unfiltered(
+            "q", new Pose3d(Double.NaN, 2, 0, Rotation3d.ZERO), now, List.of(), Double.NaN,
+            Double.NaN, false);
+    assertEquals("non-finite pose", filter.checkWithoutTags(notFinite, FIELD, now).orElseThrow());
+
     filter.withCustomCheck("left half", e -> e.pose().getX() < 2);
     assertEquals("left half", filter.checkWithoutTags(onField, FIELD, now).orElseThrow());
   }
@@ -417,6 +425,58 @@ class QuestNavWrapperTest {
       assertTrue(quest.isPoseSet());
       assertPoseNear(FAILED_RESET_START, quest.getEstimatedPose().orElseThrow().pose2d());
     }
+  }
+
+  @Test
+  void aFrameFromBeforeTheConfirmationIsRejectedEvenWhenReadWithIt() {
+    try (var headset = new FakeHeadset()) {
+      quest = new QuestNavWrapper(new QuestNav(), config().withSimulation(false));
+      quest.setRobotPose(PRE_RESPONSE_START);
+      int id = headset.lastResetId();
+
+      // A frame from before the reset, then the confirmation, both read in the same update. The
+      // frame's timestamp and the response's come from the same clock, so the frame is older.
+      headset.sendFrame(new Pose3d(1, 1, 0.4, Rotation3d.ZERO), true);
+      SimHooks.stepTiming(0.02);
+      headset.respond(id, true);
+      step();
+      assertTrue(quest.isPoseSet());
+      assertTrue(quest.getEstimatedPose().isEmpty());
+      assertEquals("pose reset pending", quest.getLastRejectionReason());
+
+      // The next frame is from after the reset.
+      headset.sendFrame(new Pose3d(PRE_RESPONSE_START).transformBy(ROBOT_TO_QUEST), true);
+      step();
+      assertPoseNear(PRE_RESPONSE_START, quest.getEstimatedPose().orElseThrow().pose2d());
+    }
+  }
+
+  @Test
+  void anAppRestartClearsAPendingReset() {
+    try (var headset = new FakeHeadset()) {
+      quest = new QuestNavWrapper(new QuestNav(), config().withSimulation(false));
+      // Two frames, so the restarted app's first frame count is lower than the last one read.
+      headset.sendFrame(new Pose3d(1, 1, 0.4, Rotation3d.ZERO), true);
+      step();
+      headset.sendFrame(new Pose3d(1, 1, 0.4, Rotation3d.ZERO), true);
+      step();
+      quest.setRobotPose(RESTART_PENDING_START);
+      headset.lastResetId();
+
+      // The app restarts before it answers the reset, so no answer will come.
+      headset.restartApp();
+      headset.sendFrame(new Pose3d(1, 1, 0.4, Rotation3d.ZERO), true);
+      step();
+      assertEquals("pose not set", quest.getLastRejectionReason());
+      assertFalse(quest.isPoseSet());
+    }
+  }
+
+  @Test
+  void nullsAreRefused() {
+    assertThrows(NullPointerException.class, () -> new QuestNavWrapper(null, config()));
+    quest = new QuestNavWrapper(new QuestNav(), config().withSimulation(newSim()));
+    assertThrows(NullPointerException.class, () -> quest.setRobotPose((Pose3d) null));
   }
 
   @Test

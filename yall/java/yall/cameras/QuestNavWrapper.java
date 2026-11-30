@@ -10,6 +10,7 @@ import gg.questnav.questnav.protos.wpilib.CommandProto;
 import gg.questnav.questnav.protos.wpilib.CommandResponseProto;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import org.wpilib.fields.Field;
 import org.wpilib.framework.RobotBase;
@@ -97,8 +98,15 @@ public class QuestNavWrapper extends VisionCamera {
   private final ProtobufSubscriber<Commands.ProtobufQuestNavCommand> requestSubscriber;
   private final ProtobufSubscriber<Commands.ProtobufQuestNavCommandResponse> responseSubscriber;
 
-  // QuestNav's recommended standard deviations: 2 cm, 2 cm and 2 degrees.
-  private Matrix<N3, N1> stdDevs = VecBuilder.fill(0.02, 0.02, 0.035);
+  /** QuestNav's recommended standard deviation of x and y, in meters (2 cm). */
+  private static final double DEFAULT_XY_STD_DEV_METERS = 0.02;
+
+  /** QuestNav's recommended standard deviation of the heading, in radians (about 2 degrees). */
+  private static final double DEFAULT_HEADING_STD_DEV_RADIANS = 0.035;
+
+  private Matrix<N3, N1> stdDevs =
+      VecBuilder.fill(
+          DEFAULT_XY_STD_DEV_METERS, DEFAULT_XY_STD_DEV_METERS, DEFAULT_HEADING_STD_DEV_RADIANS);
 
   /** Whether the headset's poses are on the field. */
   private boolean poseSet;
@@ -132,6 +140,8 @@ public class QuestNavWrapper extends VisionCamera {
    *     robot.
    */
   public QuestNavWrapper(QuestNav questNav, VisionCameraConfig config) {
+    // Checked before the camera's shared parts are set up, so a null leaves nothing half made.
+    Objects.requireNonNull(questNav, "questNav");
     super(NAME, config, null);
     this.questNav = questNav;
     config
@@ -201,13 +211,14 @@ public class QuestNavWrapper extends VisionCamera {
    * @param robotPose The robot's pose on the field.
    */
   public void setRobotPose(Pose3d robotPose) {
+    Objects.requireNonNull(robotPose, "robotPose");
     var questPose = robotPose.transformBy(getRobotToCamera());
     if (sim != null) {
       // The tracking origin that makes the headset report questPose where it is now.
       var originToQuest = new Transform3d(questPose.getTranslation(), questPose.getRotation());
       simTrackingOrigin = trueQuestPose().transformBy(originToQuest.inverse());
       poseSet = true;
-      poseSetSinceSeconds = Timer.getTimestamp();
+      poseSetSinceSeconds = Timer.getMonotonicTimestamp();
       pendingResetId = -1;
     } else {
       questNav.setPose(questPose);
@@ -271,8 +282,10 @@ public class QuestNavWrapper extends VisionCamera {
     for (PoseFrame frame : questNav.getAllUnreadPoseFrames()) {
       // The frame count starts again at 0 when the QuestNav app restarts, and so does its tracking,
       // so its poses are no longer on the field.
+      // A reset that was waiting for a response won't get one from the restarted app.
       if (frame.frameCount() < lastFrameCount) {
         poseSet = false;
+        pendingResetId = -1;
       }
       lastFrameCount = frame.frameCount();
       frames.add(toFrame(frame.questPose3d(), frame.dataTimestamp(), frame.isTracking()));
@@ -311,7 +324,7 @@ public class QuestNavWrapper extends VisionCamera {
   }
 
   private List<VisionFrame> readSimulatedFrames() {
-    double now = Timer.getTimestamp();
+    double now = Timer.getMonotonicTimestamp();
     var questPose = trueQuestPose();
     if (simTrackingOrigin == null) {
       simTrackingOrigin = questPose;
@@ -328,7 +341,7 @@ public class QuestNavWrapper extends VisionCamera {
   }
 
   private VisionFrame toFrame(Pose3d questPose, double timestamp, boolean tracking) {
-    double latencyMillis = Math.max(0.0, (Timer.getTimestamp() - timestamp) * 1000.0);
+    double latencyMillis = Math.max(0.0, (Timer.getMonotonicTimestamp() - timestamp) * 1000.0);
     var result = new VisionResult(name, timestamp, latencyMillis, List.of());
     var estimate =
         VisionPoseEstimate.unfiltered(
