@@ -92,6 +92,8 @@ loadScripts(document, 'script');</script>
 <li><a href="#recordYawRate(double,double)" tabindex="0">recordYawRate(double, double)</a></li>
 <li><a href="#withStdDevScale(double)" tabindex="0">withStdDevScale(double)</a></li>
 <li><a href="#withStdDevScale(java.util.function.DoubleSupplier)" tabindex="0">withStdDevScale(DoubleSupplier)</a></li>
+<li><a href="#withStdDevCalculator(java.util.function.Function)" tabindex="0">withStdDevCalculator(Function)</a></li>
+<li><a href="#applySuggestedBaseStdDevs(yall.filter.PoseFilterStats,long,org.wpilib.math.linalg.Matrix,org.wpilib.math.linalg.Matrix)" tabindex="0">applySuggestedBaseStdDevs(PoseFilterStats, long, Matrix, Matrix)</a></li>
 <li><a href="#withHighTagCountBoost(java.lang.Integer,java.lang.Double)" tabindex="0">withHighTagCountBoost(Integer, Double)</a></li>
 <li><a href="#withPreEnableAlignment(java.util.function.BooleanSupplier,java.lang.Integer,org.wpilib.units.measure.Angle)" tabindex="0">withPreEnableAlignment(BooleanSupplier, Integer, Angle)</a></li>
 <li><a href="#getMinSingleTagArea()" tabindex="0">getMinSingleTagArea()</a></li>
@@ -201,189 +203,206 @@ the rejection reason and the name its rejections are counted under in <a href="P
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Computes the standard deviations for an estimate.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#check(yall.results.VisionPoseEstimate,org.wpilib.fields.Field,double,double)" class="member-name-link">check</a><wbr>(<a href="../results/VisionPoseEstimate.html" title="class in yall.results">VisionPoseEstimate</a>&nbsp;estimate,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#applySuggestedBaseStdDevs(yall.filter.PoseFilterStats,long,org.wpilib.math.linalg.Matrix,org.wpilib.math.linalg.Matrix)" class="member-name-link">applySuggestedBaseStdDevs</a><wbr>(<a href="PoseFilterStats.html" title="class in yall.filter">PoseFilterStats</a>&nbsp;stats,
+ long&nbsp;minSamples,
+ <a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/linalg/Matrix.html" title="class or interface in org.wpilib.math.linalg" class="external-link">Matrix</a>&lt;<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/numbers/N3.html" title="class or interface in org.wpilib.math.numbers" class="external-link">N3</a>,<wbr><a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/numbers/N1.html" title="class or interface in org.wpilib.math.numbers" class="external-link">N1</a>&gt;&nbsp;minBase,
+ <a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/linalg/Matrix.html" title="class or interface in org.wpilib.math.linalg" class="external-link">Matrix</a>&lt;<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/numbers/N3.html" title="class or interface in org.wpilib.math.numbers" class="external-link">N3</a>,<wbr><a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/numbers/N1.html" title="class or interface in org.wpilib.math.numbers" class="external-link">N1</a>&gt;&nbsp;maxBase)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Applies <a href="PoseFilterStats.html#getSuggestedBaseStdDevs(double)"><code>PoseFilterStats.getSuggestedBaseStdDevs(double)</code></a> as the multi-tag base standard
+deviations once at least <code>minSamples</code> accepted poses have been collected, clamping each
+axis into <code>[minBase, maxBase]</code> so noisy calibration runs cannot produce extreme weights.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#check(yall.results.VisionPoseEstimate,org.wpilib.fields.Field,double,double)" class="member-name-link">check</a><wbr>(<a href="../results/VisionPoseEstimate.html" title="class in yall.results">VisionPoseEstimate</a>&nbsp;estimate,
  <a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.gamefields/org/wpilib/fields/Field.html" title="class or interface in org.wpilib.fields" class="external-link">Field</a>&nbsp;field,
  double&nbsp;nowSeconds,
  double&nbsp;yawRateDegreesPerSecond)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Checks an estimate.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#check(yall.results.VisionPoseEstimate,org.wpilib.fields.Field,double,double,double)" class="member-name-link">check</a><wbr>(<a href="../results/VisionPoseEstimate.html" title="class in yall.results">VisionPoseEstimate</a>&nbsp;estimate,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#check(yall.results.VisionPoseEstimate,org.wpilib.fields.Field,double,double,double)" class="member-name-link">check</a><wbr>(<a href="../results/VisionPoseEstimate.html" title="class in yall.results">VisionPoseEstimate</a>&nbsp;estimate,
  <a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.gamefields/org/wpilib/fields/Field.html" title="class or interface in org.wpilib.fields" class="external-link">Field</a>&nbsp;field,
  double&nbsp;nowSeconds,
  double&nbsp;yawRateDegreesPerSecond,
  double&nbsp;averageTagAreaPercent)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Checks an estimate with optional average AprilTag image area.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;<a href="../results/VisionPoseEstimate.html" title="class in yall.results">VisionPoseEstimate</a>&gt;&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCustomChecks()" class="member-name-link">getCustomChecks</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;<a href="../results/VisionPoseEstimate.html" title="class in yall.results">VisionPoseEstimate</a>&gt;&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCustomChecks()" class="member-name-link">getCustomChecks</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The custom checks, by name.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDistanceDivisor()" class="member-name-link">getDistanceDivisor</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDistanceDivisor()" class="member-name-link">getDistanceDivisor</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The divisor for the squared tag distance in the standard deviation formula.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Distance.html" title="class or interface in org.wpilib.units.measure" class="external-link">Distance</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getFieldBoundsMargin()" class="member-name-link">getFieldBoundsMargin</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Distance.html" title="class or interface in org.wpilib.units.measure" class="external-link">Distance</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getFieldBoundsMargin()" class="member-name-link">getFieldBoundsMargin</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The field bounds margin.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getHighTagCountBoostMinTags()" class="member-name-link">getHighTagCountBoostMinTags</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getHighTagCountBoostMinTags()" class="member-name-link">getHighTagCountBoostMinTags</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The minimum tag count required to trigger the high-tag-count trust boost.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Time.html" title="class or interface in org.wpilib.units.measure" class="external-link">Time</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMaxAge()" class="member-name-link">getMaxAge</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Time.html" title="class or interface in org.wpilib.units.measure" class="external-link">Time</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMaxAge()" class="member-name-link">getMaxAge</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The oldest accepted image.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Double.html" title="class or interface in java.lang" class="external-link">Double</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMaxAmbiguity()" class="member-name-link">getMaxAmbiguity</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Double.html" title="class or interface in java.lang" class="external-link">Double</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMaxAmbiguity()" class="member-name-link">getMaxAmbiguity</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The largest accepted single-tag ambiguity.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Distance.html" title="class or interface in org.wpilib.units.measure" class="external-link">Distance</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMaxDistanceFromPose()" class="member-name-link">getMaxDistanceFromPose</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Distance.html" title="class or interface in org.wpilib.units.measure" class="external-link">Distance</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMaxDistanceFromPose()" class="member-name-link">getMaxDistanceFromPose</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The largest accepted distance from the current pose.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Distance.html" title="class or interface in org.wpilib.units.measure" class="external-link">Distance</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMaxHeightError()" class="member-name-link">getMaxHeightError</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Distance.html" title="class or interface in org.wpilib.units.measure" class="external-link">Distance</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMaxHeightError()" class="member-name-link">getMaxHeightError</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The largest accepted height error.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Distance.html" title="class or interface in org.wpilib.units.measure" class="external-link">Distance</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMaxMultiTagDistance()" class="member-name-link">getMaxMultiTagDistance</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Distance.html" title="class or interface in org.wpilib.units.measure" class="external-link">Distance</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMaxMultiTagDistance()" class="member-name-link">getMaxMultiTagDistance</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The largest accepted average tag distance for a multi-tag estimate.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Distance.html" title="class or interface in org.wpilib.units.measure" class="external-link">Distance</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMaxSingleTagDistance()" class="member-name-link">getMaxSingleTagDistance</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Distance.html" title="class or interface in org.wpilib.units.measure" class="external-link">Distance</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMaxSingleTagDistance()" class="member-name-link">getMaxSingleTagDistance</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The largest accepted average tag distance for a single-tag estimate.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Angle.html" title="class or interface in org.wpilib.units.measure" class="external-link">Angle</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMaxTilt()" class="member-name-link">getMaxTilt</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Angle.html" title="class or interface in org.wpilib.units.measure" class="external-link">Angle</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMaxTilt()" class="member-name-link">getMaxTilt</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The largest accepted roll or pitch.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/AngularVelocity.html" title="class or interface in org.wpilib.units.measure" class="external-link">AngularVelocity</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMaxYawRate()" class="member-name-link">getMaxYawRate</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/AngularVelocity.html" title="class or interface in org.wpilib.units.measure" class="external-link">AngularVelocity</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMaxYawRate()" class="member-name-link">getMaxYawRate</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The fastest accepted spin.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Double.html" title="class or interface in java.lang" class="external-link">Double</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMinSingleTagArea()" class="member-name-link">getMinSingleTagArea</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Double.html" title="class or interface in java.lang" class="external-link">Double</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMinSingleTagArea()" class="member-name-link">getMinSingleTagArea</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The smallest accepted single-tag image area percentage.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMinTagCount()" class="member-name-link">getMinTagCount</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMinTagCount()" class="member-name-link">getMinTagCount</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The fewest tags accepted.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Time.html" title="class or interface in org.wpilib.units.measure" class="external-link">Time</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getYawRateWindow()" class="member-name-link">getYawRateWindow</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Time.html" title="class or interface in org.wpilib.units.measure" class="external-link">Time</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getYawRateWindow()" class="member-name-link">getYawRateWindow</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The yaw-rate window half-width.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isPreEnableAlignmentActive()" class="member-name-link">isPreEnableAlignmentActive</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isPreEnableAlignmentActive()" class="member-name-link">isPreEnableAlignmentActive</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Whether pre-enable alignment mode is currently active (configured and robot disabled).</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#recordYawRate(double,double)" class="member-name-link">recordYawRate</a><wbr>(double&nbsp;timestampSeconds,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#recordYawRate(double,double)" class="member-name-link">recordYawRate</a><wbr>(double&nbsp;timestampSeconds,
  double&nbsp;yawRateDegreesPerSecond)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Records a timestamped robot yaw-rate sample for <a href="#withYawRateWindow(org.wpilib.units.measure.Time)"><code>withYawRateWindow(Time)</code></a>.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="VisionPoseFilter.html" title="class in yall.filter">VisionPoseFilter</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withCustomCheck(java.lang.String,java.util.function.Predicate)" class="member-name-link">withCustomCheck</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="VisionPoseFilter.html" title="class in yall.filter">VisionPoseFilter</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withCustomCheck(java.lang.String,java.util.function.Predicate)" class="member-name-link">withCustomCheck</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;<a href="../results/VisionPoseEstimate.html" title="class in yall.results">VisionPoseEstimate</a>&gt;&nbsp;accepts)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Adds a check of your own, run after the built-in ones.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="VisionPoseFilter.html" title="class in yall.filter">VisionPoseFilter</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withFieldBounds(org.wpilib.units.measure.Distance)" class="member-name-link">withFieldBounds</a><wbr>(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Distance.html" title="class or interface in org.wpilib.units.measure" class="external-link">Distance</a>&nbsp;margin)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="VisionPoseFilter.html" title="class in yall.filter">VisionPoseFilter</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withFieldBounds(org.wpilib.units.measure.Distance)" class="member-name-link">withFieldBounds</a><wbr>(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Distance.html" title="class or interface in org.wpilib.units.measure" class="external-link">Distance</a>&nbsp;margin)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Rejects estimates that put the robot off the field.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="VisionPoseFilter.html" title="class in yall.filter">VisionPoseFilter</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withHeadingAssistedThetaStdDev(org.wpilib.units.measure.Angle)" class="member-name-link">withHeadingAssistedThetaStdDev</a><wbr>(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Angle.html" title="class or interface in org.wpilib.units.measure" class="external-link">Angle</a>&nbsp;thetaStdDev)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="VisionPoseFilter.html" title="class in yall.filter">VisionPoseFilter</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withHeadingAssistedThetaStdDev(org.wpilib.units.measure.Angle)" class="member-name-link">withHeadingAssistedThetaStdDev</a><wbr>(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Angle.html" title="class or interface in org.wpilib.units.measure" class="external-link">Angle</a>&nbsp;thetaStdDev)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the heading standard deviation for heading-assisted estimates (Limelight MegaTag2,
 PhotonVision's trig solve).</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="VisionPoseFilter.html" title="class in yall.filter">VisionPoseFilter</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withHighTagCountBoost(java.lang.Integer,java.lang.Double)" class="member-name-link">withHighTagCountBoost</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;minTags,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="VisionPoseFilter.html" title="class in yall.filter">VisionPoseFilter</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withHighTagCountBoost(java.lang.Integer,java.lang.Double)" class="member-name-link">withHighTagCountBoost</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;minTags,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Double.html" title="class or interface in java.lang" class="external-link">Double</a>&nbsp;xyScale)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Applies an extra X/Y standard deviation multiplier when an estimate sees at least <code>
 minTags</code> AprilTags (for example, trusting a 3+ tag shooter-camera solve more tightly).</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="VisionPoseFilter.html" title="class in yall.filter">VisionPoseFilter</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withMaxAge(org.wpilib.units.measure.Time)" class="member-name-link">withMaxAge</a><wbr>(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Time.html" title="class or interface in org.wpilib.units.measure" class="external-link">Time</a>&nbsp;maxAge)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="VisionPoseFilter.html" title="class in yall.filter">VisionPoseFilter</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withMaxAge(org.wpilib.units.measure.Time)" class="member-name-link">withMaxAge</a><wbr>(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Time.html" title="class or interface in org.wpilib.units.measure" class="external-link">Time</a>&nbsp;maxAge)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Rejects estimates from images older than the limit, and from images timestamped in the future.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="VisionPoseFilter.html" title="class in yall.filter">VisionPoseFilter</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withMaxAmbiguity(java.lang.Double)" class="member-name-link">withMaxAmbiguity</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Double.html" title="class or interface in java.lang" class="external-link">Double</a>&nbsp;ambiguity)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="VisionPoseFilter.html" title="class in yall.filter">VisionPoseFilter</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withMaxAmbiguity(java.lang.Double)" class="member-name-link">withMaxAmbiguity</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Double.html" title="class or interface in java.lang" class="external-link">Double</a>&nbsp;ambiguity)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Rejects single-tag estimates whose pose ambiguity is above the limit.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="VisionPoseFilter.html" title="class in yall.filter">VisionPoseFilter</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withMaxDistanceFromPose(java.util.function.Supplier,org.wpilib.units.measure.Distance)" class="member-name-link">withMaxDistanceFromPose</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/geometry/Pose2d.html" title="class or interface in org.wpilib.math.geometry" class="external-link">Pose2d</a>&gt;&nbsp;currentPose,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="VisionPoseFilter.html" title="class in yall.filter">VisionPoseFilter</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withMaxDistanceFromPose(java.util.function.Supplier,org.wpilib.units.measure.Distance)" class="member-name-link">withMaxDistanceFromPose</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/geometry/Pose2d.html" title="class or interface in org.wpilib.math.geometry" class="external-link">Pose2d</a>&gt;&nbsp;currentPose,
  <a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Distance.html" title="class or interface in org.wpilib.units.measure" class="external-link">Distance</a>&nbsp;maxDistance)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Rejects estimates further than the limit from the robot's current pose.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="VisionPoseFilter.html" title="class in yall.filter">VisionPoseFilter</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withMaxHeightError(org.wpilib.units.measure.Distance)" class="member-name-link">withMaxHeightError</a><wbr>(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Distance.html" title="class or interface in org.wpilib.units.measure" class="external-link">Distance</a>&nbsp;maxHeightError)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="VisionPoseFilter.html" title="class in yall.filter">VisionPoseFilter</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withMaxHeightError(org.wpilib.units.measure.Distance)" class="member-name-link">withMaxHeightError</a><wbr>(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Distance.html" title="class or interface in org.wpilib.units.measure" class="external-link">Distance</a>&nbsp;maxHeightError)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Rejects estimates that put the robot above or below the floor.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="VisionPoseFilter.html" title="class in yall.filter">VisionPoseFilter</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withMaxTagDistance(org.wpilib.units.measure.Distance,org.wpilib.units.measure.Distance)" class="member-name-link">withMaxTagDistance</a><wbr>(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Distance.html" title="class or interface in org.wpilib.units.measure" class="external-link">Distance</a>&nbsp;maxSingleTagDistance,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="VisionPoseFilter.html" title="class in yall.filter">VisionPoseFilter</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withMaxTagDistance(org.wpilib.units.measure.Distance,org.wpilib.units.measure.Distance)" class="member-name-link">withMaxTagDistance</a><wbr>(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Distance.html" title="class or interface in org.wpilib.units.measure" class="external-link">Distance</a>&nbsp;maxSingleTagDistance,
  <a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Distance.html" title="class or interface in org.wpilib.units.measure" class="external-link">Distance</a>&nbsp;maxMultiTagDistance)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Rejects estimates whose tags are, on average, further away than the limit.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="VisionPoseFilter.html" title="class in yall.filter">VisionPoseFilter</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withMaxTilt(org.wpilib.units.measure.Angle)" class="member-name-link">withMaxTilt</a><wbr>(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Angle.html" title="class or interface in org.wpilib.units.measure" class="external-link">Angle</a>&nbsp;maxTilt)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="VisionPoseFilter.html" title="class in yall.filter">VisionPoseFilter</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withMaxTilt(org.wpilib.units.measure.Angle)" class="member-name-link">withMaxTilt</a><wbr>(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Angle.html" title="class or interface in org.wpilib.units.measure" class="external-link">Angle</a>&nbsp;maxTilt)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Rejects estimates that roll or pitch the robot further than the limit.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="VisionPoseFilter.html" title="class in yall.filter">VisionPoseFilter</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withMaxYawRate(org.wpilib.units.measure.AngularVelocity)" class="member-name-link">withMaxYawRate</a><wbr>(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/AngularVelocity.html" title="class or interface in org.wpilib.units.measure" class="external-link">AngularVelocity</a>&nbsp;maxYawRate)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="VisionPoseFilter.html" title="class in yall.filter">VisionPoseFilter</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withMaxYawRate(org.wpilib.units.measure.AngularVelocity)" class="member-name-link">withMaxYawRate</a><wbr>(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/AngularVelocity.html" title="class or interface in org.wpilib.units.measure" class="external-link">AngularVelocity</a>&nbsp;maxYawRate)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Rejects estimates taken while the robot spun faster than the limit.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="VisionPoseFilter.html" title="class in yall.filter">VisionPoseFilter</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withMinSingleTagArea(java.lang.Double)" class="member-name-link">withMinSingleTagArea</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Double.html" title="class or interface in java.lang" class="external-link">Double</a>&nbsp;minAreaPercent)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="VisionPoseFilter.html" title="class in yall.filter">VisionPoseFilter</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withMinSingleTagArea(java.lang.Double)" class="member-name-link">withMinSingleTagArea</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Double.html" title="class or interface in java.lang" class="external-link">Double</a>&nbsp;minAreaPercent)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Rejects single-tag estimates whose tag covers less than the given percentage of the image.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="VisionPoseFilter.html" title="class in yall.filter">VisionPoseFilter</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withMinTagCount(java.lang.Integer)" class="member-name-link">withMinTagCount</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;tagCount)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="VisionPoseFilter.html" title="class in yall.filter">VisionPoseFilter</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withMinTagCount(java.lang.Integer)" class="member-name-link">withMinTagCount</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;tagCount)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Rejects estimates that used fewer tags than the limit.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="VisionPoseFilter.html" title="class in yall.filter">VisionPoseFilter</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withPreEnableAlignment(java.util.function.BooleanSupplier,java.lang.Integer,org.wpilib.units.measure.Angle)" class="member-name-link">withPreEnableAlignment</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BooleanSupplier.html" title="class or interface in java.util.function" class="external-link">BooleanSupplier</a>&nbsp;isEnabled,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="VisionPoseFilter.html" title="class in yall.filter">VisionPoseFilter</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withPreEnableAlignment(java.util.function.BooleanSupplier,java.lang.Integer,org.wpilib.units.measure.Angle)" class="member-name-link">withPreEnableAlignment</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BooleanSupplier.html" title="class or interface in java.util.function" class="external-link">BooleanSupplier</a>&nbsp;isEnabled,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;minPreEnableTags,
  <a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Angle.html" title="class or interface in org.wpilib.units.measure" class="external-link">Angle</a>&nbsp;preEnableThetaStdDev)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Enables pre-enable (disabled) field alignment: while <code>isEnabled</code> returns <code>false</code>,
 the pose-jump gate is bypassed so vision can snap to the field from an unknown starting pose,
 at least <code>minPreEnableTags</code> tags are required, and heading uses <code>
 preEnableThetaStdDev</code> so multi-tag solves can align the gyro before the match starts.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="VisionPoseFilter.html" title="class in yall.filter">VisionPoseFilter</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withStdDevCalculator(java.util.function.Function)" class="member-name-link">withStdDevCalculator</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="../results/VisionPoseEstimate.html" title="class in yall.results">VisionPoseEstimate</a>, <a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/linalg/Matrix.html" title="class or interface in org.wpilib.math.linalg" class="external-link">Matrix</a>&lt;<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/numbers/N3.html" title="class or interface in org.wpilib.math.numbers" class="external-link">N3</a>,<wbr><a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/numbers/N1.html" title="class or interface in org.wpilib.math.numbers" class="external-link">N1</a>&gt;&gt;&nbsp;calculator)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Supplies a custom standard-deviation calculator that replaces the built-in <code>base * (1 +
+d² / distanceDivisor)</code> model for accepted estimates (for example, <code>d^1.5 / tagCount</code> or
+ambiguity-weighted covariance).</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="VisionPoseFilter.html" title="class in yall.filter">VisionPoseFilter</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withStdDevs(org.wpilib.math.linalg.Matrix,org.wpilib.math.linalg.Matrix,double)" class="member-name-link">withStdDevs</a><wbr>(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/linalg/Matrix.html" title="class or interface in org.wpilib.math.linalg" class="external-link">Matrix</a>&lt;<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/numbers/N3.html" title="class or interface in org.wpilib.math.numbers" class="external-link">N3</a>,<wbr><a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/numbers/N1.html" title="class or interface in org.wpilib.math.numbers" class="external-link">N1</a>&gt;&nbsp;singleTagBase,
@@ -903,6 +922,49 @@ between normal driving, close-in alignment, and post-bump relocalization snap mo
     computed. null resets the scale to 1.0.</dd>
 <dt>Returns:</dt>
 <dd>This filter, for chaining.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="withStdDevCalculator(java.util.function.Function)">
+<h3>withStdDevCalculator</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="VisionPoseFilter.html" title="class in yall.filter">VisionPoseFilter</a></span>&nbsp;<span class="element-name">withStdDevCalculator</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="../results/VisionPoseEstimate.html" title="class in yall.results">VisionPoseEstimate</a>, <a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/linalg/Matrix.html" title="class or interface in org.wpilib.math.linalg" class="external-link">Matrix</a>&lt;<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/numbers/N3.html" title="class or interface in org.wpilib.math.numbers" class="external-link">N3</a>,<wbr><a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/numbers/N1.html" title="class or interface in org.wpilib.math.numbers" class="external-link">N1</a>&gt;&gt;&nbsp;calculator)</span></div>
+<div class="block">Supplies a custom standard-deviation calculator that replaces the built-in <code>base * (1 +
+d² / distanceDivisor)</code> model for accepted estimates (for example, <code>d^1.5 / tagCount</code> or
+ambiguity-weighted covariance). If the calculator returns <code>null</code> or any non-finite /
+non-positive entry, the filter safely falls back to its built-in formula.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>calculator</code> - Function computing <code>[x, y, theta]</code> standard deviations for an accepted
+    estimate, or <code>null</code> to restore the built-in model.</dd>
+<dt>Returns:</dt>
+<dd>This filter, for chaining.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="applySuggestedBaseStdDevs(yall.filter.PoseFilterStats,long,org.wpilib.math.linalg.Matrix,org.wpilib.math.linalg.Matrix)">
+<h3>applySuggestedBaseStdDevs</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">applySuggestedBaseStdDevs</span><wbr><span class="parameters">(<a href="PoseFilterStats.html" title="class in yall.filter">PoseFilterStats</a>&nbsp;stats,
+ long&nbsp;minSamples,
+ <a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/linalg/Matrix.html" title="class or interface in org.wpilib.math.linalg" class="external-link">Matrix</a>&lt;<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/numbers/N3.html" title="class or interface in org.wpilib.math.numbers" class="external-link">N3</a>,<wbr><a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/numbers/N1.html" title="class or interface in org.wpilib.math.numbers" class="external-link">N1</a>&gt;&nbsp;minBase,
+ <a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/linalg/Matrix.html" title="class or interface in org.wpilib.math.linalg" class="external-link">Matrix</a>&lt;<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/numbers/N3.html" title="class or interface in org.wpilib.math.numbers" class="external-link">N3</a>,<wbr><a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/numbers/N1.html" title="class or interface in org.wpilib.math.numbers" class="external-link">N1</a>&gt;&nbsp;maxBase)</span></div>
+<div class="block">Applies <a href="PoseFilterStats.html#getSuggestedBaseStdDevs(double)"><code>PoseFilterStats.getSuggestedBaseStdDevs(double)</code></a> as the multi-tag base standard
+deviations once at least <code>minSamples</code> accepted poses have been collected, clamping each
+axis into <code>[minBase, maxBase]</code> so noisy calibration runs cannot produce extreme weights.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stats</code> - Collected pose-filter statistics from a stationary calibration run.</dd>
+<dd><code>minSamples</code> - Minimum accepted sample count required before applying (must be <code>&gt;= 2</code>).</dd>
+<dd><code>minBase</code> - Per-axis lower clamp <code>[x, y, theta]</code> (all finite and positive).</dd>
+<dd><code>maxBase</code> - Per-axis upper clamp <code>[x, y, theta]</code> (all finite and <code>&gt;= minBase</code>).</dd>
+<dt>Returns:</dt>
+<dd><code>true</code> if the base standard deviations were updated, <code>false</code> if not enough
+    valid samples were available.</dd>
 </dl>
 </div>
 </section>
