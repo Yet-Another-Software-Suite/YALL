@@ -37,11 +37,64 @@ jobs:
       - name: Build vendordep
         run: for try in 1 2 3; do ./gradlew build && exit 0; echo "Attempt $try failed"; [ $try -lt 3 ] && sleep 60; done; exit 1
         working-directory: ${{env.working-directory}}
+      # The examples build YALL from this repository's yall/java, so this checks them against the
+      # code being released before they are zipped.
+      - name: Build and test the examples
+        run: |
+          for example in kitbot yagsl-commands2 yagsl-commands3; do
+            echo "::group::$example"
+            (cd "examples/$example" && chmod +x gradlew \
+              && for try in 1 2 3; do ./gradlew build && exit 0; echo "Attempt $try failed"; [ $try -lt 3 ] && sleep 60; done; exit 1) || exit 1
+            echo "::endgroup::"
+          done
       - name: Publish vendordep
         run: for try in 1 2 3; do ./gradlew publish && exit 0; echo "Attempt $try failed"; [ $try -lt 3 ] && sleep 60; done; exit 1
         working-directory: ${{env.working-directory}}
       - name: Create new vendor JSON
         run: cp ${{ env.working-directory }}/build/maven/yall.json ${{ env.working-directory }}/build/maven/yall-${{inputs.releaseVersion}}.json
+      # Each example zipped as a team would use it: YALL from the vendordep instead of this
+      # repository's source. GradleRIO refuses a vendordep for a different WPILib year than the
+      # project, so an example on another WPILib version than the vendordep is left out.
+      - name: Zip the examples
+        run: |
+          mkdir -p release-artifacts
+          VENDORDEP_YEAR=$(jq -r .wpilibYear "${{ env.working-directory }}/build/maven/yall.json")
+          for example in kitbot yagsl-commands2 yagsl-commands3; do
+            dir="examples/$example"
+            gradlerio=$(grep -oP 'org\.wpilib\.GradleRIO"\s+version\s+"\K[^"]+' "$dir/build.gradle")
+            # 2027.0.0-alpha-8 is the year 2027_alpha8; a full release such as 2027.1.1 is 2027.
+            if [[ "$gradlerio" =~ ^([0-9]+)\.[0-9]+\.[0-9]+-([a-z]+)-?([0-9]+) ]]; then
+              year="${BASH_REMATCH[1]}_${BASH_REMATCH[2]}${BASH_REMATCH[3]}"
+            else
+              year="${gradlerio%%.*}"
+            fi
+            if [ "$year" != "$VENDORDEP_YEAR" ]; then
+              echo "::warning::Leaving out $example: it uses WPILib $year and the vendordep is for $VENDORDEP_YEAR."
+              continue
+            fi
+            sed -i "/\/\/ Build YALL from/,/srcDirs '..\/..\/yall\/java'/d" "$dir/build.gradle"
+            if grep -q "yall/java" "$dir/build.gradle"; then
+              echo "::error::$example still builds YALL from source after stripping it." >&2
+              exit 1
+            fi
+            cp "${{ env.working-directory }}/build/maven/yall.json" "$dir/vendordeps/yall.json"
+            (cd examples && zip -qr "$GITHUB_WORKSPACE/release-artifacts/example-$example.zip" "$example" \
+              -x "$example/.gradle/*" -x "$example/build/*" -x "$example/bin/*")
+          done
+          ls -l release-artifacts
+      # Laid out to be extracted straight into the WPILib home for the vendordep's wpilibYear
+      # (~/wpilib/<wpilibYear> or C:\Users\Public\wpilib\<wpilibYear>): maven/ is GradleRIO's local
+      # maven repository and vendordeps/ is where "Install new libraries (offline)" looks.
+      - name: Zip the offline install
+        run: |
+          TAG="${{ inputs.releaseVersion }}"
+          maven="${{ env.working-directory }}/build/maven"
+          offline="$RUNNER_TEMP/offline"
+          mkdir -p "$offline/maven/yall/YALL-java" "$offline/vendordeps"
+          cp -r "$maven/releases/yall/YALL-java/$TAG" "$offline/maven/yall/YALL-java/"
+          cp "$maven/yall.json" "$offline/vendordeps/"
+          (cd "$offline" && zip -qr "$GITHUB_WORKSPACE/release-artifacts/$TAG-YALL-Offline.zip" maven vendordeps)
+          unzip -l "release-artifacts/$TAG-YALL-Offline.zip" | tail -n 3
       - name: View build files
         run: find ${{ env.working-directory }}/build/maven/ -type f
       # YALL is not in WPILib's vendor-json-repo, so a release is not submitted there. Teams install
@@ -65,40 +118,107 @@ jobs:
           fi
           git tag -f "$TAG" ${{ github.sha }}
           git push origin "$TAG"
-      # The release description: the commits since the previous full release and how to install
-      # this version. GitHub's generated notes (merged PRs, new contributors, full changelog link)
-      # are appended after it by --generate-notes.
+      # The release description, laid out like YAGSL's and YAMS's: the example projects attached to
+      # the release, the commits since the previous full release, and installation instructions.
+      # GitHub's generated notes (merged PRs, new contributors, full changelog link) are appended
+      # after it by --generate-notes.
       - name: Write release notes
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="${{ inputs.releaseVersion }}"
           REPO_URL="${{ github.server_url }}/${{ github.repository }}"
+          # GradleRIO resolves the WPILib home as wpilib/<wpilibYear>, so the vendordep's wpilibYear
+          # names the exact folder the offline zip goes into.
+          WPILIB_YEAR=$(jq -r .wpilibYear "${{ env.working-directory }}/build/maven/yall.json")
+          if [ -z "$WPILIB_YEAR" ] || [ "$WPILIB_YEAR" = "null" ]; then
+            echo "Could not read wpilibYear from yall.json" >&2
+            exit 1
+          fi
           # Newest full release other than this one (it may still exist when re-running a release).
           PREVIOUS_TAG=$(gh release list --exclude-pre-releases --exclude-drafts --limit 100 \
             --json tagName --jq '.[].tagName' | grep -vxF "$TAG" | head -n 1 || true)
+          if [ -n "$PREVIOUS_TAG" ]; then
+            RANGE="$PREVIOUS_TAG..$TAG"
+            SINCE="since $PREVIOUS_TAG"
+          else
+            RANGE="$TAG"
+            SINCE=""
+          fi
+
+          DOWNLOAD="$REPO_URL/releases/download/$TAG"
+          # Each example project attached to this release, with a quick description of what's in it.
+          example_row() {
+            local zip="example-$1.zip"
+            [ -f "release-artifacts/$zip" ] && echo "| $2 | [$zip]($DOWNLOAD/$zip) | $3 |"
+            return 0
+          }
+
           {
+            if ls release-artifacts/example-*.zip > /dev/null 2>&1; then
+              echo "## Examples"
+              echo
+              echo "Complete robot projects that use YALL, attached to this release. Download a zip, extract it, and open the folder in WPILib VS Code. Each one already includes this release's YALL vendordep, and runs in simulation with **WPILib: Simulate Robot Code**, with every camera simulated by PhotonVision's simulator."
+              echo
+              echo "| Example | Download | What's in it |"
+              echo "| --- | --- | --- |"
+              example_row kitbot "Kitbot" "A simulated kitbot with a PhotonVision, a Limelight 4 and a Synapse camera, whose slipping odometry the cameras pull back to the truth."
+              example_row yagsl-commands2 "YAGSL, Commands v2" "YAGSL's Commands v2 swerve example with two cameras correcting its pose: PhotonVision on the front, a Limelight 4 with MegaTag2 on the back."
+              example_row yagsl-commands3 "YAGSL, Commands v3" "The same swerve robot and cameras on WPILib's Commands v3."
+              echo
+            fi
             echo "## What's new"
             echo
-            if [ -n "$PREVIOUS_TAG" ]; then
-              echo "Commits since $PREVIOUS_TAG:"
+            if [ -n "$SINCE" ]; then
+              echo "Commits $SINCE:"
               echo
-              git log --no-merges --format="- %s ([%h]($REPO_URL/commit/%H))" "$PREVIOUS_TAG..$TAG"
-            else
-              git log --no-merges --format="- %s ([%h]($REPO_URL/commit/%H))" "$TAG"
             fi
+            git log --no-merges --format="- %s ([%h]($REPO_URL/commit/%H))" "$RANGE"
             echo
-            echo "## Installation"
-            echo
-            echo "In VS Code, run **WPILib: Manage Vendor Libraries > Install new libraries (online)** and paste:"
-            echo
-            echo '```'
-            echo "https://cdn.yassrobotics.com/yall.json"
-            echo '```'
-            echo
-            echo "Pinned to this release: \`https://cdn.yassrobotics.com/yall-$TAG.json\`. The vendordep is also attached below."
+            # Quoted heredoc so backslashes and backticks stay literal; @WPILIB_YEAR@ and @TAG@ are
+            # filled in below.
+            cat <<'EOF'
+          ## Installation
+
+          YALL needs the PhotonLib, CameraServer and AprilTag vendordeps, which VS Code offers to install with it. Install the vendordeps for the cameras you use too, such as LimelightLib, SynapseLib or QuestNavLib.
+
+          ### Online
+
+          In VS Code, run **WPILib: Manage Vendor Libraries > Install new libraries (online)** and paste:
+
+          ```
+          https://cdn.yassrobotics.com/yall.json
+          ```
+
+          Pinned to this release: `https://cdn.yassrobotics.com/yall-@TAG@.json`.
+
+          ### Offline
+
+          Download `@TAG@-YALL-Offline.zip` from the assets below. It contains a `maven` folder and a `vendordeps` folder that merge into your **@WPILIB_YEAR@** WPILib home folder. The `@WPILIB_YEAR@` folder is created by the matching WPILib installer, so install that first.
+
+          **Windows:** extract into `C:\Users\Public\wpilib\@WPILIB_YEAR@`. In File Explorer, right click the zip, choose **Extract All...**, and enter that folder. Or in PowerShell:
+
+          ```powershell
+          Expand-Archive -Path "$HOME\Downloads\@TAG@-YALL-Offline.zip" -DestinationPath "C:\Users\Public\wpilib\@WPILIB_YEAR@" -Force
+          ```
+
+          **macOS:** extract into `~/wpilib/@WPILIB_YEAR@`. Finder's double click extracts next to the zip instead, so use Terminal:
+
+          ```bash
+          unzip -o ~/Downloads/@TAG@-YALL-Offline.zip -d ~/wpilib/@WPILIB_YEAR@
+          ```
+
+          **Linux:** extract into `~/wpilib/@WPILIB_YEAR@`:
+
+          ```bash
+          unzip -o ~/Downloads/@TAG@-YALL-Offline.zip -d ~/wpilib/@WPILIB_YEAR@
+          ```
+
+          Afterwards you should have `wpilib/@WPILIB_YEAR@/maven/yall/...` and `wpilib/@WPILIB_YEAR@/vendordeps/yall.json`. Then, in VS Code, run **WPILib: Manage Vendor Libraries > Install new libraries (offline)** and pick **YALL**.
+          EOF
             echo
           } > release-notes.md
+          sed -i -e "s/@WPILIB_YEAR@/$WPILIB_YEAR/g" -e "s/@TAG@/$TAG/g" release-notes.md
           cat release-notes.md
       - name: Create GitHub Release
         env:
@@ -115,4 +235,5 @@ jobs:
             --generate-notes \
             --latest \
             "${{ env.working-directory }}/build/maven/yall.json" \
-            "${{ env.working-directory }}/build/maven/yall-$TAG.json"
+            "${{ env.working-directory }}/build/maven/yall-$TAG.json" \
+            release-artifacts/*
