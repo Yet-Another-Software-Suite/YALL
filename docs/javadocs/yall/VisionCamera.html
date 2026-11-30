@@ -75,8 +75,10 @@ loadScripts(document, 'script');</script>
 <li><a href="#readConnected()" tabindex="0">readConnected()</a></li>
 <li><a href="#applyRobotOrientation(double,org.wpilib.math.geometry.Rotation3d,double)" tabindex="0">applyRobotOrientation(double, Rotation3d, double)</a></li>
 <li><a href="#applyRobotToCamera(org.wpilib.math.geometry.Transform3d)" tabindex="0">applyRobotToCamera(Transform3d)</a></li>
+<li><a href="#cacheRobotToCamera(org.wpilib.math.geometry.Transform3d)" tabindex="0">cacheRobotToCamera(Transform3d)</a></li>
 <li><a href="#getCamera()" tabindex="0">getCamera()</a></li>
 <li><a href="#update()" tabindex="0">update()</a></li>
+<li><a href="#checkEstimate(yall.results.VisionPoseEstimate,yall.filter.VisionPoseFilter,org.wpilib.fields.Field,double,double)" tabindex="0">checkEstimate(VisionPoseEstimate, VisionPoseFilter, Field, double, double)</a></li>
 <li><a href="#setRobotOrientation(org.wpilib.math.geometry.Rotation3d,org.wpilib.units.measure.AngularVelocity)" tabindex="0">setRobotOrientation(Rotation3d, AngularVelocity)</a></li>
 <li><a href="#setRobotOrientation(org.wpilib.math.geometry.Rotation2d,org.wpilib.units.measure.AngularVelocity)" tabindex="0">setRobotOrientation(Rotation2d, AngularVelocity)</a></li>
 <li><a href="#setRobotOrientation(org.wpilib.math.geometry.Rotation2d)" tabindex="0">setRobotOrientation(Rotation2d)</a></li>
@@ -127,7 +129,7 @@ loadScripts(document, 'script');</script>
 </dl>
 <dl class="notes">
 <dt>Direct Known Subclasses:</dt>
-<dd><code><a href="cameras/LimelightWrapper.html" title="class in yall.cameras">LimelightWrapper</a>, <a href="cameras/PhotonVisionWrapper.html" title="class in yall.cameras">PhotonVisionWrapper</a>, <a href="cameras/SynapseWrapper.html" title="class in yall.cameras">SynapseWrapper</a></code></dd>
+<dd><code><a href="cameras/LimelightWrapper.html" title="class in yall.cameras">LimelightWrapper</a>, <a href="cameras/PhotonVisionWrapper.html" title="class in yall.cameras">PhotonVisionWrapper</a>, <a href="cameras/QuestNavWrapper.html" title="class in yall.cameras">QuestNavWrapper</a>, <a href="cameras/SynapseWrapper.html" title="class in yall.cameras">SynapseWrapper</a></code></dd>
 </dl>
 <hr>
 <div class="horizontal-scroll">
@@ -143,7 +145,11 @@ robot it reads the vendor's library; in simulation it reads a PhotonVision camer
 <pre><code>VisionCamera front = new LimelightWrapper(new Limelight("limelight-front"), frontConfig);
 VisionCamera back = new PhotonVisionWrapper(new PhotonCamera("back"), backConfig);
 VisionCamera side = new SynapseWrapper(new SynapseCamera("side"), sideConfig);
+VisionCamera quest = new QuestNavWrapper(new QuestNav(), questConfig);
 </code></pre>
+
+<p>A QuestNav headset isn't a camera, but it gives robot poses the same way, so it is one here
+too. See <a href="cameras/QuestNavWrapper.html" title="class in yall.cameras"><code>QuestNavWrapper</code></a>.
 
 <p>Call <a href="#update()"><code>update()</code></a> once per loop (or <a href="VisionSystem.html#update()"><code>VisionSystem.update()</code></a> for several cameras),
 then read <a href="#getLatestResult()"><code>getLatestResult()</code></a>, <a href="#getEstimatedPose()"><code>getEstimatedPose()</code></a> and the other getters. They all
@@ -226,6 +232,20 @@ first, with its timestamp and standard deviations.</div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#applyRobotToCamera(org.wpilib.math.geometry.Transform3d)" class="member-name-link">applyRobotToCamera</a><wbr>(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/geometry/Transform3d.html" title="class or interface in org.wpilib.math.geometry" class="external-link">Transform3d</a>&nbsp;robotToCamera)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Passes a new camera position to the real camera, for cameras that use it themselves.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#cacheRobotToCamera(org.wpilib.math.geometry.Transform3d)" class="member-name-link">cacheRobotToCamera</a><wbr>(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/geometry/Transform3d.html" title="class or interface in org.wpilib.math.geometry" class="external-link">Transform3d</a>&nbsp;robotToCamera)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Updates the cached robot-to-camera transform without re-sending it to hardware.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#checkEstimate(yall.results.VisionPoseEstimate,yall.filter.VisionPoseFilter,org.wpilib.fields.Field,double,double)" class="member-name-link">checkEstimate</a><wbr>(<a href="results/VisionPoseEstimate.html" title="class in yall.results">VisionPoseEstimate</a>&nbsp;estimate,
+ <a href="filter/VisionPoseFilter.html" title="class in yall.filter">VisionPoseFilter</a>&nbsp;filter,
+ <a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.gamefields/org/wpilib/fields/Field.html" title="class or interface in org.wpilib.fields" class="external-link">Field</a>&nbsp;field,
+ double&nbsp;nowSeconds,
+ double&nbsp;averageTagAreaPercent)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Runs the pose filter on an estimate.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#close()" class="member-name-link">close</a>()</code></div>
@@ -566,6 +586,15 @@ filter's decisions and publishes telemetry.</div>
 </section>
 </li>
 <li>
+<section class="detail" id="cacheRobotToCamera(org.wpilib.math.geometry.Transform3d)">
+<h3>cacheRobotToCamera</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">cacheRobotToCamera</span><wbr><span class="parameters">(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/geometry/Transform3d.html" title="class or interface in org.wpilib.math.geometry" class="external-link">Transform3d</a>&nbsp;robotToCamera)</span></div>
+<div class="block">Updates the cached robot-to-camera transform without re-sending it to hardware.</div>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="getCamera()">
 <h3>getCamera</h3>
 <div class="horizontal-scroll">
@@ -586,6 +615,30 @@ type to its vendor's class.</div>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">update</span>()</div>
 <div class="block">Reads new frames from the camera (or its simulation), filters their pose estimates, counts the
 filter's decisions and publishes telemetry. Call once per loop, before the getters.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="checkEstimate(yall.results.VisionPoseEstimate,yall.filter.VisionPoseFilter,org.wpilib.fields.Field,double,double)">
+<h3>checkEstimate</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name">checkEstimate</span><wbr><span class="parameters">(<a href="results/VisionPoseEstimate.html" title="class in yall.results">VisionPoseEstimate</a>&nbsp;estimate,
+ <a href="filter/VisionPoseFilter.html" title="class in yall.filter">VisionPoseFilter</a>&nbsp;filter,
+ <a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.gamefields/org/wpilib/fields/Field.html" title="class or interface in org.wpilib.fields" class="external-link">Field</a>&nbsp;field,
+ double&nbsp;nowSeconds,
+ double&nbsp;averageTagAreaPercent)</span></div>
+<div class="block">Runs the pose filter on an estimate. AprilTag cameras use <a href="filter/VisionPoseFilter.html#check(yall.results.VisionPoseEstimate,org.wpilib.fields.Field,double,double)"><code>VisionPoseFilter.check(VisionPoseEstimate, Field, double, double)</code></a>; a pose
+source that doesn't use tags overrides this, for example with <a href="filter/VisionPoseFilter.html#checkWithoutTags(yall.results.VisionPoseEstimate,org.wpilib.fields.Field,double)"><code>VisionPoseFilter.checkWithoutTags(VisionPoseEstimate, Field, double)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>estimate</code> - The estimate.</dd>
+<dd><code>filter</code> - The config's pose filter.</dd>
+<dd><code>field</code> - The config's field.</dd>
+<dd><code>nowSeconds</code> - Current <a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.core/org/wpilib/system/Timer.html#getMonotonicTimestamp()" title="class or interface in org.wpilib.system" class="external-link"><code>Timer.getMonotonicTimestamp()</code></a>.</dd>
+<dd><code>averageTagAreaPercent</code> - Average image area of the frame's AprilTags, or NaN if unknown.</dd>
+<dt>Returns:</dt>
+<dd>Why the estimate was rejected, or empty to accept it.</dd>
+</dl>
 </div>
 </section>
 </li>

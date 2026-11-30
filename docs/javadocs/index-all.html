@@ -49,7 +49,7 @@ loadScripts(document, 'script');</script>
 <div class="header">
 <h1>Index</h1>
 </div>
-<a href="#I:A">A</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:D">D</a>&nbsp;<a href="#I:E">E</a>&nbsp;<a href="#I:F">F</a>&nbsp;<a href="#I:G">G</a>&nbsp;<a href="#I:H">H</a>&nbsp;<a href="#I:I">I</a>&nbsp;<a href="#I:L">L</a>&nbsp;<a href="#I:M">M</a>&nbsp;<a href="#I:N">N</a>&nbsp;<a href="#I:O">O</a>&nbsp;<a href="#I:P">P</a>&nbsp;<a href="#I:R">R</a>&nbsp;<a href="#I:S">S</a>&nbsp;<a href="#I:T">T</a>&nbsp;<a href="#I:U">U</a>&nbsp;<a href="#I:V">V</a>&nbsp;<a href="#I:W">W</a>&nbsp;<a href="#I:Y">Y</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a>
+<a href="#I:A">A</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:D">D</a>&nbsp;<a href="#I:E">E</a>&nbsp;<a href="#I:F">F</a>&nbsp;<a href="#I:G">G</a>&nbsp;<a href="#I:H">H</a>&nbsp;<a href="#I:I">I</a>&nbsp;<a href="#I:L">L</a>&nbsp;<a href="#I:M">M</a>&nbsp;<a href="#I:N">N</a>&nbsp;<a href="#I:O">O</a>&nbsp;<a href="#I:P">P</a>&nbsp;<a href="#I:Q">Q</a>&nbsp;<a href="#I:R">R</a>&nbsp;<a href="#I:S">S</a>&nbsp;<a href="#I:T">T</a>&nbsp;<a href="#I:U">U</a>&nbsp;<a href="#I:V">V</a>&nbsp;<a href="#I:W">W</a>&nbsp;<a href="#I:Y">Y</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a><span class="vertical-separator">|</span><a href="constant-values.html">Constant&nbsp;Field&nbsp;Values</a>
 <h2 class="title" id="I:A">A</h2>
 <dl class="index">
 <dt><a href="yall/filter/VisionPoseFilter.html#acceptAll()" class="member-name-link">acceptAll()</a> - Static method in class yall.filter.<a href="yall/filter/VisionPoseFilter.html" title="class in yall.filter">VisionPoseFilter</a></dt>
@@ -98,6 +98,8 @@ first, with its timestamp and standard deviations.</div>
 <dt><a href="yall/cameras/LimelightWrapper.html#applyPipelineIndex(int)" class="member-name-link">applyPipelineIndex(int)</a> - Method in class yall.cameras.<a href="yall/cameras/LimelightWrapper.html" title="class in yall.cameras">LimelightWrapper</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="yall/cameras/PhotonVisionWrapper.html#applyPipelineIndex(int)" class="member-name-link">applyPipelineIndex(int)</a> - Method in class yall.cameras.<a href="yall/cameras/PhotonVisionWrapper.html" title="class in yall.cameras">PhotonVisionWrapper</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="yall/cameras/QuestNavWrapper.html#applyPipelineIndex(int)" class="member-name-link">applyPipelineIndex(int)</a> - Method in class yall.cameras.<a href="yall/cameras/QuestNavWrapper.html" title="class in yall.cameras">QuestNavWrapper</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="yall/cameras/SynapseWrapper.html#applyPipelineIndex(int)" class="member-name-link">applyPipelineIndex(int)</a> - Method in class yall.cameras.<a href="yall/cameras/SynapseWrapper.html" title="class in yall.cameras">SynapseWrapper</a></dt>
 <dd>&nbsp;</dd>
@@ -149,6 +151,10 @@ horizontal field of view.</div>
 </dl>
 <h2 class="title" id="I:C">C</h2>
 <dl class="index">
+<dt><a href="yall/VisionCamera.html#cacheRobotToCamera(org.wpilib.math.geometry.Transform3d)" class="member-name-link">cacheRobotToCamera(Transform3d)</a> - Method in class yall.<a href="yall/VisionCamera.html" title="class in yall">VisionCamera</a></dt>
+<dd>
+<div class="block">Updates the cached robot-to-camera transform without re-sending it to hardware.</div>
+</dd>
 <dt><a href="yall/sim/CameraModel.html" class="type-name-link" title="enum class in yall.sim">CameraModel</a> - Enum Class in <a href="yall/sim/package-summary.html">yall.sim</a></dt>
 <dd>
 <div class="block">Published specs of common FRC vision cameras, for simulating them.</div>
@@ -173,6 +179,16 @@ horizontal field of view.</div>
 <dd>
 <div class="block">Checks an estimate with optional average AprilTag image area.</div>
 </dd>
+<dt><a href="yall/cameras/QuestNavWrapper.html#checkEstimate(yall.results.VisionPoseEstimate,yall.filter.VisionPoseFilter,org.wpilib.fields.Field,double,double)" class="member-name-link">checkEstimate(VisionPoseEstimate, VisionPoseFilter, Field, double, double)</a> - Method in class yall.cameras.<a href="yall/cameras/QuestNavWrapper.html" title="class in yall.cameras">QuestNavWrapper</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="yall/VisionCamera.html#checkEstimate(yall.results.VisionPoseEstimate,yall.filter.VisionPoseFilter,org.wpilib.fields.Field,double,double)" class="member-name-link">checkEstimate(VisionPoseEstimate, VisionPoseFilter, Field, double, double)</a> - Method in class yall.<a href="yall/VisionCamera.html" title="class in yall">VisionCamera</a></dt>
+<dd>
+<div class="block">Runs the pose filter on an estimate.</div>
+</dd>
+<dt><a href="yall/filter/VisionPoseFilter.html#checkWithoutTags(yall.results.VisionPoseEstimate,org.wpilib.fields.Field,double)" class="member-name-link">checkWithoutTags(VisionPoseEstimate, Field, double)</a> - Method in class yall.filter.<a href="yall/filter/VisionPoseFilter.html" title="class in yall.filter">VisionPoseFilter</a></dt>
+<dd>
+<div class="block">Checks an estimate that doesn't come from AprilTags, such as a QuestNav headset's tracked pose.</div>
+</dd>
 <dt><a href="yall/results/VisionTarget.html#classId()" class="member-name-link">classId()</a> - Method in record class yall.results.<a href="yall/results/VisionTarget.html" title="class in yall.results">VisionTarget</a></dt>
 <dd>
 <div class="block">Returns the value of the <a href="./yall/results/VisionTarget.html#param-classId"><code>classId</code></a> record component.</div>
@@ -180,6 +196,10 @@ horizontal field of view.</div>
 <dt><a href="yall/sim/VisionSim.html#clearFaults()" class="member-name-link">clearFaults()</a> - Method in class yall.sim.<a href="yall/sim/VisionSim.html" title="class in yall.sim">VisionSim</a></dt>
 <dd>
 <div class="block">Clears any active blackout, stochastic dropout probability, and field-tag jitter.</div>
+</dd>
+<dt><a href="yall/cameras/QuestNavWrapper.html#close()" class="member-name-link">close()</a> - Method in class yall.cameras.<a href="yall/cameras/QuestNavWrapper.html" title="class in yall.cameras">QuestNavWrapper</a></dt>
+<dd>
+<div class="block">Closes the reset subscribers, then the parts every camera shares.</div>
 </dd>
 <dt><a href="yall/cameras/SynapseWrapper.html#close()" class="member-name-link">close()</a> - Method in class yall.cameras.<a href="yall/cameras/SynapseWrapper.html" title="class in yall.cameras">SynapseWrapper</a></dt>
 <dd>
@@ -305,6 +325,8 @@ rate) and the spread of the accepted poses (mean, standard deviations, sample co
 <dt><a href="yall/cameras/LimelightWrapper.html#getCamera()" class="member-name-link">getCamera()</a> - Method in class yall.cameras.<a href="yall/cameras/LimelightWrapper.html" title="class in yall.cameras">LimelightWrapper</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="yall/cameras/PhotonVisionWrapper.html#getCamera()" class="member-name-link">getCamera()</a> - Method in class yall.cameras.<a href="yall/cameras/PhotonVisionWrapper.html" title="class in yall.cameras">PhotonVisionWrapper</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="yall/cameras/QuestNavWrapper.html#getCamera()" class="member-name-link">getCamera()</a> - Method in class yall.cameras.<a href="yall/cameras/QuestNavWrapper.html" title="class in yall.cameras">QuestNavWrapper</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="yall/cameras/SynapseWrapper.html#getCamera()" class="member-name-link">getCamera()</a> - Method in class yall.cameras.<a href="yall/cameras/SynapseWrapper.html" title="class in yall.cameras">SynapseWrapper</a></dt>
 <dd>&nbsp;</dd>
@@ -541,6 +563,10 @@ horizontal and vertical field of view, small pixel noise, and the estimated late
 <div class="block">PhotonVision's pose estimator for this camera's simulated results, for settings YALL doesn't
 cover.</div>
 </dd>
+<dt><a href="yall/cameras/QuestNavWrapper.html#getStdDevs()" class="member-name-link">getStdDevs()</a> - Method in class yall.cameras.<a href="yall/cameras/QuestNavWrapper.html" title="class in yall.cameras">QuestNavWrapper</a></dt>
+<dd>
+<div class="block">The standard deviations given to accepted estimates.</div>
+</dd>
 <dt><a href="yall/filter/PoseFilterStats.html#getStdDevs()" class="member-name-link">getStdDevs()</a> - Method in class yall.filter.<a href="yall/filter/PoseFilterStats.html" title="class in yall.filter">PoseFilterStats</a></dt>
 <dd>
 <div class="block">How spread out the accepted poses are: the sample standard deviation of x (meters), y (meters)
@@ -582,6 +608,10 @@ for <a href="yall/filter/VisionPoseFilter.html#withStdDevs(org.wpilib.math.linal
 <dt><a href="yall/sim/CameraModel.html#getVerticalFovDegrees()" class="member-name-link">getVerticalFovDegrees()</a> - Method in enum class yall.sim.<a href="yall/sim/CameraModel.html" title="enum class in yall.sim">CameraModel</a></dt>
 <dd>
 <div class="block">Vertical field of view.</div>
+</dd>
+<dt><a href="yall/cameras/QuestNavWrapper.html#getVisionSim()" class="member-name-link">getVisionSim()</a> - Method in class yall.cameras.<a href="yall/cameras/QuestNavWrapper.html" title="class in yall.cameras">QuestNavWrapper</a></dt>
+<dd>
+<div class="block">The simulated world this headset is in, which <a href="yall/VisionSystem.html#updateSimulation(org.wpilib.math.geometry.Pose2d)"><code>VisionSystem.updateSimulation(Pose2d)</code></a> updates.</div>
 </dd>
 <dt><a href="yall/VisionCamera.html#getVisionSim()" class="member-name-link">getVisionSim()</a> - Method in class yall.<a href="yall/VisionCamera.html" title="class in yall">VisionCamera</a></dt>
 <dd>
@@ -683,9 +713,17 @@ currentTimeSeconds</code>.</div>
 <dd>
 <div class="block">Whether to publish to NetworkTables.</div>
 </dd>
+<dt><a href="yall/cameras/QuestNavWrapper.html#isPoseSet()" class="member-name-link">isPoseSet()</a> - Method in class yall.cameras.<a href="yall/cameras/QuestNavWrapper.html" title="class in yall.cameras">QuestNavWrapper</a></dt>
+<dd>
+<div class="block">Whether the headset's poses are on the field: it has confirmed a pose reset (or <a href="yall/cameras/QuestNavWrapper.html#trustCurrentPose()"><code>QuestNavWrapper.trustCurrentPose()</code></a> was called), and no newer reset is waiting for its response.</div>
+</dd>
 <dt><a href="yall/filter/VisionPoseFilter.html#isPreEnableAlignmentActive()" class="member-name-link">isPreEnableAlignmentActive()</a> - Method in class yall.filter.<a href="yall/filter/VisionPoseFilter.html" title="class in yall.filter">VisionPoseFilter</a></dt>
 <dd>
 <div class="block">Whether pre-enable alignment mode is currently active (configured and robot disabled).</div>
+</dd>
+<dt><a href="yall/cameras/QuestNavWrapper.html#isSimulated()" class="member-name-link">isSimulated()</a> - Method in class yall.cameras.<a href="yall/cameras/QuestNavWrapper.html" title="class in yall.cameras">QuestNavWrapper</a></dt>
+<dd>
+<div class="block">Whether this headset is giving simulated poses.</div>
 </dd>
 <dt><a href="yall/VisionCamera.html#isSimulated()" class="member-name-link">isSimulated()</a> - Method in class yall.<a href="yall/VisionCamera.html" title="class in yall">VisionCamera</a></dt>
 <dd>
@@ -706,6 +744,10 @@ currentTimeSeconds</code>.</div>
 <dt><a href="yall/VisionCameraConfig.html#isTelemetryEnabled()" class="member-name-link">isTelemetryEnabled()</a> - Method in class yall.<a href="yall/VisionCameraConfig.html" title="class in yall">VisionCameraConfig</a></dt>
 <dd>
 <div class="block">Whether the camera publishes telemetry.</div>
+</dd>
+<dt><a href="yall/cameras/QuestNavWrapper.html#isTracking()" class="member-name-link">isTracking()</a> - Method in class yall.cameras.<a href="yall/cameras/QuestNavWrapper.html" title="class in yall.cameras">QuestNavWrapper</a></dt>
+<dd>
+<div class="block">Whether the headset is tracking its pose.</div>
 </dd>
 </dl>
 <h2 class="title" id="I:L">L</h2>
@@ -778,6 +820,10 @@ resolution.</div>
 <dd>
 <div class="block">Name of the camera.</div>
 </dd>
+<dt><a href="yall/cameras/QuestNavWrapper.html#NAME" class="member-name-link">NAME</a> - Static variable in class yall.cameras.<a href="yall/cameras/QuestNavWrapper.html" title="class in yall.cameras">QuestNavWrapper</a></dt>
+<dd>
+<div class="block">The camera name QuestNav estimates and telemetry are reported under.</div>
+</dd>
 </dl>
 <h2 class="title" id="I:O">O</h2>
 <dl class="index">
@@ -836,6 +882,18 @@ are.</div>
 <div class="block">Name of the private PhotonVision camera made for a camera that isn't a PhotonVision camera.</div>
 </dd>
 </dl>
+<h2 class="title" id="I:Q">Q</h2>
+<dl class="index">
+<dt><a href="yall/cameras/QuestNavWrapper.html" class="type-name-link" title="class in yall.cameras">QuestNavWrapper</a> - Class in <a href="yall/cameras/package-summary.html">yall.cameras</a></dt>
+<dd>
+<div class="block">A QuestNav headset: a Meta Quest on the robot that tracks its own pose with its cameras and IMU,
+through QuestNavLib.</div>
+</dd>
+<dt><a href="yall/cameras/QuestNavWrapper.html#%3Cinit%3E(gg.questnav.questnav.QuestNav,yall.VisionCameraConfig)" class="member-name-link">QuestNavWrapper(QuestNav, VisionCameraConfig)</a> - Constructor for class yall.cameras.<a href="yall/cameras/QuestNavWrapper.html" title="class in yall.cameras">QuestNavWrapper</a></dt>
+<dd>
+<div class="block">Wraps a QuestNav headset.</div>
+</dd>
+</dl>
 <h2 class="title" id="I:R">R</h2>
 <dl class="index">
 <dt><a href="yall/cameras/PhotonVisionFrames.html#read(java.lang.String,org.photonvision.PhotonCamera,org.photonvision.PhotonPoseEstimator,yall.PoseEstimationMode)" class="member-name-link">read(String, PhotonCamera, PhotonPoseEstimator, PoseEstimationMode)</a> - Static method in class yall.cameras.<a href="yall/cameras/PhotonVisionFrames.html" title="class in yall.cameras">PhotonVisionFrames</a></dt>
@@ -845,6 +903,8 @@ are.</div>
 <dt><a href="yall/cameras/LimelightWrapper.html#readConnected()" class="member-name-link">readConnected()</a> - Method in class yall.cameras.<a href="yall/cameras/LimelightWrapper.html" title="class in yall.cameras">LimelightWrapper</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="yall/cameras/PhotonVisionWrapper.html#readConnected()" class="member-name-link">readConnected()</a> - Method in class yall.cameras.<a href="yall/cameras/PhotonVisionWrapper.html" title="class in yall.cameras">PhotonVisionWrapper</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="yall/cameras/QuestNavWrapper.html#readConnected()" class="member-name-link">readConnected()</a> - Method in class yall.cameras.<a href="yall/cameras/QuestNavWrapper.html" title="class in yall.cameras">QuestNavWrapper</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="yall/cameras/SynapseWrapper.html#readConnected()" class="member-name-link">readConnected()</a> - Method in class yall.cameras.<a href="yall/cameras/SynapseWrapper.html" title="class in yall.cameras">SynapseWrapper</a></dt>
 <dd>&nbsp;</dd>
@@ -856,6 +916,8 @@ are.</div>
 <dd>&nbsp;</dd>
 <dt><a href="yall/cameras/PhotonVisionWrapper.html#readFrames()" class="member-name-link">readFrames()</a> - Method in class yall.cameras.<a href="yall/cameras/PhotonVisionWrapper.html" title="class in yall.cameras">PhotonVisionWrapper</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="yall/cameras/QuestNavWrapper.html#readFrames()" class="member-name-link">readFrames()</a> - Method in class yall.cameras.<a href="yall/cameras/QuestNavWrapper.html" title="class in yall.cameras">QuestNavWrapper</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="yall/cameras/SynapseWrapper.html#readFrames()" class="member-name-link">readFrames()</a> - Method in class yall.cameras.<a href="yall/cameras/SynapseWrapper.html" title="class in yall.cameras">SynapseWrapper</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="yall/VisionCamera.html#readFrames()" class="member-name-link">readFrames()</a> - Method in class yall.<a href="yall/VisionCamera.html" title="class in yall">VisionCamera</a></dt>
@@ -865,6 +927,8 @@ are.</div>
 <dt><a href="yall/cameras/LimelightWrapper.html#readPipelineIndex()" class="member-name-link">readPipelineIndex()</a> - Method in class yall.cameras.<a href="yall/cameras/LimelightWrapper.html" title="class in yall.cameras">LimelightWrapper</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="yall/cameras/PhotonVisionWrapper.html#readPipelineIndex()" class="member-name-link">readPipelineIndex()</a> - Method in class yall.cameras.<a href="yall/cameras/PhotonVisionWrapper.html" title="class in yall.cameras">PhotonVisionWrapper</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="yall/cameras/QuestNavWrapper.html#readPipelineIndex()" class="member-name-link">readPipelineIndex()</a> - Method in class yall.cameras.<a href="yall/cameras/QuestNavWrapper.html" title="class in yall.cameras">QuestNavWrapper</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="yall/cameras/SynapseWrapper.html#readPipelineIndex()" class="member-name-link">readPipelineIndex()</a> - Method in class yall.cameras.<a href="yall/cameras/SynapseWrapper.html" title="class in yall.cameras">SynapseWrapper</a></dt>
 <dd>&nbsp;</dd>
@@ -955,6 +1019,14 @@ are.</div>
 <dd>
 <div class="block">Gives every camera the robot's orientation on the field: the yaw from your pose estimator, the
 roll and pitch from the gyro.</div>
+</dd>
+<dt><a href="yall/cameras/QuestNavWrapper.html#setRobotPose(org.wpilib.math.geometry.Pose2d)" class="member-name-link">setRobotPose(Pose2d)</a> - Method in class yall.cameras.<a href="yall/cameras/QuestNavWrapper.html" title="class in yall.cameras">QuestNavWrapper</a></dt>
+<dd>
+<div class="block">Tells the headset where the robot is, on the floor.</div>
+</dd>
+<dt><a href="yall/cameras/QuestNavWrapper.html#setRobotPose(org.wpilib.math.geometry.Pose3d)" class="member-name-link">setRobotPose(Pose3d)</a> - Method in class yall.cameras.<a href="yall/cameras/QuestNavWrapper.html" title="class in yall.cameras">QuestNavWrapper</a></dt>
+<dd>
+<div class="block">Tells the headset where the robot is, which puts its poses on the field.</div>
 </dd>
 <dt><a href="yall/VisionCamera.html#setRobotToCamera(org.wpilib.math.geometry.Transform3d)" class="member-name-link">setRobotToCamera(Transform3d)</a> - Method in class yall.<a href="yall/VisionCamera.html" title="class in yall">VisionCamera</a></dt>
 <dd>
@@ -1054,6 +1126,10 @@ with a lowest-ambiguity fallback, and Synapse's field-space camera pose.</div>
 <dt><a href="yall/cameras/PhotonVisionFrames.html#toVisionResult(java.lang.String,org.photonvision.targeting.PhotonPipelineResult)" class="member-name-link">toVisionResult(String, PhotonPipelineResult)</a> - Static method in class yall.cameras.<a href="yall/cameras/PhotonVisionFrames.html" title="class in yall.cameras">PhotonVisionFrames</a></dt>
 <dd>
 <div class="block">Turns one PhotonVision result into a YALL result.</div>
+</dd>
+<dt><a href="yall/cameras/QuestNavWrapper.html#trustCurrentPose()" class="member-name-link">trustCurrentPose()</a> - Method in class yall.cameras.<a href="yall/cameras/QuestNavWrapper.html" title="class in yall.cameras">QuestNavWrapper</a></dt>
+<dd>
+<div class="block">Accepts the pose the headset already has, without resetting it.</div>
 </dd>
 </dl>
 <h2 class="title" id="I:U">U</h2>
@@ -1394,6 +1470,10 @@ ambiguity-weighted covariance).</div>
 <div class="block">Sets how standard deviations are computed for accepted estimates: <code>base * (1 + d² /
 distanceDivisor)</code>, where d is the average tag distance in meters.</div>
 </dd>
+<dt><a href="yall/cameras/QuestNavWrapper.html#withStdDevs(org.wpilib.units.measure.Distance,org.wpilib.units.measure.Angle)" class="member-name-link">withStdDevs(Distance, Angle)</a> - Method in class yall.cameras.<a href="yall/cameras/QuestNavWrapper.html" title="class in yall.cameras">QuestNavWrapper</a></dt>
+<dd>
+<div class="block">Sets the standard deviations given to accepted estimates.</div>
+</dd>
 <dt><a href="yall/filter/VisionPoseFilter.html#withStdDevScale(double)" class="member-name-link">withStdDevScale(double)</a> - Method in class yall.filter.<a href="yall/filter/VisionPoseFilter.html" title="class in yall.filter">VisionPoseFilter</a></dt>
 <dd>
 <div class="block">Applies a constant multiplier to accepted X/Y standard deviations (for example, tightening
@@ -1441,7 +1521,8 @@ WPILib pose estimator.</div>
 </dd>
 <dt><a href="yall/cameras/package-summary.html">yall.cameras</a> - package yall.cameras</dt>
 <dd>
-<div class="block"><a href="yall/VisionCamera.html" title="class in yall"><code>VisionCamera</code></a> wrappers for PhotonVision, Limelight and Synapse cameras.</div>
+<div class="block"><a href="yall/VisionCamera.html" title="class in yall"><code>VisionCamera</code></a> wrappers for PhotonVision, Limelight and Synapse cameras, and for
+QuestNav headsets.</div>
 </dd>
 <dt><a href="yall/filter/package-summary.html">yall.filter</a> - package yall.filter</dt>
 <dd>
@@ -1464,7 +1545,7 @@ WPILib pose estimator.</div>
 <div class="block">Returns the value of the <a href="./yall/results/VisionTarget.html#param-yawDegrees"><code>yawDegrees</code></a> record component.</div>
 </dd>
 </dl>
-<a href="#I:A">A</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:D">D</a>&nbsp;<a href="#I:E">E</a>&nbsp;<a href="#I:F">F</a>&nbsp;<a href="#I:G">G</a>&nbsp;<a href="#I:H">H</a>&nbsp;<a href="#I:I">I</a>&nbsp;<a href="#I:L">L</a>&nbsp;<a href="#I:M">M</a>&nbsp;<a href="#I:N">N</a>&nbsp;<a href="#I:O">O</a>&nbsp;<a href="#I:P">P</a>&nbsp;<a href="#I:R">R</a>&nbsp;<a href="#I:S">S</a>&nbsp;<a href="#I:T">T</a>&nbsp;<a href="#I:U">U</a>&nbsp;<a href="#I:V">V</a>&nbsp;<a href="#I:W">W</a>&nbsp;<a href="#I:Y">Y</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a></main>
+<a href="#I:A">A</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:D">D</a>&nbsp;<a href="#I:E">E</a>&nbsp;<a href="#I:F">F</a>&nbsp;<a href="#I:G">G</a>&nbsp;<a href="#I:H">H</a>&nbsp;<a href="#I:I">I</a>&nbsp;<a href="#I:L">L</a>&nbsp;<a href="#I:M">M</a>&nbsp;<a href="#I:N">N</a>&nbsp;<a href="#I:O">O</a>&nbsp;<a href="#I:P">P</a>&nbsp;<a href="#I:Q">Q</a>&nbsp;<a href="#I:R">R</a>&nbsp;<a href="#I:S">S</a>&nbsp;<a href="#I:T">T</a>&nbsp;<a href="#I:U">U</a>&nbsp;<a href="#I:V">V</a>&nbsp;<a href="#I:W">W</a>&nbsp;<a href="#I:Y">Y</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a><span class="vertical-separator">|</span><a href="constant-values.html">Constant&nbsp;Field&nbsp;Values</a></main>
 </div>
 </body>
 </html>
