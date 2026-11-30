@@ -53,8 +53,14 @@ loadScripts(document, 'script');</script>
 <div class="toc-header">Contents&nbsp;<input type="text" class="filter-input" disabled placeholder="Filter contents (type .)" aria-label="Filter table of contents" autocomplete="off" spellcheck="false"><input type="reset" class="reset-filter" disabled tabindex="-1" value="Reset"></div>
 <ol class="toc-list" tabindex="-1">
 <li><a href="#" tabindex="0">Description</a></li>
+<li><a href="#field-summary" tabindex="0">Field Summary</a></li>
 <li><a href="#constructor-summary" tabindex="0">Constructor Summary</a></li>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
+<li><a href="#field-detail" tabindex="0">Field Details</a>
+<ol class="toc-list">
+<li><a href="#DEFAULT_DISCONNECT_DEBOUNCE" tabindex="0">DEFAULT_DISCONNECT_DEBOUNCE</a></li>
+</ol>
+</li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
 <li><a href="#%3Cinit%3E(yall.VisionCamera...)" tabindex="0">VisionSystem(VisionCamera...)</a></li>
@@ -62,12 +68,23 @@ loadScripts(document, 'script');</script>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
+<li><a href="#withDisconnectDebounce(org.wpilib.units.measure.Time)" tabindex="0">withDisconnectDebounce(Time)</a></li>
+<li><a href="#withDisconnectAlerts(boolean)" tabindex="0">withDisconnectAlerts(boolean)</a></li>
+<li><a href="#onCameraDisconnected(java.util.function.Consumer)" tabindex="0">onCameraDisconnected(Consumer)</a></li>
+<li><a href="#onCameraReconnected(java.util.function.Consumer)" tabindex="0">onCameraReconnected(Consumer)</a></li>
 <li><a href="#update()" tabindex="0">update()</a></li>
+<li><a href="#update(double)" tabindex="0">update(double)</a></li>
 <li><a href="#updateSimulation(org.wpilib.math.geometry.Pose2d)" tabindex="0">updateSimulation(Pose2d)</a></li>
 <li><a href="#setRobotOrientation(org.wpilib.math.geometry.Rotation3d,org.wpilib.units.measure.AngularVelocity)" tabindex="0">setRobotOrientation(Rotation3d, AngularVelocity)</a></li>
 <li><a href="#setRobotOrientation(org.wpilib.math.geometry.Rotation2d,org.wpilib.units.measure.AngularVelocity)" tabindex="0">setRobotOrientation(Rotation2d, AngularVelocity)</a></li>
 <li><a href="#setRobotOrientation(org.wpilib.math.geometry.Rotation2d)" tabindex="0">setRobotOrientation(Rotation2d)</a></li>
 <li><a href="#getCameras()" tabindex="0">getCameras()</a></li>
+<li><a href="#getCamera(java.lang.String)" tabindex="0">getCamera(String)</a></li>
+<li><a href="#setPipelineIndex(java.lang.String,int)" tabindex="0">setPipelineIndex(String, int)</a></li>
+<li><a href="#getConnectedCameras()" tabindex="0">getConnectedCameras()</a></li>
+<li><a href="#getDisconnectedCameras()" tabindex="0">getDisconnectedCameras()</a></li>
+<li><a href="#getConnectedCameraCount()" tabindex="0">getConnectedCameraCount()</a></li>
+<li><a href="#hasConnectedCamera()" tabindex="0">hasConnectedCamera()</a></li>
 <li><a href="#getEstimatedPoses()" tabindex="0">getEstimatedPoses()</a></li>
 <li><a href="#forEachEstimatedPose(java.util.function.Consumer)" tabindex="0">forEachEstimatedPose(Consumer)</a></li>
 <li><a href="#addVisionMeasurements(org.wpilib.math.estimator.PoseEstimator)" tabindex="0">addVisionMeasurements(PoseEstimator)</a></li>
@@ -96,7 +113,11 @@ loadScripts(document, 'script');</script>
 implements <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/AutoCloseable.html" title="class or interface in java.lang" class="external-link">AutoCloseable</a></span></div>
 <div class="block">Several <a href="VisionCamera.html" title="class in yall"><code>VisionCamera</code></a>s working together, from any mix of vendors.
 
-<pre><code>VisionSystem vision = new VisionSystem(frontLimelight, backPhoton, sideSynapse);
+<pre><code>VisionSystem vision =
+    new VisionSystem(frontLimelight, backPhoton, sideSynapse)
+        .withDisconnectDebounce(VisionSystem.DEFAULT_DISCONNECT_DEBOUNCE)
+        .withDisconnectAlerts(true)
+        .onCameraDisconnected(cam -&gt; sideSynapse.setPipelineIndex(APRILTAG_PIPELINE));
 
 public void periodic() {
   vision.setRobotOrientation(poseEstimator.getEstimatedPosition().getRotation(), gyro.getYawRate());
@@ -118,6 +139,23 @@ the cameras' estimates first: that loses their timestamps and standard deviation
 </section>
 <section class="summary">
 <ul class="summary-list">
+<!-- =========== FIELD SUMMARY =========== -->
+<li>
+<section class="field-summary" id="field-summary">
+<h2>Field Summary</h2>
+<div class="caption"><span>Fields</span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Field</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>static final <a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Time.html" title="class or interface in org.wpilib.units.measure" class="external-link">Time</a></code></div>
+<div class="col-second even-row-color"><code><a href="#DEFAULT_DISCONNECT_DEBOUNCE" class="member-name-link">DEFAULT_DISCONNECT_DEBOUNCE</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Default debounce duration before a disconnected camera triggers alerts or failover callbacks.</div>
+</div>
+</div>
+</section>
+</li>
 <!-- ======== CONSTRUCTOR SUMMARY ======== -->
 <li>
 <section class="constructor-summary" id="constructor-summary">
@@ -153,22 +191,65 @@ first, with its timestamp and standard deviations.</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#close()" class="member-name-link">close</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Closes every camera.</div>
+<div class="block">Closes every camera and any active disconnect alerts.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#forEachEstimatedPose(java.util.function.Consumer)" class="member-name-link">forEachEstimatedPose</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="results/VisionPoseEstimate.html" title="class in yall.results">VisionPoseEstimate</a>&gt;&nbsp;consumer)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Passes every accepted estimate from the last <a href="#update()"><code>update()</code></a> to a consumer, oldest first.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="VisionCamera.html" title="class in yall">VisionCamera</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCameras()" class="member-name-link">getCameras</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="VisionCamera.html" title="class in yall">VisionCamera</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCamera(java.lang.String)" class="member-name-link">getCamera</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Looks up a camera in this system by its configured name.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="VisionCamera.html" title="class in yall">VisionCamera</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCameras()" class="member-name-link">getCameras</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The cameras in this system.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getConnectedCameraCount()" class="member-name-link">getConnectedCameraCount</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Number of cameras currently reporting connected.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="VisionCamera.html" title="class in yall">VisionCamera</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getConnectedCameras()" class="member-name-link">getConnectedCameras</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Cameras that are currently connected.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="VisionCamera.html" title="class in yall">VisionCamera</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDisconnectedCameras()" class="member-name-link">getDisconnectedCameras</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Cameras that are currently disconnected.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="results/VisionPoseEstimate.html" title="class in yall.results">VisionPoseEstimate</a>&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEstimatedPoses()" class="member-name-link">getEstimatedPoses</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Every accepted estimate from every camera in the last <a href="#update()"><code>update()</code></a>.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasConnectedCamera()" class="member-name-link">hasConnectedCamera</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Whether at least one camera in this system is currently connected.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="VisionSystem.html" title="class in yall">VisionSystem</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#onCameraDisconnected(java.util.function.Consumer)" class="member-name-link">onCameraDisconnected</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="VisionCamera.html" title="class in yall">VisionCamera</a>&gt;&nbsp;callback)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Registers an edge-triggered callback invoked once when a camera transitions into the
+disconnected state (after any configured <a href="#withDisconnectDebounce(org.wpilib.units.measure.Time)"><code>withDisconnectDebounce(Time)</code></a>).</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="VisionSystem.html" title="class in yall">VisionSystem</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#onCameraReconnected(java.util.function.Consumer)" class="member-name-link">onCameraReconnected</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="VisionCamera.html" title="class in yall">VisionCamera</a>&gt;&nbsp;callback)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Registers an edge-triggered callback invoked once when a previously disconnected camera
+reconnects.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setPipelineIndex(java.lang.String,int)" class="member-name-link">setPipelineIndex</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;cameraName,
+ int&nbsp;pipelineIndex)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Switches the pipeline on a named camera in this system.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setRobotOrientation(org.wpilib.math.geometry.Rotation2d)" class="member-name-link">setRobotOrientation</a><wbr>(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/geometry/Rotation2d.html" title="class or interface in org.wpilib.math.geometry" class="external-link">Rotation2d</a>&nbsp;heading)</code></div>
@@ -191,12 +272,30 @@ roll and pitch from the gyro.</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#update()" class="member-name-link">update</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Updates every camera.</div>
+<div class="block">Updates every camera and evaluates connection health.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateSimulation(org.wpilib.math.geometry.Pose2d)" class="member-name-link">updateSimulation</a><wbr>(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/geometry/Pose2d.html" title="class or interface in org.wpilib.math.geometry" class="external-link">Pose2d</a>&nbsp;robotPose)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#update(double)" class="member-name-link">update</a><wbr>(double&nbsp;nowSeconds)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Updates every camera and evaluates connection health using an explicit monotonic timestamp
+(useful for deterministic unit tests and log replay).</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateSimulation(org.wpilib.math.geometry.Pose2d)" class="member-name-link">updateSimulation</a><wbr>(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/geometry/Pose2d.html" title="class or interface in org.wpilib.math.geometry" class="external-link">Pose2d</a>&nbsp;robotPose)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Updates the simulated worlds the cameras are in.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="VisionSystem.html" title="class in yall">VisionSystem</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withDisconnectAlerts(boolean)" class="member-name-link">withDisconnectAlerts</a><wbr>(boolean&nbsp;enabled)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Enables or disables automatic WPILib <a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.util/org/wpilib/util/Alert.html" title="class or interface in org.wpilib.util" class="external-link"><code>Alert</code></a>s when a camera disconnects.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="VisionSystem.html" title="class in yall">VisionSystem</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withDisconnectDebounce(org.wpilib.units.measure.Time)" class="member-name-link">withDisconnectDebounce</a><wbr>(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Time.html" title="class or interface in org.wpilib.units.measure" class="external-link">Time</a>&nbsp;debounce)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets how long a camera must remain disconnected before <a href="#onCameraDisconnected(java.util.function.Consumer)"><code>onCameraDisconnected(Consumer)</code></a>
+and <a href="#withDisconnectAlerts(boolean)"><code>withDisconnectAlerts(boolean)</code></a> activate, preventing brief NetworkTables hiccups
+from flapping failover logic.</div>
 </div>
 </div>
 </div>
@@ -210,6 +309,23 @@ roll and pitch from the gyro.</div>
 </section>
 <section class="details">
 <ul class="details-list">
+<!-- ============ FIELD DETAIL =========== -->
+<li>
+<section class="field-details" id="field-detail">
+<h2>Field Details</h2>
+<ul class="member-list">
+<li>
+<section class="detail" id="DEFAULT_DISCONNECT_DEBOUNCE">
+<h3>DEFAULT_DISCONNECT_DEBOUNCE</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Time.html" title="class or interface in org.wpilib.units.measure" class="external-link">Time</a></span>&nbsp;<span class="element-name">DEFAULT_DISCONNECT_DEBOUNCE</span></div>
+<div class="block">Default debounce duration before a disconnected camera triggers alerts or failover callbacks.</div>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
 <!-- ========= CONSTRUCTOR DETAIL ======== -->
 <li>
 <section class="constructor-details" id="constructor-detail">
@@ -237,11 +353,92 @@ roll and pitch from the gyro.</div>
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
+<section class="detail" id="withDisconnectDebounce(org.wpilib.units.measure.Time)">
+<h3>withDisconnectDebounce</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="VisionSystem.html" title="class in yall">VisionSystem</a></span>&nbsp;<span class="element-name">withDisconnectDebounce</span><wbr><span class="parameters">(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Time.html" title="class or interface in org.wpilib.units.measure" class="external-link">Time</a>&nbsp;debounce)</span></div>
+<div class="block">Sets how long a camera must remain disconnected before <a href="#onCameraDisconnected(java.util.function.Consumer)"><code>onCameraDisconnected(Consumer)</code></a>
+and <a href="#withDisconnectAlerts(boolean)"><code>withDisconnectAlerts(boolean)</code></a> activate, preventing brief NetworkTables hiccups
+from flapping failover logic.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>debounce</code> - Non-negative debounce duration (e.g. <a href="#DEFAULT_DISCONNECT_DEBOUNCE"><code>DEFAULT_DISCONNECT_DEBOUNCE</code></a>).
+    <code>null</code> disables debouncing (immediate reporting).</dd>
+<dt>Returns:</dt>
+<dd>This vision system, for chaining.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="withDisconnectAlerts(boolean)">
+<h3>withDisconnectAlerts</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="VisionSystem.html" title="class in yall">VisionSystem</a></span>&nbsp;<span class="element-name">withDisconnectAlerts</span><wbr><span class="parameters">(boolean&nbsp;enabled)</span></div>
+<div class="block">Enables or disables automatic WPILib <a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.util/org/wpilib/util/Alert.html" title="class or interface in org.wpilib.util" class="external-link"><code>Alert</code></a>s when a camera disconnects.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>enabled</code> - <code>true</code> to publish a high-priority <a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.util/org/wpilib/util/Alert.html" title="class or interface in org.wpilib.util" class="external-link"><code>Alert</code></a> per disconnected camera.</dd>
+<dt>Returns:</dt>
+<dd>This vision system, for chaining.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="onCameraDisconnected(java.util.function.Consumer)">
+<h3>onCameraDisconnected</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="VisionSystem.html" title="class in yall">VisionSystem</a></span>&nbsp;<span class="element-name">onCameraDisconnected</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="VisionCamera.html" title="class in yall">VisionCamera</a>&gt;&nbsp;callback)</span></div>
+<div class="block">Registers an edge-triggered callback invoked once when a camera transitions into the
+disconnected state (after any configured <a href="#withDisconnectDebounce(org.wpilib.units.measure.Time)"><code>withDisconnectDebounce(Time)</code></a>). Useful for
+active multi-camera failover, such as switching a surviving game-piece camera to an AprilTag
+pipeline when the primary localization camera drops mid-match.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>callback</code> - Callback receiving the disconnected camera, or <code>null</code> to clear.</dd>
+<dt>Returns:</dt>
+<dd>This vision system, for chaining.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="onCameraReconnected(java.util.function.Consumer)">
+<h3>onCameraReconnected</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="VisionSystem.html" title="class in yall">VisionSystem</a></span>&nbsp;<span class="element-name">onCameraReconnected</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="VisionCamera.html" title="class in yall">VisionCamera</a>&gt;&nbsp;callback)</span></div>
+<div class="block">Registers an edge-triggered callback invoked once when a previously disconnected camera
+reconnects.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>callback</code> - Callback receiving the reconnected camera, or <code>null</code> to clear.</dd>
+<dt>Returns:</dt>
+<dd>This vision system, for chaining.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="update()">
 <h3>update</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">update</span>()</div>
-<div class="block">Updates every camera. Call once per loop.</div>
+<div class="block">Updates every camera and evaluates connection health. Call once per loop.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="update(double)">
+<h3>update</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">update</span><wbr><span class="parameters">(double&nbsp;nowSeconds)</span></div>
+<div class="block">Updates every camera and evaluates connection health using an explicit monotonic timestamp
+(useful for deterministic unit tests and log replay).</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>nowSeconds</code> - Current monotonic timestamp in seconds.</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -335,6 +532,90 @@ roll and pitch from the gyro.</div>
 </section>
 </li>
 <li>
+<section class="detail" id="getCamera(java.lang.String)">
+<h3>getCamera</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="VisionCamera.html" title="class in yall">VisionCamera</a>&gt;</span>&nbsp;<span class="element-name">getCamera</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="block">Looks up a camera in this system by its configured name.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>name</code> - Camera name.</dd>
+<dt>Returns:</dt>
+<dd>Matching camera, or empty if not found.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setPipelineIndex(java.lang.String,int)">
+<h3>setPipelineIndex</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">setPipelineIndex</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;cameraName,
+ int&nbsp;pipelineIndex)</span></div>
+<div class="block">Switches the pipeline on a named camera in this system.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>cameraName</code> - Name of the camera to switch.</dd>
+<dd><code>pipelineIndex</code> - Target pipeline index.</dd>
+<dt>Returns:</dt>
+<dd><code>true</code> if the camera was found and switched, <code>false</code> otherwise.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getConnectedCameras()">
+<h3>getConnectedCameras</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="VisionCamera.html" title="class in yall">VisionCamera</a>&gt;</span>&nbsp;<span class="element-name">getConnectedCameras</span>()</div>
+<div class="block">Cameras that are currently connected.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>Connected cameras in registration order.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getDisconnectedCameras()">
+<h3>getDisconnectedCameras</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="VisionCamera.html" title="class in yall">VisionCamera</a>&gt;</span>&nbsp;<span class="element-name">getDisconnectedCameras</span>()</div>
+<div class="block">Cameras that are currently disconnected.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>Disconnected cameras in registration order.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getConnectedCameraCount()">
+<h3>getConnectedCameraCount</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getConnectedCameraCount</span>()</div>
+<div class="block">Number of cameras currently reporting connected.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>Count of connected cameras.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="hasConnectedCamera()">
+<h3>hasConnectedCamera</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">hasConnectedCamera</span>()</div>
+<div class="block">Whether at least one camera in this system is currently connected.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd><code>true</code> if one or more cameras are connected.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="getEstimatedPoses()">
 <h3>getEstimatedPoses</h3>
 <div class="horizontal-scroll">
@@ -381,7 +662,7 @@ first, with its timestamp and standard deviations. Call it once per loop, after 
 <h3>close</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">close</span>()</div>
-<div class="block">Closes every camera.</div>
+<div class="block">Closes every camera and any active disconnect alerts.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/AutoCloseable.html#close()" title="class or interface in java.lang" class="external-link">close</a></code>&nbsp;in interface&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/AutoCloseable.html" title="class or interface in java.lang" class="external-link">AutoCloseable</a></code></dd>
