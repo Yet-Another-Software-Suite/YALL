@@ -78,6 +78,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#cacheRobotToCamera(org.wpilib.math.geometry.Transform3d)" tabindex="0">cacheRobotToCamera(Transform3d)</a></li>
 <li><a href="#getCamera()" tabindex="0">getCamera()</a></li>
 <li><a href="#update()" tabindex="0">update()</a></li>
+<li><a href="#checkEstimate(yall.results.VisionPoseEstimate,yall.filter.VisionPoseFilter,org.wpilib.fields.Field,double,double)" tabindex="0">checkEstimate(VisionPoseEstimate, VisionPoseFilter, Field, double, double)</a></li>
 <li><a href="#setRobotOrientation(org.wpilib.math.geometry.Rotation3d,org.wpilib.units.measure.AngularVelocity)" tabindex="0">setRobotOrientation(Rotation3d, AngularVelocity)</a></li>
 <li><a href="#setRobotOrientation(org.wpilib.math.geometry.Rotation2d,org.wpilib.units.measure.AngularVelocity)" tabindex="0">setRobotOrientation(Rotation2d, AngularVelocity)</a></li>
 <li><a href="#setRobotOrientation(org.wpilib.math.geometry.Rotation2d)" tabindex="0">setRobotOrientation(Rotation2d)</a></li>
@@ -128,7 +129,7 @@ loadScripts(document, 'script');</script>
 </dl>
 <dl class="notes">
 <dt>Direct Known Subclasses:</dt>
-<dd><code><a href="cameras/LimelightWrapper.html" title="class in yall.cameras">LimelightWrapper</a>, <a href="cameras/PhotonVisionWrapper.html" title="class in yall.cameras">PhotonVisionWrapper</a>, <a href="cameras/SynapseWrapper.html" title="class in yall.cameras">SynapseWrapper</a></code></dd>
+<dd><code><a href="cameras/LimelightWrapper.html" title="class in yall.cameras">LimelightWrapper</a>, <a href="cameras/PhotonVisionWrapper.html" title="class in yall.cameras">PhotonVisionWrapper</a>, <a href="cameras/QuestNavWrapper.html" title="class in yall.cameras">QuestNavWrapper</a>, <a href="cameras/SynapseWrapper.html" title="class in yall.cameras">SynapseWrapper</a></code></dd>
 </dl>
 <hr>
 <div class="horizontal-scroll">
@@ -144,7 +145,11 @@ robot it reads the vendor's library; in simulation it reads a PhotonVision camer
 <pre><code>VisionCamera front = new LimelightWrapper(new Limelight("limelight-front"), frontConfig);
 VisionCamera back = new PhotonVisionWrapper(new PhotonCamera("back"), backConfig);
 VisionCamera side = new SynapseWrapper(new SynapseCamera("side"), sideConfig);
+VisionCamera quest = new QuestNavWrapper(new QuestNav(), questConfig);
 </code></pre>
+
+<p>A QuestNav headset isn't a camera, but it gives robot poses the same way, so it is one here
+too. See <a href="cameras/QuestNavWrapper.html" title="class in yall.cameras"><code>QuestNavWrapper</code></a>.
 
 <p>Call <a href="#update()"><code>update()</code></a> once per loop (or <a href="VisionSystem.html#update()"><code>VisionSystem.update()</code></a> for several cameras),
 then read <a href="#getLatestResult()"><code>getLatestResult()</code></a>, <a href="#getEstimatedPose()"><code>getEstimatedPose()</code></a> and the other getters. They all
@@ -233,190 +238,199 @@ first, with its timestamp and standard deviations.</div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Updates the cached robot-to-camera transform without re-sending it to hardware.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#close()" class="member-name-link">close</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#checkEstimate(yall.results.VisionPoseEstimate,yall.filter.VisionPoseFilter,org.wpilib.fields.Field,double,double)" class="member-name-link">checkEstimate</a><wbr>(<a href="results/VisionPoseEstimate.html" title="class in yall.results">VisionPoseEstimate</a>&nbsp;estimate,
+ <a href="filter/VisionPoseFilter.html" title="class in yall.filter">VisionPoseFilter</a>&nbsp;filter,
+ <a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.gamefields/org/wpilib/fields/Field.html" title="class or interface in org.wpilib.fields" class="external-link">Field</a>&nbsp;field,
+ double&nbsp;nowSeconds,
+ double&nbsp;averageTagAreaPercent)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Removes the camera from simulation and closes its telemetry.</div>
+<div class="block">Runs the pose filter on an estimate.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#forEachEstimatedPose(java.util.function.Consumer)" class="member-name-link">forEachEstimatedPose</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="results/VisionPoseEstimate.html" title="class in yall.results">VisionPoseEstimate</a>&gt;&nbsp;consumer)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#close()" class="member-name-link">close</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Removes the camera from simulation and closes its telemetry.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#forEachEstimatedPose(java.util.function.Consumer)" class="member-name-link">forEachEstimatedPose</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="results/VisionPoseEstimate.html" title="class in yall.results">VisionPoseEstimate</a>&gt;&nbsp;consumer)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Passes every accepted estimate from the last <a href="#update()"><code>update()</code></a> to a consumer, oldest first.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="results/VisionTarget.html" title="class in yall.results">VisionTarget</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBestTarget()" class="member-name-link">getBestTarget</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="results/VisionTarget.html" title="class in yall.results">VisionTarget</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBestTarget()" class="member-name-link">getBestTarget</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The best target in the newest frame.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>abstract <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getCamera()" class="member-name-link">getCamera</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>abstract <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getCamera()" class="member-name-link">getCamera</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">The vendor's camera object, for settings YALL doesn't cover.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/geometry/Pose3d.html" title="class or interface in org.wpilib.math.geometry" class="external-link">Pose3d</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCameraFieldPose()" class="member-name-link">getCameraFieldPose</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/geometry/Pose3d.html" title="class or interface in org.wpilib.math.geometry" class="external-link">Pose3d</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCameraFieldPose()" class="member-name-link">getCameraFieldPose</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Where the camera itself is on the field, worked out from the AprilTags in the newest frame
 alone.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;org.photonvision.simulation.PhotonCameraSim&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCameraSim()" class="member-name-link">getCameraSim</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;org.photonvision.simulation.PhotonCameraSim&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCameraSim()" class="member-name-link">getCameraSim</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The camera's PhotonVision simulation, for settings YALL doesn't cover.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/geometry/Rotation2d.html" title="class or interface in org.wpilib.math.geometry" class="external-link">Rotation2d</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCameraYawOnRobot(org.wpilib.math.geometry.Rotation2d)" class="member-name-link">getCameraYawOnRobot</a><wbr>(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/geometry/Rotation2d.html" title="class or interface in org.wpilib.math.geometry" class="external-link">Rotation2d</a>&nbsp;robotHeading)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/geometry/Rotation2d.html" title="class or interface in org.wpilib.math.geometry" class="external-link">Rotation2d</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCameraYawOnRobot(org.wpilib.math.geometry.Rotation2d)" class="member-name-link">getCameraYawOnRobot</a><wbr>(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/geometry/Rotation2d.html" title="class or interface in org.wpilib.math.geometry" class="external-link">Rotation2d</a>&nbsp;robotHeading)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Which way the camera points relative to the robot, from what it sees: the camera's heading on
 the field (<a href="#getCameraFieldPose()"><code>getCameraFieldPose()</code></a>) minus the robot's heading.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="VisionCameraConfig.html" title="class in yall">VisionCameraConfig</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getConfig()" class="member-name-link">getConfig</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="VisionCameraConfig.html" title="class in yall">VisionCameraConfig</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getConfig()" class="member-name-link">getConfig</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The camera's config.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="results/VisionPoseEstimate.html" title="class in yall.results">VisionPoseEstimate</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEstimatedPose()" class="member-name-link">getEstimatedPose</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="results/VisionPoseEstimate.html" title="class in yall.results">VisionPoseEstimate</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEstimatedPose()" class="member-name-link">getEstimatedPose</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The newest robot pose estimate from the last <a href="#update()"><code>update()</code></a> that passed the pose filter.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="results/VisionPoseEstimate.html" title="class in yall.results">VisionPoseEstimate</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEstimatedPoses()" class="member-name-link">getEstimatedPoses</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="results/VisionPoseEstimate.html" title="class in yall.results">VisionPoseEstimate</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEstimatedPoses()" class="member-name-link">getEstimatedPoses</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Every robot pose estimate from the last <a href="#update()"><code>update()</code></a> that passed the pose filter.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="filter/PoseFilterStats.html" title="class in yall.filter">PoseFilterStats</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getFilterStats()" class="member-name-link">getFilterStats</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="filter/PoseFilterStats.html" title="class in yall.filter">PoseFilterStats</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getFilterStats()" class="member-name-link">getFilterStats</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">What the pose filter has accepted and rejected since the stats were last reset, and how spread
 out the accepted poses are.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLastRejectionReason()" class="member-name-link">getLastRejectionReason</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLastRejectionReason()" class="member-name-link">getLastRejectionReason</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Why the pose filter last rejected an estimate.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="results/VisionResult.html" title="class in yall.results">VisionResult</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLatestResult()" class="member-name-link">getLatestResult</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="results/VisionResult.html" title="class in yall.results">VisionResult</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLatestResult()" class="member-name-link">getLatestResult</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The newest frame the camera has produced, even if the last <a href="#update()"><code>update()</code></a> read none.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getName()" class="member-name-link">getName</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getName()" class="member-name-link">getName</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Name of the camera.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPipelineIndex()" class="member-name-link">getPipelineIndex</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPipelineIndex()" class="member-name-link">getPipelineIndex</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The camera's current pipeline.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="results/VisionPoseEstimate.html" title="class in yall.results">VisionPoseEstimate</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getRejectedPoses()" class="member-name-link">getRejectedPoses</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="results/VisionPoseEstimate.html" title="class in yall.results">VisionPoseEstimate</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getRejectedPoses()" class="member-name-link">getRejectedPoses</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The robot pose estimates from the last <a href="#update()"><code>update()</code></a> that the pose filter rejected.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/geometry/Transform3d.html" title="class or interface in org.wpilib.math.geometry" class="external-link">Transform3d</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getRobotToCamera()" class="member-name-link">getRobotToCamera</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/geometry/Transform3d.html" title="class or interface in org.wpilib.math.geometry" class="external-link">Transform3d</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getRobotToCamera()" class="member-name-link">getRobotToCamera</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Where the camera is on the robot.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;org.photonvision.PhotonPoseEstimator&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSimulatedPoseEstimator()" class="member-name-link">getSimulatedPoseEstimator</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;org.photonvision.PhotonPoseEstimator&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSimulatedPoseEstimator()" class="member-name-link">getSimulatedPoseEstimator</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">PhotonVision's pose estimator for this camera's simulated results, for settings YALL doesn't
 cover.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="results/VisionTarget.html" title="class in yall.results">VisionTarget</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTargets()" class="member-name-link">getTargets</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="results/VisionTarget.html" title="class in yall.results">VisionTarget</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTargets()" class="member-name-link">getTargets</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The targets in the newest frame.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="results/VisionResult.html" title="class in yall.results">VisionResult</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getUnreadResults()" class="member-name-link">getUnreadResults</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="results/VisionResult.html" title="class in yall.results">VisionResult</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getUnreadResults()" class="member-name-link">getUnreadResults</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The frames read by the last <a href="#update()"><code>update()</code></a>.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="sim/VisionSim.html" title="class in yall.sim">VisionSim</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getVisionSim()" class="member-name-link">getVisionSim</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="sim/VisionSim.html" title="class in yall.sim">VisionSim</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getVisionSim()" class="member-name-link">getVisionSim</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The simulated world this camera is in.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasTargets()" class="member-name-link">hasTargets</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasTargets()" class="member-name-link">hasTargets</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Whether the newest frame has targets.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isConnected()" class="member-name-link">isConnected</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isConnected()" class="member-name-link">isConnected</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Whether the camera is sending data.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isSimulated()" class="member-name-link">isSimulated</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isSimulated()" class="member-name-link">isSimulated</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Whether this camera is giving simulated results.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>protected abstract boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#readConnected()" class="member-name-link">readConnected</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>protected abstract boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#readConnected()" class="member-name-link">readConnected</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Whether the real camera is sending data.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>protected abstract <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="VisionFrame.html" title="class in yall">VisionFrame</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#readFrames()" class="member-name-link">readFrames</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>protected abstract <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="VisionFrame.html" title="class in yall">VisionFrame</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#readFrames()" class="member-name-link">readFrames</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Reads the frames the real camera produced since the last call.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>protected abstract int</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#readPipelineIndex()" class="member-name-link">readPipelineIndex</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>protected abstract int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#readPipelineIndex()" class="member-name-link">readPipelineIndex</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Reads the real camera's pipeline.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#resetFilterStats()" class="member-name-link">resetFilterStats</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#resetFilterStats()" class="member-name-link">resetFilterStats</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Starts the pose filter stats counting again.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setPipelineIndex(int)" class="member-name-link">setPipelineIndex</a><wbr>(int&nbsp;index)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setPipelineIndex(int)" class="member-name-link">setPipelineIndex</a><wbr>(int&nbsp;index)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Switches the camera's pipeline.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setRobotOrientation(org.wpilib.math.geometry.Rotation2d)" class="member-name-link">setRobotOrientation</a><wbr>(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/geometry/Rotation2d.html" title="class or interface in org.wpilib.math.geometry" class="external-link">Rotation2d</a>&nbsp;heading)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setRobotOrientation(org.wpilib.math.geometry.Rotation2d)" class="member-name-link">setRobotOrientation</a><wbr>(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/geometry/Rotation2d.html" title="class or interface in org.wpilib.math.geometry" class="external-link">Rotation2d</a>&nbsp;heading)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Gives the camera the robot's heading on the field, without a yaw rate.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setRobotOrientation(org.wpilib.math.geometry.Rotation2d,org.wpilib.units.measure.AngularVelocity)" class="member-name-link">setRobotOrientation</a><wbr>(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/geometry/Rotation2d.html" title="class or interface in org.wpilib.math.geometry" class="external-link">Rotation2d</a>&nbsp;heading,
- <a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/AngularVelocity.html" title="class or interface in org.wpilib.units.measure" class="external-link">AngularVelocity</a>&nbsp;yawRate)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Gives the camera the robot's heading on the field and its yaw rate, with no roll or pitch.</div>
-</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setRobotOrientation(org.wpilib.math.geometry.Rotation3d,org.wpilib.units.measure.AngularVelocity)" class="member-name-link">setRobotOrientation</a><wbr>(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/geometry/Rotation3d.html" title="class or interface in org.wpilib.math.geometry" class="external-link">Rotation3d</a>&nbsp;orientation,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setRobotOrientation(org.wpilib.math.geometry.Rotation2d,org.wpilib.units.measure.AngularVelocity)" class="member-name-link">setRobotOrientation</a><wbr>(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/geometry/Rotation2d.html" title="class or interface in org.wpilib.math.geometry" class="external-link">Rotation2d</a>&nbsp;heading,
  <a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/AngularVelocity.html" title="class or interface in org.wpilib.units.measure" class="external-link">AngularVelocity</a>&nbsp;yawRate)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Gives the camera the robot's orientation on the field.</div>
+<div class="block">Gives the camera the robot's heading on the field and its yaw rate, with no roll or pitch.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setRobotToCamera(org.wpilib.math.geometry.Transform3d)" class="member-name-link">setRobotToCamera</a><wbr>(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/geometry/Transform3d.html" title="class or interface in org.wpilib.math.geometry" class="external-link">Transform3d</a>&nbsp;robotToCamera)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setRobotOrientation(org.wpilib.math.geometry.Rotation3d,org.wpilib.units.measure.AngularVelocity)" class="member-name-link">setRobotOrientation</a><wbr>(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/geometry/Rotation3d.html" title="class or interface in org.wpilib.math.geometry" class="external-link">Rotation3d</a>&nbsp;orientation,
+ <a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/AngularVelocity.html" title="class or interface in org.wpilib.units.measure" class="external-link">AngularVelocity</a>&nbsp;yawRate)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Moves the camera on the robot, for a camera on a turret or other moving mechanism.</div>
+<div class="block">Gives the camera the robot's orientation on the field.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setRobotToCamera(org.wpilib.units.measure.Distance,org.wpilib.units.measure.Distance,org.wpilib.units.measure.Distance,org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle)" class="member-name-link">setRobotToCamera</a><wbr>(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Distance.html" title="class or interface in org.wpilib.units.measure" class="external-link">Distance</a>&nbsp;forward,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setRobotToCamera(org.wpilib.math.geometry.Transform3d)" class="member-name-link">setRobotToCamera</a><wbr>(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/geometry/Transform3d.html" title="class or interface in org.wpilib.math.geometry" class="external-link">Transform3d</a>&nbsp;robotToCamera)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Moves the camera on the robot, for a camera on a turret or other moving mechanism.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setRobotToCamera(org.wpilib.units.measure.Distance,org.wpilib.units.measure.Distance,org.wpilib.units.measure.Distance,org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle)" class="member-name-link">setRobotToCamera</a><wbr>(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Distance.html" title="class or interface in org.wpilib.units.measure" class="external-link">Distance</a>&nbsp;forward,
  <a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Distance.html" title="class or interface in org.wpilib.units.measure" class="external-link">Distance</a>&nbsp;left,
  <a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Distance.html" title="class or interface in org.wpilib.units.measure" class="external-link">Distance</a>&nbsp;up,
  <a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Angle.html" title="class or interface in org.wpilib.units.measure" class="external-link">Angle</a>&nbsp;roll,
  <a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Angle.html" title="class or interface in org.wpilib.units.measure" class="external-link">Angle</a>&nbsp;pitch,
  <a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Angle.html" title="class or interface in org.wpilib.units.measure" class="external-link">Angle</a>&nbsp;yaw)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Moves the camera on the robot, for a camera on a turret or other moving mechanism.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#update()" class="member-name-link">update</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#update()" class="member-name-link">update</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Reads new frames from the camera (or its simulation), filters their pose estimates, counts the
 filter's decisions and publishes telemetry.</div>
 </div>
@@ -601,6 +615,30 @@ type to its vendor's class.</div>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">update</span>()</div>
 <div class="block">Reads new frames from the camera (or its simulation), filters their pose estimates, counts the
 filter's decisions and publishes telemetry. Call once per loop, before the getters.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="checkEstimate(yall.results.VisionPoseEstimate,yall.filter.VisionPoseFilter,org.wpilib.fields.Field,double,double)">
+<h3>checkEstimate</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name">checkEstimate</span><wbr><span class="parameters">(<a href="results/VisionPoseEstimate.html" title="class in yall.results">VisionPoseEstimate</a>&nbsp;estimate,
+ <a href="filter/VisionPoseFilter.html" title="class in yall.filter">VisionPoseFilter</a>&nbsp;filter,
+ <a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.gamefields/org/wpilib/fields/Field.html" title="class or interface in org.wpilib.fields" class="external-link">Field</a>&nbsp;field,
+ double&nbsp;nowSeconds,
+ double&nbsp;averageTagAreaPercent)</span></div>
+<div class="block">Runs the pose filter on an estimate. AprilTag cameras use <a href="filter/VisionPoseFilter.html#check(yall.results.VisionPoseEstimate,org.wpilib.fields.Field,double,double)"><code>VisionPoseFilter.check(VisionPoseEstimate, Field, double, double)</code></a>; a pose
+source that doesn't use tags overrides this, for example with <a href="filter/VisionPoseFilter.html#checkWithoutTags(yall.results.VisionPoseEstimate,org.wpilib.fields.Field,double)"><code>VisionPoseFilter.checkWithoutTags(VisionPoseEstimate, Field, double)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>estimate</code> - The estimate.</dd>
+<dd><code>filter</code> - The config's pose filter.</dd>
+<dd><code>field</code> - The config's field.</dd>
+<dd><code>nowSeconds</code> - Current <a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.core/org/wpilib/system/Timer.html#getMonotonicTimestamp()" title="class or interface in org.wpilib.system" class="external-link"><code>Timer.getMonotonicTimestamp()</code></a>.</dd>
+<dd><code>averageTagAreaPercent</code> - Average image area of the frame's AprilTags, or NaN if unknown.</dd>
+<dt>Returns:</dt>
+<dd>Why the estimate was rejected, or empty to accept it.</dd>
+</dl>
 </div>
 </section>
 </li>
