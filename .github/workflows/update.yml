@@ -16,7 +16,10 @@ jobs:
       releaseVersion: ${{ inputs.releaseVersion }}
       working-directory: ${{github.workspace}}/vendordep
     steps:
+      # Full history and tags, so the release notes can list the commits since the last release.
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
@@ -29,11 +32,13 @@ jobs:
         with:
           ref: gh-pages
           path: ${{ env.working-directory }}/build/maven/
+      # Maven Central sometimes answers GitHub's runners with 429 Too Many Requests while Gradle
+      # resolves dependencies, so each Gradle step gets three tries a minute apart.
       - name: Build vendordep
-        run: ./gradlew build
+        run: for try in 1 2 3; do ./gradlew build && exit 0; echo "Attempt $try failed"; [ $try -lt 3 ] && sleep 60; done; exit 1
         working-directory: ${{env.working-directory}}
       - name: Publish vendordep
-        run: ./gradlew publish
+        run: for try in 1 2 3; do ./gradlew publish && exit 0; echo "Attempt $try failed"; [ $try -lt 3 ] && sleep 60; done; exit 1
         working-directory: ${{env.working-directory}}
       - name: Create new vendor JSON
         run: cp ${{ env.working-directory }}/build/maven/yall.json ${{ env.working-directory }}/build/maven/yall-${{inputs.releaseVersion}}.json
@@ -56,3 +61,65 @@ jobs:
           git commit -m "Upgrading to ${{ inputs.releaseVersion }}"
           git push
         working-directory: ${{ env.working-directory }}/build/maven/
+      # Tags the commit this run built. YALL's tags have no "v" prefix (2026.4.22). Re-running a
+      # release moves the tag to the new commit.
+      - name: Create and push release tag
+        run: |
+          TAG="${{ inputs.releaseVersion }}"
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" > /dev/null 2>&1; then
+            echo "Tag $TAG already exists on origin, deleting it before re-creating."
+            git push origin ":refs/tags/$TAG"
+          fi
+          git tag -f "$TAG" ${{ github.sha }}
+          git push origin "$TAG"
+      # The release description: the commits since the previous full release and how to install
+      # this version. GitHub's generated notes (merged PRs, new contributors, full changelog link)
+      # are appended after it by --generate-notes.
+      - name: Write release notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ inputs.releaseVersion }}"
+          REPO_URL="${{ github.server_url }}/${{ github.repository }}"
+          # Newest full release other than this one (it may still exist when re-running a release).
+          PREVIOUS_TAG=$(gh release list --exclude-pre-releases --exclude-drafts --limit 100 \
+            --json tagName --jq '.[].tagName' | grep -vxF "$TAG" | head -n 1 || true)
+          {
+            echo "## What's new"
+            echo
+            if [ -n "$PREVIOUS_TAG" ]; then
+              echo "Commits since $PREVIOUS_TAG:"
+              echo
+              git log --no-merges --format="- %s ([%h]($REPO_URL/commit/%H))" "$PREVIOUS_TAG..$TAG"
+            else
+              git log --no-merges --format="- %s ([%h]($REPO_URL/commit/%H))" "$TAG"
+            fi
+            echo
+            echo "## Installation"
+            echo
+            echo "In VS Code, run **WPILib: Manage Vendor Libraries > Install new libraries (online)** and paste:"
+            echo
+            echo '```'
+            echo "https://cdn.yassrobotics.com/yall.json"
+            echo '```'
+            echo
+            echo "Pinned to this release: \`https://cdn.yassrobotics.com/yall-$TAG.json\`. The vendordep is also attached below."
+            echo
+          } > release-notes.md
+          cat release-notes.md
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ inputs.releaseVersion }}"
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "Release $TAG already exists, deleting it before re-creating."
+            gh release delete "$TAG" --yes
+          fi
+          gh release create "$TAG" \
+            --title "YALL $TAG" \
+            --notes-file release-notes.md \
+            --generate-notes \
+            --latest \
+            "${{ env.working-directory }}/build/maven/yall.json" \
+            "${{ env.working-directory }}/build/maven/yall-$TAG.json"

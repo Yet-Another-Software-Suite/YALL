@@ -49,7 +49,7 @@ loadScripts(document, 'script');</script>
 <div class="header">
 <h1>Index</h1>
 </div>
-<a href="#I:A">A</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:E">E</a>&nbsp;<a href="#I:F">F</a>&nbsp;<a href="#I:G">G</a>&nbsp;<a href="#I:H">H</a>&nbsp;<a href="#I:I">I</a>&nbsp;<a href="#I:L">L</a>&nbsp;<a href="#I:M">M</a>&nbsp;<a href="#I:N">N</a>&nbsp;<a href="#I:P">P</a>&nbsp;<a href="#I:R">R</a>&nbsp;<a href="#I:S">S</a>&nbsp;<a href="#I:T">T</a>&nbsp;<a href="#I:U">U</a>&nbsp;<a href="#I:V">V</a>&nbsp;<a href="#I:W">W</a>&nbsp;<a href="#I:Y">Y</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a>
+<a href="#I:A">A</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:D">D</a>&nbsp;<a href="#I:E">E</a>&nbsp;<a href="#I:F">F</a>&nbsp;<a href="#I:G">G</a>&nbsp;<a href="#I:H">H</a>&nbsp;<a href="#I:I">I</a>&nbsp;<a href="#I:L">L</a>&nbsp;<a href="#I:M">M</a>&nbsp;<a href="#I:N">N</a>&nbsp;<a href="#I:O">O</a>&nbsp;<a href="#I:P">P</a>&nbsp;<a href="#I:R">R</a>&nbsp;<a href="#I:S">S</a>&nbsp;<a href="#I:T">T</a>&nbsp;<a href="#I:U">U</a>&nbsp;<a href="#I:V">V</a>&nbsp;<a href="#I:W">W</a>&nbsp;<a href="#I:Y">Y</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a>
 <h2 class="title" id="I:A">A</h2>
 <dl class="index">
 <dt><a href="yall/filter/VisionPoseFilter.html#acceptAll()" class="member-name-link">acceptAll()</a> - Static method in class yall.filter.<a href="yall/filter/VisionPoseFilter.html" title="class in yall.filter">VisionPoseFilter</a></dt>
@@ -127,6 +127,12 @@ first, with its timestamp and standard deviations.</div>
 <dd>
 <div class="block">Computes the standard deviations for an estimate.</div>
 </dd>
+<dt><a href="yall/filter/VisionPoseFilter.html#applySuggestedBaseStdDevs(yall.filter.PoseFilterStats,long,org.wpilib.math.linalg.Matrix,org.wpilib.math.linalg.Matrix)" class="member-name-link">applySuggestedBaseStdDevs(PoseFilterStats, long, Matrix, Matrix)</a> - Method in class yall.filter.<a href="yall/filter/VisionPoseFilter.html" title="class in yall.filter">VisionPoseFilter</a></dt>
+<dd>
+<div class="block">Applies <a href="yall/filter/PoseFilterStats.html#getSuggestedBaseStdDevs(double)"><code>PoseFilterStats.getSuggestedBaseStdDevs(double)</code></a> as the multi-tag base standard
+deviations once at least <code>minSamples</code> accepted poses have been collected, clamping each
+axis into <code>[minBase, maxBase]</code> so noisy calibration runs cannot produce extreme weights.</div>
+</dd>
 <dt><a href="yall/sim/CameraModel.html#ARDUCAM_OV9281" class="member-name-link">ARDUCAM_OV9281</a> - Enum constant in enum class yall.sim.<a href="yall/sim/CameraModel.html" title="enum class in yall.sim">CameraModel</a></dt>
 <dd>
 <div class="block">Arducam OV9281 USB camera (B0332), the common PhotonVision camera: 1280x800 at 100 fps, 70°
@@ -185,7 +191,7 @@ horizontal field of view.</div>
 </dd>
 <dt><a href="yall/VisionSystem.html#close()" class="member-name-link">close()</a> - Method in class yall.<a href="yall/VisionSystem.html" title="class in yall">VisionSystem</a></dt>
 <dd>
-<div class="block">Closes every camera.</div>
+<div class="block">Closes every camera and any active disconnect alerts.</div>
 </dd>
 <dt><a href="yall/results/VisionTarget.html#confidence()" class="member-name-link">confidence()</a> - Method in record class yall.results.<a href="yall/results/VisionTarget.html" title="class in yall.results">VisionTarget</a></dt>
 <dd>
@@ -203,6 +209,13 @@ horizontal field of view.</div>
 <dd>
 <div class="block">Makes the PhotonVision simulation of a camera and adds it to the camera's world (the config's,
 or <a href="yall/sim/VisionSim.html#getDefault()"><code>VisionSim.getDefault()</code></a>), if the robot program runs in simulation and the config allows it.</div>
+</dd>
+</dl>
+<h2 class="title" id="I:D">D</h2>
+<dl class="index">
+<dt><a href="yall/VisionSystem.html#DEFAULT_DISCONNECT_DEBOUNCE" class="member-name-link">DEFAULT_DISCONNECT_DEBOUNCE</a> - Static variable in class yall.<a href="yall/VisionSystem.html" title="class in yall">VisionSystem</a></dt>
+<dd>
+<div class="block">Default debounce duration before a disconnected camera triggers alerts or failover callbacks.</div>
 </dd>
 </dl>
 <h2 class="title" id="I:E">E</h2>
@@ -299,6 +312,10 @@ rate) and the spread of the accepted poses (mean, standard deviations, sample co
 <dd>
 <div class="block">The vendor's camera object, for settings YALL doesn't cover.</div>
 </dd>
+<dt><a href="yall/VisionSystem.html#getCamera(java.lang.String)" class="member-name-link">getCamera(String)</a> - Method in class yall.<a href="yall/VisionSystem.html" title="class in yall">VisionSystem</a></dt>
+<dd>
+<div class="block">Looks up a camera in this system by its configured name.</div>
+</dd>
 <dt><a href="yall/VisionCamera.html#getCameraFieldPose()" class="member-name-link">getCameraFieldPose()</a> - Method in class yall.<a href="yall/VisionCamera.html" title="class in yall">VisionCamera</a></dt>
 <dd>
 <div class="block">Where the camera itself is on the field, worked out from the AprilTags in the newest frame
@@ -329,6 +346,14 @@ the field (<a href="yall/VisionCamera.html#getCameraFieldPose()"><code>VisionCam
 <dd>
 <div class="block">The camera's config.</div>
 </dd>
+<dt><a href="yall/VisionSystem.html#getConnectedCameraCount()" class="member-name-link">getConnectedCameraCount()</a> - Method in class yall.<a href="yall/VisionSystem.html" title="class in yall">VisionSystem</a></dt>
+<dd>
+<div class="block">Number of cameras currently reporting connected.</div>
+</dd>
+<dt><a href="yall/VisionSystem.html#getConnectedCameras()" class="member-name-link">getConnectedCameras()</a> - Method in class yall.<a href="yall/VisionSystem.html" title="class in yall">VisionSystem</a></dt>
+<dd>
+<div class="block">Cameras that are currently connected.</div>
+</dd>
 <dt><a href="yall/filter/VisionPoseFilter.html#getCustomChecks()" class="member-name-link">getCustomChecks()</a> - Method in class yall.filter.<a href="yall/filter/VisionPoseFilter.html" title="class in yall.filter">VisionPoseFilter</a></dt>
 <dd>
 <div class="block">The custom checks, by name.</div>
@@ -348,6 +373,10 @@ the field (<a href="yall/VisionCamera.html#getCameraFieldPose()"><code>VisionCam
 <dt><a href="yall/results/VisionResult.html#getDetectedObjects()" class="member-name-link">getDetectedObjects()</a> - Method in record class yall.results.<a href="yall/results/VisionResult.html" title="class in yall.results">VisionResult</a></dt>
 <dd>
 <div class="block">The detected objects in the frame.</div>
+</dd>
+<dt><a href="yall/VisionSystem.html#getDisconnectedCameras()" class="member-name-link">getDisconnectedCameras()</a> - Method in class yall.<a href="yall/VisionSystem.html" title="class in yall">VisionSystem</a></dt>
+<dd>
+<div class="block">Cameras that are currently disconnected.</div>
 </dd>
 <dt><a href="yall/filter/VisionPoseFilter.html#getDistanceDivisor()" class="member-name-link">getDistanceDivisor()</a> - Method in class yall.filter.<a href="yall/filter/VisionPoseFilter.html" title="class in yall.filter">VisionPoseFilter</a></dt>
 <dd>
@@ -581,6 +610,10 @@ for <a href="yall/filter/VisionPoseFilter.html#withStdDevs(org.wpilib.math.linal
 <dd>
 <div class="block"><code>hasTargets</code>: whether the newest frame has targets.</div>
 </dd>
+<dt><a href="yall/VisionSystem.html#hasConnectedCamera()" class="member-name-link">hasConnectedCamera()</a> - Method in class yall.<a href="yall/VisionSystem.html" title="class in yall">VisionSystem</a></dt>
+<dd>
+<div class="block">Whether at least one camera in this system is currently connected.</div>
+</dd>
 <dt><a href="yall/results/VisionPoseEstimate.html#hashCode()" class="member-name-link">hashCode()</a> - Method in record class yall.results.<a href="yall/results/VisionPoseEstimate.html" title="class in yall.results">VisionPoseEstimate</a></dt>
 <dd>
 <div class="block">Returns a hash code value for this object.</div>
@@ -746,6 +779,19 @@ resolution.</div>
 <div class="block">Name of the camera.</div>
 </dd>
 </dl>
+<h2 class="title" id="I:O">O</h2>
+<dl class="index">
+<dt><a href="yall/VisionSystem.html#onCameraDisconnected(java.util.function.Consumer)" class="member-name-link">onCameraDisconnected(Consumer)</a> - Method in class yall.<a href="yall/VisionSystem.html" title="class in yall">VisionSystem</a></dt>
+<dd>
+<div class="block">Registers an edge-triggered callback invoked once when a camera transitions into the
+disconnected state (after any configured <a href="yall/VisionSystem.html#withDisconnectDebounce(org.wpilib.units.measure.Time)"><code>VisionSystem.withDisconnectDebounce(Time)</code></a>).</div>
+</dd>
+<dt><a href="yall/VisionSystem.html#onCameraReconnected(java.util.function.Consumer)" class="member-name-link">onCameraReconnected(Consumer)</a> - Method in class yall.<a href="yall/VisionSystem.html" title="class in yall">VisionSystem</a></dt>
+<dd>
+<div class="block">Registers an edge-triggered callback invoked once when a previously disconnected camera
+reconnects.</div>
+</dd>
+</dl>
 <h2 class="title" id="I:P">P</h2>
 <dl class="index">
 <dt><a href="yall/cameras/PhotonVisionFrames.html" class="type-name-link" title="class in yall.cameras">PhotonVisionFrames</a> - Class in <a href="yall/cameras/package-summary.html">yall.cameras</a></dt>
@@ -880,6 +926,10 @@ are.</div>
 <dt><a href="yall/VisionCamera.html#setPipelineIndex(int)" class="member-name-link">setPipelineIndex(int)</a> - Method in class yall.<a href="yall/VisionCamera.html" title="class in yall">VisionCamera</a></dt>
 <dd>
 <div class="block">Switches the camera's pipeline.</div>
+</dd>
+<dt><a href="yall/VisionSystem.html#setPipelineIndex(java.lang.String,int)" class="member-name-link">setPipelineIndex(String, int)</a> - Method in class yall.<a href="yall/VisionSystem.html" title="class in yall">VisionSystem</a></dt>
+<dd>
+<div class="block">Switches the pipeline on a named camera in this system.</div>
 </dd>
 <dt><a href="yall/VisionCamera.html#setRobotOrientation(org.wpilib.math.geometry.Rotation2d)" class="member-name-link">setRobotOrientation(Rotation2d)</a> - Method in class yall.<a href="yall/VisionCamera.html" title="class in yall">VisionCamera</a></dt>
 <dd>
@@ -1019,7 +1069,12 @@ filter's decisions and publishes telemetry.</div>
 </dd>
 <dt><a href="yall/VisionSystem.html#update()" class="member-name-link">update()</a> - Method in class yall.<a href="yall/VisionSystem.html" title="class in yall">VisionSystem</a></dt>
 <dd>
-<div class="block">Updates every camera.</div>
+<div class="block">Updates every camera and evaluates connection health.</div>
+</dd>
+<dt><a href="yall/VisionSystem.html#update(double)" class="member-name-link">update(double)</a> - Method in class yall.<a href="yall/VisionSystem.html" title="class in yall">VisionSystem</a></dt>
+<dd>
+<div class="block">Updates every camera and evaluates connection health using an explicit monotonic timestamp
+(useful for deterministic unit tests and log replay).</div>
 </dd>
 <dt><a href="yall/sim/VisionSim.html#update(org.wpilib.math.geometry.Pose2d)" class="member-name-link">update(Pose2d)</a> - Method in class yall.sim.<a href="yall/sim/VisionSim.html" title="class in yall.sim">VisionSim</a></dt>
 <dd>
@@ -1198,6 +1253,16 @@ as NetworkTables (<code>YALL/&lt;camera name&gt;</code> unless <a href="yall/tel
 <div class="block">Logs the enabled fields to <a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.core/org/wpilib/system/DataLogManager.html" title="class or interface in org.wpilib.system" class="external-link"><code>DataLogManager</code></a>'s log under a path of its
 own, such as <code>"Vision/front"</code>.</div>
 </dd>
+<dt><a href="yall/VisionSystem.html#withDisconnectAlerts(boolean)" class="member-name-link">withDisconnectAlerts(boolean)</a> - Method in class yall.<a href="yall/VisionSystem.html" title="class in yall">VisionSystem</a></dt>
+<dd>
+<div class="block">Enables or disables automatic WPILib <a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.util/org/wpilib/util/Alert.html" title="class or interface in org.wpilib.util" class="external-link"><code>Alert</code></a>s when a camera disconnects.</div>
+</dd>
+<dt><a href="yall/VisionSystem.html#withDisconnectDebounce(org.wpilib.units.measure.Time)" class="member-name-link">withDisconnectDebounce(Time)</a> - Method in class yall.<a href="yall/VisionSystem.html" title="class in yall">VisionSystem</a></dt>
+<dd>
+<div class="block">Sets how long a camera must remain disconnected before <a href="yall/VisionSystem.html#onCameraDisconnected(java.util.function.Consumer)"><code>VisionSystem.onCameraDisconnected(Consumer)</code></a>
+and <a href="yall/VisionSystem.html#withDisconnectAlerts(boolean)"><code>VisionSystem.withDisconnectAlerts(boolean)</code></a> activate, preventing brief NetworkTables hiccups
+from flapping failover logic.</div>
+</dd>
 <dt><a href="yall/sim/VisionSim.html#withDropoutProbability(double,long)" class="member-name-link">withDropoutProbability(double, long)</a> - Method in class yall.sim.<a href="yall/sim/VisionSim.html" title="class in yall.sim">VisionSim</a></dt>
 <dd>
 <div class="block">Configures deterministic per-frame stochastic dropout probability for simulated cameras.</div>
@@ -1314,6 +1379,12 @@ see where the camera points.</div>
 <dd>
 <div class="block">Sets the simulated world the camera belongs to.</div>
 </dd>
+<dt><a href="yall/filter/VisionPoseFilter.html#withStdDevCalculator(java.util.function.Function)" class="member-name-link">withStdDevCalculator(Function)</a> - Method in class yall.filter.<a href="yall/filter/VisionPoseFilter.html" title="class in yall.filter">VisionPoseFilter</a></dt>
+<dd>
+<div class="block">Supplies a custom standard-deviation calculator that replaces the built-in <code>base * (1 +
+d² / distanceDivisor)</code> model for accepted estimates (for example, <code>d^1.5 / tagCount</code> or
+ambiguity-weighted covariance).</div>
+</dd>
 <dt><a href="yall/results/VisionPoseEstimate.html#withStdDevs(org.wpilib.math.linalg.Matrix)" class="member-name-link">withStdDevs(Matrix)</a> - Method in record class yall.results.<a href="yall/results/VisionPoseEstimate.html" title="class in yall.results">VisionPoseEstimate</a></dt>
 <dd>
 <div class="block">A copy of this estimate with other standard deviations.</div>
@@ -1393,7 +1464,7 @@ WPILib pose estimator.</div>
 <div class="block">Returns the value of the <a href="./yall/results/VisionTarget.html#param-yawDegrees"><code>yawDegrees</code></a> record component.</div>
 </dd>
 </dl>
-<a href="#I:A">A</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:E">E</a>&nbsp;<a href="#I:F">F</a>&nbsp;<a href="#I:G">G</a>&nbsp;<a href="#I:H">H</a>&nbsp;<a href="#I:I">I</a>&nbsp;<a href="#I:L">L</a>&nbsp;<a href="#I:M">M</a>&nbsp;<a href="#I:N">N</a>&nbsp;<a href="#I:P">P</a>&nbsp;<a href="#I:R">R</a>&nbsp;<a href="#I:S">S</a>&nbsp;<a href="#I:T">T</a>&nbsp;<a href="#I:U">U</a>&nbsp;<a href="#I:V">V</a>&nbsp;<a href="#I:W">W</a>&nbsp;<a href="#I:Y">Y</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a></main>
+<a href="#I:A">A</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:D">D</a>&nbsp;<a href="#I:E">E</a>&nbsp;<a href="#I:F">F</a>&nbsp;<a href="#I:G">G</a>&nbsp;<a href="#I:H">H</a>&nbsp;<a href="#I:I">I</a>&nbsp;<a href="#I:L">L</a>&nbsp;<a href="#I:M">M</a>&nbsp;<a href="#I:N">N</a>&nbsp;<a href="#I:O">O</a>&nbsp;<a href="#I:P">P</a>&nbsp;<a href="#I:R">R</a>&nbsp;<a href="#I:S">S</a>&nbsp;<a href="#I:T">T</a>&nbsp;<a href="#I:U">U</a>&nbsp;<a href="#I:V">V</a>&nbsp;<a href="#I:W">W</a>&nbsp;<a href="#I:Y">Y</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a></main>
 </div>
 </body>
 </html>
