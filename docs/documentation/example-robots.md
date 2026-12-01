@@ -4,13 +4,13 @@ icon: folder-open
 
 # Example Robots
 
-YALL's repository has three complete robot projects under [`examples/`](https://github.com/Yet-Another-Software-Suite/YALL/tree/main/examples). Each one runs in simulation, so you can watch the cameras correct the robot's position without a robot or a camera.
+YALL's repository has three complete robot projects under [`examples/`](../../examples/). Each one runs in simulation, so you can watch the cameras correct the robot's position without a robot or a camera.
 
-| Example | Robot | Cameras | Framework |
-| --- | --- | --- | --- |
-| [`kitbot`](https://github.com/Yet-Another-Software-Suite/YALL/tree/main/examples/kitbot) | A simulated kitbot whose wheels slip, so odometry alone drifts | A Luma P1 (PhotonVision) on the front, a Limelight 4 on the back, a Synapse camera on the left | `TimedRobot`, without commands |
-| [`yagsl-commands2`](https://github.com/Yet-Another-Software-Suite/YALL/tree/main/examples/yagsl-commands2) | A [YAGSL](https://docs.yagsl.com) swerve drive | A PhotonVision camera on the front, a MegaTag2 Limelight 4 on the back | Commands v2 |
-| [`yagsl-commands3`](https://github.com/Yet-Another-Software-Suite/YALL/tree/main/examples/yagsl-commands3) | The same YAGSL swerve drive | The same two cameras | Commands v3 |
+| Example                                              | Robot                                                          | Cameras                                                                                        | Framework                      |
+| ---------------------------------------------------- | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------ |
+| [`kitbot`](../../examples/kitbot/)                   | A simulated kitbot whose wheels slip, so odometry alone drifts | A Luma P1 (PhotonVision) on the front, a Limelight 4 on the back, a Synapse camera on the left | `TimedRobot`, without commands |
+| [`yagsl-commands2`](../../examples/yagsl-commands2/) | A [YAGSL](https://docs.yagsl.com) swerve drive                 | A PhotonVision camera on the front, a MegaTag2 Limelight 4 on the back                         | Commands v2                    |
+| [`yagsl-commands3`](../../examples/yagsl-commands3/) | The same YAGSL swerve drive                                    | The same two cameras                                                                           | Commands v3                    |
 
 ![A robot drives a figure of eight. The red wheels-only path drifts away from the black true path, while the blue path with cameras stays on it.](.gitbook/assets/vision-corrects-odometry.gif)
 
