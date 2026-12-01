@@ -12,7 +12,7 @@ A **standard deviation** says how far off a camera's position guess might be. YA
 * The stats are on NetworkTables at `HIGH` telemetry verbosity. The code below turns that on; see [Telemetry](../understanding/telemetry.md).
 * The idea: if the robot doesn't move, every guess should be the same. How much they wobble anyway is the camera's real standard deviation at that distance.
 
-Every camera keeps [`PoseFilterStats`](https://yall.yassrobotics.com/api-reference/java-reference/filter/pose-filter-stats): what its [`VisionPoseFilter`](https://yall.yassrobotics.com/api-reference/java-reference/filter/vision-pose-filter) kept and threw out, by check, and how much the kept guesses wobble. Read them in code with `camera.getFilterStats()`, or on a dashboard under `YALL/<camera name>/stats/`.
+Every camera keeps [`PoseFilterStats`](https://yall.yassrobotics.com/api-reference/java-reference/yall.filter/pose-filter-stats): what its [`VisionPoseFilter`](https://yall.yassrobotics.com/api-reference/java-reference/yall.filter/vision-pose-filter) kept and threw out, by check, and how much the kept guesses wobble. Read them in code with `camera.getFilterStats()`, or on a dashboard under `YALL/<camera name>/stats/`.
 
 {% stepper %}
 {% step %}
@@ -67,6 +67,8 @@ new VisionCameraConfig()
 ```
 
 These numbers are placeholders: use yours.
+
+To set the several-tag numbers from the measurement in code instead, call [`filter.applySuggestedBaseStdDevs(stats, 50, min, max)`](https://yall.yassrobotics.com/api-reference/java-reference/yall.filter/vision-pose-filter#standard-deviations) after the standing-still run: once there are 50 accepted guesses, it sets them, kept between the `min` and `max` you give so a noisy run can't set something extreme.
 
 **Check it:** drive around. The pose estimate follows the tags without jumping.
 {% endstep %}
@@ -220,4 +222,4 @@ public class Robot extends OpModeRobot {
 ## Read more
 
 * [Pose Estimation & Filtering](../understanding/pose-estimation-and-filtering.md)
-* [`PoseFilterStats`](https://yall.yassrobotics.com/api-reference/java-reference/filter/pose-filter-stats)
+* [`PoseFilterStats`](https://yall.yassrobotics.com/api-reference/java-reference/yall.filter/pose-filter-stats)

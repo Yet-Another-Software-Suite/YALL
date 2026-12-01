@@ -6,17 +6,18 @@ icon: plug
 
 A **wrapper** is a class that sits around another one and gives it a new, common shape, like a universal phone case. YALL's wrappers sit around each camera maker's own camera class so they all work the same way. **Pass-through** means you can still reach the maker's own class inside.
 
-## One base class, three wrappers
+## One base class, four wrappers
 
 [`VisionCamera`](https://yall.yassrobotics.com/api-reference/java-reference/yall/vision-camera) holds everything the vendors share: reading frames, the pose filter, robot orientation, the camera offset, pipelines, telemetry and simulation. Each wrapper fills in how its vendor reads frames and applies settings:
 
 | Wrapper | Wraps | `getCamera()` returns |
 | --- | --- | --- |
-| [`PhotonVisionWrapper`](https://yall.yassrobotics.com/api-reference/java-reference/cameras/photonvision-wrapper) | PhotonLib's `PhotonCamera` | `PhotonCamera` |
-| [`LimelightWrapper`](https://yall.yassrobotics.com/api-reference/java-reference/cameras/limelight-wrapper) | LimelightLib 2's `Limelight` | `Limelight` |
-| [`SynapseWrapper`](https://yall.yassrobotics.com/api-reference/java-reference/cameras/synapse-wrapper) | SynapseLib's `SynapseCamera` | `SynapseCamera` |
+| [`PhotonVisionWrapper`](https://yall.yassrobotics.com/api-reference/java-reference/yall.cameras/photonvision-wrapper) | PhotonLib's `PhotonCamera` | `PhotonCamera` |
+| [`LimelightWrapper`](https://yall.yassrobotics.com/api-reference/java-reference/yall.cameras/limelight-wrapper) | LimelightLib 2's `Limelight` | `Limelight` |
+| [`SynapseWrapper`](https://yall.yassrobotics.com/api-reference/java-reference/yall.cameras/synapse-wrapper) | SynapseLib's `SynapseCamera` | `SynapseCamera` |
+| [`QuestNavWrapper`](https://yall.yassrobotics.com/api-reference/java-reference/yall.cameras/questnav-wrapper) | QuestNavLib's `QuestNav` | `QuestNav` |
 
-The camera's name is the vendor object's name: the PhotonVision camera name, the Limelight hostname, or the Synapse camera name.
+The camera's name is the vendor object's name: the PhotonVision camera name, the Limelight hostname, or the Synapse camera name. A QuestNav headset is always named `QuestNav`.
 
 ## What each wrapper does with the config
 

@@ -18,7 +18,7 @@ Find what you see, then try the fixes in order. Most problems show up in Network
 
 ## Simulation shows no targets
 
-* **`simulationPeriodic()` doesn't update the world:** call [`VisionSim.getDefault().update(truePose)`](https://yall.yassrobotics.com/api-reference/java-reference/sim/vision-sim), or `vision.updateSimulation(truePose)` for a [`VisionSystem`](https://yall.yassrobotics.com/api-reference/java-reference/yall/vision-system), in `Robot.simulationPeriodic()`. Commands v3 mechanisms have no `simulationPeriodic()`, so put it in `Robot.java`.
+* **`simulationPeriodic()` doesn't update the world:** call [`VisionSim.getDefault().update(truePose)`](https://yall.yassrobotics.com/api-reference/java-reference/yall.sim/vision-sim), or `vision.updateSimulation(truePose)` for a [`VisionSystem`](https://yall.yassrobotics.com/api-reference/java-reference/yall/vision-system), in `Robot.simulationPeriodic()`. Commands v3 mechanisms have no `simulationPeriodic()`, so put it in `Robot.java`.
 * **The robot faces away from every AprilTag:** turn on the [simulated video stream](../tutorials/simulating-cameras.md#see-what-the-camera-sees) with the wireframe to see where the camera points.
 * **The camera has simulation turned off:** remove `withSimulation(false)`.
 
@@ -42,6 +42,8 @@ Read `YALL/<camera name>/rejectionReason`:
 | `spinning too fast` | The robot spun faster than 720 °/s | Normal; wait for the robot to slow down |
 | `too few tags` | You raised `withMinTagCount` | Lower it, or see more tags |
 | `no tags` | The guess used no AprilTags | Normal; it's always rejected |
+| `non-finite pose` | The camera sent a pose or timestamp with a NaN or infinite number | Normal now and then; if it happens every frame, check the camera's calibration and offset |
+| `pose not set`, `pose reset pending`, `not tracking` | A QuestNav headset hasn't been told where the robot is, is waiting to confirm it, or lost tracking | See [How do I use a QuestNav headset?](how-do-i-use-a-questnav-headset.md#if-it-did-not-work) |
 | `tilted` | You turned on `withMaxTilt` and the guess is rolled or pitched | Check the camera's tilt, or raise the limit |
 | `too far from the current pose` | You turned on `withMaxDistanceFromPose` before the robot knew where it was | Turn it on only after the pose is right |
 | `Limelight rejected it (flags ...)` | A Limelight's own `PoseEstimateConfig` rejected it | See [How do I use vendor-specific settings?](how-do-i-use-vendor-specific-settings.md#pose-estimate-config) |

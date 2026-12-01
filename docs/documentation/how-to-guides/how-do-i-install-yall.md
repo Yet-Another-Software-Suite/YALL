@@ -13,7 +13,7 @@ YALL is a **vendordep**: a library you add to a WPILib project. You add a few, i
 In WPILib VS Code, open the command palette and choose **WPILib: Manage Vendor Libraries**, then **Install new library (online)**, and paste:
 
 ```
-https://Yet-Another-Software-Suite.github.io/YALL/yall.json
+https://cdn.yassrobotics.com/yall.json
 ```
 
 **Check it:** `vendordeps/yall.json` is in your project.
@@ -43,6 +43,7 @@ PhotonVision's simulation needs both. They come with WPILib 2027: **WPILib: Mana
 | PhotonVision (including Luma, ThriftyCam and Arducam cameras running PhotonVision) | PhotonLib, already added |
 | Limelight | LimelightLib 2: `https://limelightvision.github.io/limelightlib-public/LimelightLib-alpha7.json` |
 | Synapse | SynapseLib: `https://danpeled.github.io/Synapse/SynapseLib.json` |
+| QuestNav headset | QuestNavLib. QuestNav hasn't released a 2027 version yet, so use its 2027 build: `https://maven.questnav.gg/snapshots/gg/questnav/questnavlib-json/0c439a7-dev/questnavlib-json-0c439a7-dev.json`. See [How do I use a QuestNav headset?](how-do-i-use-a-questnav-headset.md) |
 
 **Check it:** build the project (**WPILib: Build Robot Code**). These imports work:
 
@@ -58,6 +59,6 @@ import yall.cameras.PhotonVisionWrapper;
 
 * **Simulation crashes with `photontargetingJNI could not be loaded` or `libcscore.so: cannot open shared object file`:** the CameraServer vendordep is missing.
 * **`NoClassDefFoundError` for `AprilTagImageGenerator`:** the AprilTag vendordep is missing.
-* **`PhotonCamera`, `Limelight` or `SynapseCamera` can't be found:** that camera's vendordep is missing.
+* **`PhotonCamera`, `Limelight`, `SynapseCamera` or `QuestNav` can't be found:** that camera's vendordep is missing.
 
 Start using it in [Basic Setup](../tutorials/basic-setup.md). Javadocs for every class are at [YALL Javadocs](https://yet-another-software-suite.github.io/YALL/javadocs/).

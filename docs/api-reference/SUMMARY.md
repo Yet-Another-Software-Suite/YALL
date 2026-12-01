@@ -15,6 +15,7 @@
   * [PhotonVisionWrapper](java-reference/yall.cameras/photonvision-wrapper.md)
   * [LimelightWrapper](java-reference/yall.cameras/limelight-wrapper.md)
   * [SynapseWrapper](java-reference/yall.cameras/synapse-wrapper.md)
+  * [QuestNavWrapper](java-reference/yall.cameras/questnav-wrapper.md)
   * [PhotonVisionFrames](java-reference/yall.cameras/photonvision-frames.md)
 * [yall.filter](java-reference/yall.filter/README.md)
   * [VisionPoseFilter](java-reference/yall.filter/vision-pose-filter.md)

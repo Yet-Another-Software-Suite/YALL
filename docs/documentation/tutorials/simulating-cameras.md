@@ -13,7 +13,7 @@ icon: computer
 
 ## How it works
 
-* Every camera joins a simulated world, [`VisionSim`](https://yall.yassrobotics.com/api-reference/java-reference/sim/vision-sim): a pretend field with the season's AprilTags.
+* Every camera joins a simulated world, [`VisionSim`](https://yall.yassrobotics.com/api-reference/java-reference/yall.sim/vision-sim): a pretend field with the season's AprilTags.
 * Each camera gets its own pretend camera in that world, with your camera's lens. `camera.getCameraSim()` returns it (a PhotonVision `PhotonCameraSim`), for PhotonVision settings YALL doesn't cover; it's empty on the real robot.
 * Every loop, you tell the world where the robot **really** is.
 * Each camera that is due a picture works out what it would see from there, adds a little noise and **latency** (the delay between taking a picture and the result reaching your code), and hands your code the result.
@@ -48,7 +48,7 @@ Cameras see different amounts of the field. Pick yours, so the simulation sees w
 config.withCameraModel(CameraModel.LIMELIGHT_3G);
 ```
 
-| [`CameraModel`](https://yall.yassrobotics.com/api-reference/java-reference/sim/camera-model) | Camera                                                                                                                                                                                                                                           | Resolution | Field of view (wide × tall) | Frames per second |
+| [`CameraModel`](https://yall.yassrobotics.com/api-reference/java-reference/yall.sim/camera-model) | Camera                                                                                                                                                                                                                                           | Resolution | Field of view (wide × tall) | Frames per second |
 | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------------------- | ----------------- |
 | `LIMELIGHT_2`                                                                                | [Limelight 2](https://docs.limelightvision.io/docs/docs-limelight/getting-started/limelight-2) (discontinued)                                                                                                                                    | 1280x960   | 62.5° × 48.9°               | 6                 |
 | `LIMELIGHT_2_PLUS`                                                                           | [Limelight 2+](https://docs.limelightvision.io/docs/docs-limelight/getting-started/limelight-2) (discontinued)                                                                                                                                   | 1280x960   | 62.5° × 48.9°               | 7                 |
@@ -117,7 +117,7 @@ Turn both settings off again when you're done looking: they slow the simulation 
 
 * **Nothing at `localhost:1181`:** `withSimulatedVideoStreams(true)` isn't set, or the simulation isn't running.
 * **The stream is black:** the camera faces away from every AprilTag. With `withSimulatedWireframe(true)` you can at least see the floor.
-* **`targetCount` stays 0:** [`VisionSim.getDefault().update(...)`](https://yall.yassrobotics.com/api-reference/java-reference/sim/vision-sim) isn't called in `simulationPeriodic()`.
+* **`targetCount` stays 0:** [`VisionSim.getDefault().update(...)`](https://yall.yassrobotics.com/api-reference/java-reference/yall.sim/vision-sim) isn't called in `simulationPeriodic()`.
 * **More problems:** [Troubleshooting](../how-to-guides/troubleshooting.md).
 
 ## The complete file
@@ -224,7 +224,7 @@ public class Robot extends OpModeRobot {
 
 ### The debug field
 
-[`VisionSim.getDefault().getDebugField()`](https://yall.yassrobotics.com/api-reference/java-reference/sim/vision-sim) returns a `Field2d` with the robot, the cameras and the targets they see. PhotonVision also publishes it as `VisionSystemSim-YALL/Sim Field`.
+[`VisionSim.getDefault().getDebugField()`](https://yall.yassrobotics.com/api-reference/java-reference/yall.sim/vision-sim) returns a `Field2d` with the robot, the cameras and the targets they see. PhotonVision also publishes it as `VisionSystemSim-YALL/Sim Field`.
 
 ### Any other camera
 
@@ -271,7 +271,7 @@ sim.withDropoutProbability(0.1, 2027);                            // drop 10% of
 sim.withFieldTagJitter(Millimeters.of(13), 2027);                 // tags up to about 1 cm off
 ```
 
-Every camera in the world is affected. The last number is a seed: the same seed drops the same frames and adds the same jitter every run, so a unit test that uses them always gives the same result. `sim.clearFaults()` turns them all off. See [`VisionSim`](https://yall.yassrobotics.com/api-reference/java-reference/sim/vision-sim#fault-injection).
+Every camera in the world is affected. The last number is a seed: the same seed drops the same frames and adds the same jitter every run, so a unit test that uses them always gives the same result. `sim.clearFaults()` turns them all off. See [`VisionSim`](https://yall.yassrobotics.com/api-reference/java-reference/yall.sim/vision-sim#fault-injection).
 
 **Check it:** during a blackout, `YALL/<camera name>/acceptedPoses` stays empty and the pose estimate drifts with odometry alone; afterward, the cameras pull it back. `hasTargets()` and `getLatestResult()` keep the last frame from before the blackout, and a simulated camera always counts as connected, so watch the accepted poses.
 

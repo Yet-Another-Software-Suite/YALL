@@ -16,7 +16,7 @@ Assume the reader:
 * Knows basic Java (classes, fields, methods). The YALL camera API is Java only.
 * Has used WPILib a little, including a drivetrain, but may not know pose estimators or odometry beyond the names.
 * Does not know AprilTags, camera calibration, standard deviations, field of view or coordinate frames.
-* Has one camera (PhotonVision, Limelight or Synapse), or none yet, and has never used YALL.
+* Has one camera (PhotonVision, Limelight or Synapse), or a QuestNav headset, or none yet, and has never used YALL.
 * Is often reading on a phone at a build meeting, with a camera that is not mounted yet.
 
 If a page needs more than this, it says so at the top and links to where to learn it (WPILib docs for pose estimators and coordinate systems, the camera vendor's docs for its own setup).
@@ -95,6 +95,18 @@ What to do, then **Check it:** what the reader should see.
 
 Flag numbered headings (`## 1. ...`) for ordered steps as **Minor**. Flag a short sequence spread across several pages, or a long one crammed into a single stepper, as **Major**.
 
+### Splitting a long page into subpages
+
+When a concept page runs long or mixes types (a concept with a setup walkthrough, troubleshooting or a complete example), split it:
+
+* **Turn the page into a folder.** Move `page.md` to `page/README.md` with `git mv`. GitBook serves a folder's README at the old URL, so links and bookmarks keep working. Relative links and image paths in the moved text gain one `../`.
+* **The overview keeps the concept:** how it works, creating and using it, its options. It ends with a "More on ..." table listing each subpage and what it covers.
+* **Each subpage covers one job,** such as "Tune the pose filter for a turret camera" or "Troubleshooting QuestNav", and opens with a sentence saying what it covers and linking back to the overview.
+* **Nothing says "above" or "below" about text on another page.** Link to it by name instead.
+* **Update every link into a moved section,** across the documentation and API reference spaces, and in other repos' docs that link here (YAMS's and YAGSL's `docs/`). Keep a short section with the old heading where other pages link to it, pointing to the new place, so the old anchor still lands somewhere.
+* **Renaming a page changes its URL.** `.gitbook.yaml` redirects are ignored by this repo's site setup, so add the redirect in GitBook's site settings, and say so in the PR.
+* **Parallel variants go in tabs, not headings:** one tab per camera vendor (PhotonVision, Limelight, Synapse, QuestNav) rather than four "For Limelight" headings. Check nothing links to the headings first.
+
 ## Step 5: Examples
 
 * Every code block compiles as shown, or says clearly that it is a fragment and where it goes.
@@ -103,6 +115,8 @@ Flag numbered headings (`## 1. ...`) for ordered steps as **Minor**. Flag a shor
 * Where a step differs by camera vendor, it names the class to use for each of PhotonVision, Limelight and Synapse, so a reader can follow along with any camera.
 * Never show C++ or Python for the camera API; only the old Limelight-only library has them.
 * Placeholder standard deviations and camera positions are called out as placeholders, with how to measure the real ones.
+* A complete file has its imports. Check every call in it exists in the current API (the Javadoc's search index lists every method).
+* Every code fence closes on a line of its own. Text after a closing ` ``` ` leaves the block open, and the rest of the page renders as code. Each page has an even number of fence lines.
 
 ## Step 6: YALL house style
 
@@ -117,6 +131,20 @@ These apply to every page:
 * Java signatures take WPILib `Measure` types, never `double` for physical quantities.
 * Images have alt text that describes what the reader should notice.
 * Link text names the destination ("Simulating Cameras"), never "here".
+* Never tell the reader to press Enter on a dashboard: that disables the robot. Values are applied by clicking away from the field.
+* **Link every function and class.** In `docs/documentation`, every YALL function or class named in inline code links to the section of its page in the API reference that lists it, such as ``[`withDisconnectAlerts(...)`](https://yall.yassrobotics.com/api-reference/java-reference/yall/vision-system#methods)``. In `docs/api-reference`, every YALL class and function links to the hosted Javadoc (`https://yet-another-software-suite.github.io/YALL/javadocs/`), at the method's anchor, such as `yall/VisionSystem.html#withDisconnectAlerts(boolean)`. Leave user code (`Robot.robotPeriodic()`), WPILib methods and vendor library methods (PhotonLib, LimelightLib, SynapseLib, QuestNavLib) as plain code. A class not in the hosted Javadoc yet (such as one still in an open PR) stays plain until it is released.
+* **Link the right class.** A method name several classes share (`update`, `close`, `getCamera`, `withStdDevs`, `setPipelineIndex`) links to the class the sentence is about. A method the reader writes themselves is not linked.
+* **A class with no API reference page gets one** before it is linked, in the format of its neighbours (an "In short" line, the declaration, an example, constructors, methods tables, behavior, related pages), and is added to the API reference `SUMMARY.md`.
+* **Never put a link inside a link.** Code such as `setRobotPose(Pose2d)` inside link text is fine; check a code span with square brackets, such as `Matrix<N3, N1>[]`, is wrapped once.
+* **Anchors follow GitBook's ids:** lowercase, `&` becomes `and`, `<` and `>` become `less-than` and `greater-than`, and every other run of punctuation and spaces becomes one hyphen. "Pose Estimation & Filtering" is `#pose-estimation-and-filtering`. A link or code in a heading does not change its id.
+* Links to another GitBook space use the absolute `https://yall.yassrobotics.com/...` URL. Links to the examples use their GitHub URL on `main`.
+* Headings are not escaped: `\## Heading` renders as text.
+
+## Step 7: Check it renders
+
+GitBook adds a preview to each PR: `gh pr checks <number>` lists a "GitBook (./documentation)" and a "GitBook (./api-reference)" check whose link is the preview revision. Open every page the PR changes in the preview, not on the live site, and look for Markdown that rendered as text: `{% %}` tags, `](https://` link syntax, code fences, table rows, `**`, `#` headings and raw HTML. Check every relative link, image and anchor resolves, and that every link added to the API reference or the Javadoc lands on an anchor that exists.
+
+Flag anything that renders wrong as a **Blocker**.
 
 ## Report
 

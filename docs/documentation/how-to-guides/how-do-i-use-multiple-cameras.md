@@ -18,7 +18,7 @@ VisionCamera side = new SynapseWrapper(new SynapseCamera("side"), sideConfig);
 VisionSystem vision = new VisionSystem(front, back, side);
 ```
 
-Give every camera its own name and its own `withRobotToCamera`. Each camera keeps its own config, so each can have its own pose estimation mode and pose filter.
+A [QuestNav headset](how-do-i-use-a-questnav-headset.md) goes in the same [`VisionSystem`](https://yall.yassrobotics.com/api-reference/java-reference/yall/vision-system). Give every camera its own name and its own `withRobotToCamera`. Each camera keeps its own config, so each can have its own pose estimation mode and pose filter.
 
 ## Every loop
 
@@ -66,6 +66,31 @@ vision.forEachEstimatedPose(
 * **The estimate's own `timestampSeconds()`, never the current time.** Each image was taken a few milliseconds ago, and each camera at a different moment. The pose estimator keeps a short history of odometry and applies each estimate where the robot was when its image was taken. Combining estimates first would give them one timestamp, so some of them would land in the wrong place while the robot moves.
 * **The estimate's own `stdDevs()`.** The [pose filter](../understanding/pose-estimation-and-filtering.md) sets them from tag distance and tag count. A close, multi-tag estimate pulls hard; a far, single-tag one barely moves the pose.
 * **Once per loop, after `update()`.** Update odometry, then the cameras, then add the estimates. The pose estimator's `getEstimatedPosition()` (or your drivetrain's `getPose()`) is the robot's pose: odometry and every camera together.
+
+## When a camera disconnects
+
+A camera can drop out mid-match: a loose Ethernet cable, a coprocessor rebooting. The others keep correcting the pose, but you'll want to know, and you may want another camera to take over its job. Set it up when you make the [`VisionSystem`](https://yall.yassrobotics.com/api-reference/java-reference/yall/vision-system):
+
+```java
+VisionSystem vision =
+    new VisionSystem(front, back, side)
+        // Wait 1.5 s before calling a camera disconnected, so a short hiccup doesn't count.
+        .withDisconnectDebounce(VisionSystem.DEFAULT_DISCONNECT_DEBOUNCE)
+        // A "Vision camera 'front' disconnected" alert on the dashboard.
+        .withDisconnectAlerts(true)
+        // When a camera drops out, switch the side camera from game pieces to AprilTags.
+        .onCameraDisconnected(camera -> side.setPipelineIndex(APRILTAG_PIPELINE))
+        .onCameraReconnected(camera -> side.setPipelineIndex(OBJECT_PIPELINE));
+```
+
+`APRILTAG_PIPELINE` and `OBJECT_PIPELINE` are your own pipeline numbers.
+
+* [`withDisconnectDebounce(...)`](https://yall.yassrobotics.com/api-reference/java-reference/yall/vision-system#disconnected-cameras) sets how long a camera must stay disconnected before it counts. Without it, the alert and callback fire on the first loop the camera is missing.
+* [`withDisconnectAlerts(true)`](https://yall.yassrobotics.com/api-reference/java-reference/yall/vision-system#disconnected-cameras) shows a WPILib alert for each disconnected camera in the `YALL` alert group, cleared when it reconnects.
+* [`onCameraDisconnected(...)`](https://yall.yassrobotics.com/api-reference/java-reference/yall/vision-system#disconnected-cameras) and [`onCameraReconnected(...)`](https://yall.yassrobotics.com/api-reference/java-reference/yall/vision-system#disconnected-cameras) run once each time a camera drops out or comes back, inside `update()`, with that camera. Keep them short.
+* [`getDisconnectedCameras()`](https://yall.yassrobotics.com/api-reference/java-reference/yall/vision-system#disconnected-cameras) and [`hasConnectedCamera()`](https://yall.yassrobotics.com/api-reference/java-reference/yall/vision-system#disconnected-cameras) say which cameras are missing right now, for your own logic or the dashboard.
+
+**Check it:** unplug a camera's Ethernet cable with the robot on. After the debounce, the alert shows, and the callback switches the other camera's pipeline. Plug it back in and the alert clears.
 
 ## Several Limelights
 
