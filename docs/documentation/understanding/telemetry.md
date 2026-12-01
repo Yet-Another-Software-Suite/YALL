@@ -24,7 +24,7 @@ Each camera publishes to NetworkTables under `YALL/<camera name>`, updated by ev
 
 ## Choosing what to publish
 
-A [`VisionTelemetryConfig`](https://yall.yassrobotics.com/api-reference/java-reference/telemetry/vision-telemetry-config) sets the verbosity, turns single fields on or off, and moves the table:
+A [`VisionTelemetryConfig`](https://yall.yassrobotics.com/api-reference/java-reference/yall.telemetry/vision-telemetry-config) sets the verbosity, turns single fields on or off, and moves the table:
 
 ```java
 new VisionCameraConfig()
@@ -63,7 +63,7 @@ Add `acceptedPoses` and `rejectedPoses` to a field view in AdvantageScope or Ela
 To see the simulated camera's picture, turn on its video stream: see [Simulating Cameras](../tutorials/simulating-cameras.md#see-what-the-camera-sees).
 
 
-PhotonVision publishes a debug field for each simulated world, `VisionSystemSim-YALL/Sim Field` for the default one, with the robot, the cameras and the targets they see. [`VisionSim.getDefault().getDebugField()`](https://yall.yassrobotics.com/api-reference/java-reference/sim/vision-sim) returns the same `Field2d`.
+PhotonVision publishes a debug field for each simulated world, `VisionSystemSim-YALL/Sim Field` for the default one, with the robot, the cameras and the targets they see. [`VisionSim.getDefault().getDebugField()`](https://yall.yassrobotics.com/api-reference/java-reference/yall.sim/vision-sim) returns the same `Field2d`.
 
 ## Vendor telemetry
 

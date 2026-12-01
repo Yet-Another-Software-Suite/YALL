@@ -10,7 +10,7 @@ A **pose estimate** is a camera's guess at where the robot is. This page explain
 
 ## Where an estimate comes from
 
-Each camera frame with AprilTags can produce one [`VisionPoseEstimate`](https://yall.yassrobotics.com/api-reference/java-reference/results/vision-pose-estimate). How the wrapper makes it depends on the vendor and the [pose estimation mode](../how-to-guides/how-do-i-choose-a-pose-estimation-mode.md):
+Each camera frame with AprilTags can produce one [`VisionPoseEstimate`](https://yall.yassrobotics.com/api-reference/java-reference/yall.results/vision-pose-estimate). How the wrapper makes it depends on the vendor and the [pose estimation mode](../how-to-guides/how-do-i-choose-a-pose-estimation-mode.md):
 
 | Source | `TAGS_ONLY` | `HEADING_ASSISTED` |
 | --- | --- | --- |
@@ -18,6 +18,7 @@ Each camera frame with AprilTags can produce one [`VisionPoseEstimate`](https://
 | PhotonVision | PhotonVision's coprocessor multi-tag result, then the lowest-ambiguity tag | PnP distance trig solve, then `TAGS_ONLY` |
 | Synapse | Synapse's field-space camera pose, moved to the robot with the camera offset | same as `TAGS_ONLY` |
 | Simulation, any vendor | PhotonVision's multi-tag result, then the lowest-ambiguity tag | PnP distance trig solve, then `TAGS_ONLY` |
+| QuestNav headset | The headset's tracked pose, moved to the robot with its mounting transform, once it has been told where the robot is. No AprilTags. | same |
 
 Every estimate is in WPILib's blue-origin field coordinates, whatever the alliance.
 
@@ -44,10 +45,11 @@ Not every estimate is trustworthy. A single distant tag seen at a sharp angle ca
 
 ![A field with six position guesses: one accepted, and five thrown out for being off the field, floating in the air, from tags too far away, too ambiguous, or taken while the robot spun too fast.](../.gitbook/assets/pose-filter-checks.png)
 
-Every estimate goes through the camera's [`VisionPoseFilter`](https://yall.yassrobotics.com/api-reference/java-reference/filter/vision-pose-filter) in `update()`. The first failing check rejects it; the rest go to `getEstimatedPoses()`. Checks run in this order:
+Every estimate goes through the camera's [`VisionPoseFilter`](https://yall.yassrobotics.com/api-reference/java-reference/yall.filter/vision-pose-filter) in `update()`. The first failing check rejects it; the rest go to `getEstimatedPoses()`. Checks run in this order:
 
 | Check | Default | Rejects when |
 | --- | --- | --- |
+| Non-finite pose | always on | the timestamp or pose holds a NaN or infinite number |
 | No tags | always on | no tags were used |
 | Tag count | 1 | fewer tags were used |
 | Age | 0.5 s | the image is older than the limit, or more than 50 ms in the future |
@@ -62,7 +64,9 @@ Every estimate goes through the camera's [`VisionPoseFilter`](https://yall.yassr
 
 Field bounds use the field from the camera's config (`withField`), which defaults to WPILib's `Fields.DEFAULT_FIELD`.
 
-Every check except "no tags" turns off with `null`. While the robot is disabled, [pre-enable alignment](../how-to-guides/how-do-i-tune-the-pose-filter.md#line-up-before-the-match), if it's on, skips the pose jump check, requires its own tag count and trusts the heading, so the cameras can line the robot up before the match. See [How do I tune the pose filter?](../how-to-guides/how-do-i-tune-the-pose-filter.md)
+A [QuestNav headset](../how-to-guides/how-do-i-use-a-questnav-headset.md) sees no tags, so its estimates only go through the checks that don't need them: non-finite pose, age, field bounds, height, tilt, pose jump and your own checks ([`checkWithoutTags`](https://yall.yassrobotics.com/api-reference/java-reference/yall.filter/vision-pose-filter#applying-the-filter)). They get the headset's own standard deviations.
+
+Every check except "non-finite pose" and "no tags" turns off with `null`. While the robot is disabled, [pre-enable alignment](../how-to-guides/how-do-i-tune-the-pose-filter.md#line-up-before-the-match), if it's on, skips the pose jump check, requires its own tag count and trusts the heading, so the cameras can line the robot up before the match. See [How do I tune the pose filter?](../how-to-guides/how-do-i-tune-the-pose-filter.md)
 
 ### Your own checks
 
@@ -74,7 +78,7 @@ filter.withCustomCheck("not in our half", estimate -> estimate.pose().getX() < 8
 
 ### Counting what it decides
 
-Each camera's [`PoseFilterStats`](https://yall.yassrobotics.com/api-reference/java-reference/filter/pose-filter-stats) counts what its filter accepts and rejects, by check, and measures how much the accepted poses wobble. That wobble is the camera's real standard deviation. See [Measuring Standard Deviations](../tutorials/measuring-standard-deviations.md).
+Each camera's [`PoseFilterStats`](https://yall.yassrobotics.com/api-reference/java-reference/yall.filter/pose-filter-stats) counts what its filter accepts and rejects, by check, and measures how much the accepted poses wobble. That wobble is the camera's real standard deviation. See [Measuring Standard Deviations](../tutorials/measuring-standard-deviations.md).
 
 ## Standard deviations
 
@@ -91,6 +95,8 @@ stdDev = base * (1 + d² / 30)
 * Heading-assisted estimates get a heading standard deviation of 1,000,000 rad, so the pose estimator ignores their heading, which is the gyro's anyway.
 
 Change all of these with `withStdDevs(...)` and `withHeadingAssistedThetaStdDev(Radians.of(...))`. `withStdDevScale(...)` and `withHighTagCountBoost(...)` then multiply the x and y standard deviations, for example to trust vision more while lining up or when a guess used many tags.
+
+To use a formula of your own instead, give the filter one with [`withStdDevCalculator(...)`](https://yall.yassrobotics.com/api-reference/java-reference/yall.filter/vision-pose-filter#standard-deviations): it gets each accepted estimate and returns its three standard deviations. If it returns something unusable (`null`, NaN, zero or negative), that estimate falls back to the formula above.
 
 ## Limelight's own filter
 

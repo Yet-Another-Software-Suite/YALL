@@ -18,8 +18,8 @@ VisionCamera side = new SynapseWrapper(new SynapseCamera("side"), sideConfig);
 
 Every camera then reads the same way:
 
-* **Targets** come back as [`VisionTarget`](https://yall.yassrobotics.com/api-reference/java-reference/results/vision-target): yaw, pitch, area, AprilTag ID, object class and confidence.
-* **Robot poses** come back as [`VisionPoseEstimate`](https://yall.yassrobotics.com/api-reference/java-reference/results/vision-pose-estimate): pose, capture timestamp, tags used, tag distance, ambiguity and standard deviations.
+* **Targets** come back as [`VisionTarget`](https://yall.yassrobotics.com/api-reference/java-reference/yall.results/vision-target): yaw, pitch, area, AprilTag ID, object class and confidence.
+* **Robot poses** come back as [`VisionPoseEstimate`](https://yall.yassrobotics.com/api-reference/java-reference/yall.results/vision-pose-estimate): pose, capture timestamp, tags used, tag distance, ambiguity and standard deviations.
 * **Pipelines, connection state and the camera's position on the robot** use the same methods for every vendor.
 
 ## Simulation for every vendor
@@ -30,7 +30,7 @@ Limelight and Synapse have no simulation of their own. YALL simulates every came
 
 ## Pose filtering built in
 
-Every pose estimate (a camera's guess at where the robot is) goes through a [`VisionPoseFilter`](https://yall.yassrobotics.com/api-reference/java-reference/filter/vision-pose-filter) before your code sees it. It rejects estimates that are off the field, off the floor, too ambiguous, from tags too far away, taken while spinning, or too old. Each check has a default, can be tuned, and turns off when you pass `null`. Accepted estimates get standard deviations that grow with tag distance and shrink with tag count, ready for `addVisionMeasurement`. See [Pose Estimation & Filtering](understanding/pose-estimation-and-filtering.md).
+Every pose estimate (a camera's guess at where the robot is) goes through a [`VisionPoseFilter`](https://yall.yassrobotics.com/api-reference/java-reference/yall.filter/vision-pose-filter) before your code sees it. It rejects estimates that are off the field, off the floor, too ambiguous, from tags too far away, taken while spinning, or too old. Each check has a default, can be tuned, and turns off when you pass `null`. Accepted estimates get standard deviations that grow with tag distance and shrink with tag count, ready for `addVisionMeasurement`. See [Pose Estimation & Filtering](understanding/pose-estimation-and-filtering.md).
 
 ## Several cameras, one pose
 

@@ -1,7 +1,7 @@
 ---
 description: >-
   Yet Another Localization Library: one camera library for PhotonVision, Limelight
-  and Synapse on FRC robots, with simulation for all three
+  and Synapse cameras and QuestNav headsets on FRC robots, with simulation for all of them
 icon: house
 layout:
   width: wide
@@ -27,16 +27,16 @@ layout:
 
 # Yet Another Localization Library
 
-**YALL** helps an FRC robot use its cameras to know where it is on the field and to find targets. It works with **PhotonVision**, **Limelight** and **Synapse** cameras, and your code reads all of them the same way.
+**YALL** helps an FRC robot use its cameras to know where it is on the field and to find targets. It works with **PhotonVision**, **Limelight** and **Synapse** cameras and **QuestNav** headsets, and your code reads all of them the same way.
 
 ![A robot drives a figure of eight. The red wheels-only path drifts away from the black true path, while the blue path with cameras stays on it.](.gitbook/assets/vision-corrects-odometry.gif)
 
 The black line is where a simulated robot really drove. Red is where it thinks it is from its wheels alone: it drifts. Blue adds three cameras through YALL and stays on track.
 
-* **Works with every camera:** PhotonVision, Limelight and Synapse cameras, read the same way.
+* **Works with every camera:** PhotonVision, Limelight and Synapse cameras, read the same way. A QuestNav headset's tracked pose joins them through the same API.
 * **Test without a robot:** in simulation, YALL pretends to be each camera, using the published specs of every [Limelight](https://limelightvision.io/collections/products), the [Luma P1](https://luma.vision/products/p1) and [P2](https://luma.vision/products/luma-p2), the [ThriftyCam](https://www.thethriftybot.com/products/thriftycam), [Thriftiest Cam](https://www.thethriftybot.com/products/thriftiest-cam), [Arducam OV9281](https://andymark.com/products/arducam-camera) and [AndyMark ELP fisheye camera](https://andymark.com/products/elp-fisheye-lens-camera).
 * **Throws out bad guesses:** a pose filter rejects camera guesses that can't be right, says how much to trust the rest, and counts what it threw out and why.
-* **Many cameras, one robot:** feed every camera's guesses to your pose estimator with `addVisionMeasurement`, each with its own timestamp and trust.
+* **Many cameras, one robot:** feed every camera's guesses to your pose estimator with `addVisionMeasurement`, each with its own timestamp and trust, and get an alert when a camera drops out.
 * **Ready to run:** [example robots](https://yall.yassrobotics.com/documentation/example-robots), including YAGSL swerve drives on Commands v2 and v3, run in simulation.
 * **Nothing hidden:** you can still reach each camera maker's own library.
 
@@ -46,10 +46,10 @@ The black line is where a simulated robot really drove. Red is where it thinks i
 
 YALL works with WPILib 2027. Add these vendordeps (libraries) in WPILib VS Code with **WPILib: Manage Vendor Libraries**:
 
-1. YALL: `https://Yet-Another-Software-Suite.github.io/YALL/yall.json`
+1. YALL: `https://cdn.yassrobotics.com/yall.json`
 2. PhotonLib, which YALL simulates with.
 3. WPILib's **CameraServer** and **AprilTag**, which come with WPILib.
-4. Your cameras' own libraries: LimelightLib 2 for Limelights, SynapseLib for Synapse.
+4. Your cameras' own libraries: LimelightLib 2 for Limelights, SynapseLib for Synapse, QuestNavLib for a QuestNav headset.
 
 The Documentation section's **How do I install YALL?** page walks through each one.
 

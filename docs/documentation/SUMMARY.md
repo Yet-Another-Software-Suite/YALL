@@ -20,6 +20,7 @@
 * [How do I choose a pose estimation mode?](how-to-guides/how-do-i-choose-a-pose-estimation-mode.md)
 * [How do I tune the pose filter?](how-to-guides/how-do-i-tune-the-pose-filter.md)
 * [How do I use multiple cameras?](how-to-guides/how-do-i-use-multiple-cameras.md)
+* [How do I use a QuestNav headset?](how-to-guides/how-do-i-use-a-questnav-headset.md)
 * [How do I mount a camera on a moving mechanism?](how-to-guides/how-do-i-mount-a-camera-on-a-moving-mechanism.md)
 * [How do I measure a turret's angle with a camera?](how-to-guides/how-do-i-measure-a-turrets-angle-with-a-camera.md)
 * [How do I use vendor-specific settings?](how-to-guides/how-do-i-use-vendor-specific-settings.md)
