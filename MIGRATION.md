@@ -2,8 +2,8 @@
 
 YALL 2027 replaces the Limelight-only `limelight` package with one camera API for PhotonVision,
 Limelight and Synapse. The full guide, with an old-to-new table and before and after code, is in
-the docs: [Migrating from YALL 2026](https://yall.yassrobotics.com/documentation/how-to-guides/migrating-from-yall-2026)
-([source](docs/documentation/how-to-guides/migrating-from-yall-2026.md)).
+the docs: [Upgrading from 2026 to 2027](https://yall.yassrobotics.com/documentation/upgrading-from-2026-to-2027)
+([source](docs/documentation/upgrading-from-2026-to-2027.md)).
 
 In short:
 

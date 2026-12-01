@@ -3,7 +3,7 @@
 * [Welcome](README.md)
 * [Why YALL?](why-yall.md)
 * [Example Robots](example-robots.md)
-* [Upgrading from 2026 to 2027](migrating-from-yall-2026.md)
+* [Upgrading from 2026 to 2027](upgrading-from-2026-to-2027.md)
 
 ## Tutorials
 
