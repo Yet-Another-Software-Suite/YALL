@@ -48,13 +48,11 @@ Change each old call to its new one, using the tables in [Old code to new](#old-
 
 ### The camera
 
-| YALL 2026 | YALL 2027 |
-| --- | --- |
-| `new Limelight("limelight")` | `new LimelightWrapper(new Limelight("limelight"), config)` ([`LimelightWrapper`](https://yall.yassrobotics.com/api-reference/java-reference/yall.cameras/limelight-wrapper)) |
-| `limelight.getSettings()...save()` | A [`VisionCameraConfig`](https://yall.yassrobotics.com/api-reference/java-reference/yall/vision-camera-config) passed to the wrapper |
-| `withCameraOffset(Pose3d)` | `config.withRobotToCamera(forward, left, up, roll, pitch, yaw)` |
-| `withRobotOrientation(...)` every loop | `camera.setRobotOrientation(heading, yawRate)` every loop, with your pose estimator's heading |
-| `withPipelineIndex(index)` | `config.withPipelineIndex(index)`, or `camera.setPipelineIndex(index)` |
+* `new Limelight("limelight")` → `new LimelightWrapper(new Limelight("limelight"), config)` ([`LimelightWrapper`](https://yall.yassrobotics.com/api-reference/java-reference/yall.cameras/limelight-wrapper))
+* `limelight.getSettings()...save()` → a [`VisionCameraConfig`](https://yall.yassrobotics.com/api-reference/java-reference/yall/vision-camera-config) passed to the wrapper
+* `withCameraOffset(Pose3d)` → `config.withRobotToCamera(forward, left, up, roll, pitch, yaw)`
+* `withRobotOrientation(...)` every loop → `camera.setRobotOrientation(heading, yawRate)` every loop, with your pose estimator's heading
+* `withPipelineIndex(index)` → `config.withPipelineIndex(index)`, or `camera.setPipelineIndex(index)`
 
 ### Limelight-only settings
 
@@ -70,31 +68,25 @@ The same goes for reading data YALL doesn't cover, such as neural classifier res
 
 ### Pose estimates
 
-| YALL 2026 | YALL 2027 |
-| --- | --- |
-| `createPoseEstimator(EstimationMode.MEGATAG1)` | `config.withPoseEstimationMode(PoseEstimationMode.TAGS_ONLY)`, the default |
-| `createPoseEstimator(EstimationMode.MEGATAG2)` | `config.withPoseEstimationMode(PoseEstimationMode.HEADING_ASSISTED)` |
-| `poseEstimator.getPoseEstimate()` | `camera.addVisionMeasurements(poseEstimator)` to add every good estimate, or `camera.getEstimatedPose()` for the newest |
-| `.pose`, `.timestampSeconds`, `.tagCount`, `.avgTagDist` | [`VisionPoseEstimate`](https://yall.yassrobotics.com/api-reference/java-reference/yall.results/vision-pose-estimate)'s `.pose()`, `.timestampSeconds()`, `.tagCount()`, `.averageTagDistanceMeters()` |
-| Your own checks and standard deviations | Done for you: the [pose filter](understanding/pose-estimation-and-filtering.md) rejects bad estimates and fills in `.stdDevs()` |
+* `createPoseEstimator(EstimationMode.MEGATAG1)` → `config.withPoseEstimationMode(PoseEstimationMode.TAGS_ONLY)`, the default
+* `createPoseEstimator(EstimationMode.MEGATAG2)` → `config.withPoseEstimationMode(PoseEstimationMode.HEADING_ASSISTED)`
+* `poseEstimator.getPoseEstimate()` → `camera.addVisionMeasurements(poseEstimator)` to add every good estimate, or `camera.getEstimatedPose()` for the newest
+* `.pose`, `.timestampSeconds`, `.tagCount`, `.avgTagDist` → [`VisionPoseEstimate`](https://yall.yassrobotics.com/api-reference/java-reference/yall.results/vision-pose-estimate)'s `.pose()`, `.timestampSeconds()`, `.tagCount()`, `.averageTagDistanceMeters()`
+* Your own checks and standard deviations → done for you: the [pose filter](understanding/pose-estimation-and-filtering.md) rejects bad estimates and fills in `.stdDevs()`
 
 ### Targets
 
-| YALL 2026 | YALL 2027 |
-| --- | --- |
-| `getLatestResults()` | `camera.getLatestResult()`, a [`VisionResult`](https://yall.yassrobotics.com/api-reference/java-reference/yall.results/vision-result) |
-| `AprilTagFiducial`, `NeuralDetector`, `RetroreflectiveTape` | [`VisionTarget`](https://yall.yassrobotics.com/api-reference/java-reference/yall.results/vision-target), with `fiducialId()`, `classId()`, `confidence()`, `yawDegrees()`, `pitchDegrees()` and `areaPercent()` |
-| `tx` | `camera.getBestTarget().get().yawDegrees()`, positive right, like `tx` |
-| `ty` | `.pitchDegrees()`, **positive up**. A Limelight's `ty` is positive down, so flip its sign |
+* `getLatestResults()` → `camera.getLatestResult()`, a [`VisionResult`](https://yall.yassrobotics.com/api-reference/java-reference/yall.results/vision-result)
+* `AprilTagFiducial`, `NeuralDetector`, `RetroreflectiveTape` → [`VisionTarget`](https://yall.yassrobotics.com/api-reference/java-reference/yall.results/vision-target), with `fiducialId()`, `classId()`, `confidence()`, `yawDegrees()`, `pitchDegrees()` and `areaPercent()`
+* `tx` → `camera.getBestTarget().get().yawDegrees()`, positive right, like `tx`
+* `ty` → `.pitchDegrees()`, **positive up**. A Limelight's `ty` is positive down, so flip its sign
 
 ### Simulation
 
-| YALL 2026 | YALL 2027 |
-| --- | --- |
-| `LimelightSim` | [`VisionSim`](https://yall.yassrobotics.com/api-reference/java-reference/yall.sim/vision-sim): call `VisionSim.getDefault().update(truePose)` every loop. Every camera is simulated |
-| `LimelightSimSettings` | `config.withCameraModel(CameraModel.LIMELIGHT_4)`, or `config.withCameraProperties(...)` |
-| `LimelightUtils` | WPILib geometry (`Pose3d`, `Transform3d`), and LimelightLib 2's `Limelight.toPose3D(...)` |
-| `Limelight.setupPortForwardingUSB(index)` | Not needed on a SystemCore: use `Limelight.SYSTEMCORE_USB0` to `SYSTEMCORE_USB3`. See [How do I use a USB Limelight?](how-to-guides/how-do-i-use-a-usb-limelight.md) |
+* `LimelightSim` → [`VisionSim`](https://yall.yassrobotics.com/api-reference/java-reference/yall.sim/vision-sim): call `VisionSim.getDefault().update(truePose)` every loop. Every camera is simulated
+* `LimelightSimSettings` → `config.withCameraModel(CameraModel.LIMELIGHT_4)`, or `config.withCameraProperties(...)`
+* `LimelightUtils` → WPILib geometry (`Pose3d`, `Transform3d`), and LimelightLib 2's `Limelight.toPose3D(...)`
+* `Limelight.setupPortForwardingUSB(index)` → not needed on a SystemCore: use `Limelight.SYSTEMCORE_USB0` to `SYSTEMCORE_USB3`. See [How do I use a USB Limelight?](how-to-guides/how-do-i-use-a-usb-limelight.md)
 
 ## Before and after
 
