@@ -18,6 +18,7 @@ Assume the reader:
 * Does not know AprilTags, camera calibration, standard deviations, field of view or coordinate frames.
 * Has one camera (PhotonVision, Limelight or Synapse), or a QuestNav headset, or none yet, and has never used YALL.
 * Is often reading on a phone at a build meeting, with a camera that is not mounted yet.
+* Is a high school student with a short attention span. They skim, and give up at the first wall of text.
 
 If a page needs more than this, it says so at the top and links to where to learn it (WPILib docs for pose estimators and coordinate systems, the camera vendor's docs for its own setup).
 
@@ -64,6 +65,19 @@ Any missing step is the most important finding in the review.
 * A reference page can be long, but every option gets a heading, a one line summary first, then the detail.
 * When two pages repeat the same steps for different vendors (PhotonVision, Limelight, Synapse), use tabs for the vendor-specific lines and keep the shared steps once.
 * Flag two pages that explain the same confusion in different ways (for example choosing a pose estimation mode and tuning the pose filter). Merge them, or give each a clear different job.
+
+### Easy to scan
+
+Every page, reference pages included, should be quick to read on a phone:
+
+* **Short sentences.** Aim for under about 25 words. Split any sentence over about 35 words.
+* **Short paragraphs.** Split a paragraph over about 70 words, or turn it into bullets or numbered steps. One idea per bullet.
+* **Lists, not long sentences.** Three or more items, options or cases in one sentence become a bulleted list.
+* **Plain words.** Write "use", not "utilize", "start from", not "seed", and "isn't", not "is not". Explain a term the first time it appears.
+* **Tables only for short cells,** such as numbers, names, units and ✅ / ⚠️ comparison grids. A table with a sentence in any cell scrolls sideways on a phone: make it a list, with the first column in bold (`**name**: what it does`). When a table becomes a list, update text that points at it ("the table below", "each row", "the Download column").
+* **Keep every fact and link** when shortening. Split and reword, don't cut content.
+
+A wall of text or a wide prose table on a tutorial or how-to page is **Major**: the reader stops there.
 
 ### Steps: steppers first, sub-step pages for complex work
 
@@ -126,6 +140,8 @@ These apply to every page:
 * YALL is "Yet Another Localization Library". It supports several camera vendors, so never describe it as a Limelight library.
 * Example robot code uses the `first.robot` package with `first/Main.java`, never `frc.robot`.
 * Say SystemCore, never RIO or roboRIO.
+* Describe how the current code works, plainly. Never write "needs a release newer than X" or "in releases greater than X". Mention a gap until the next release in the PR, not on the page.
+* Past changelog entries are a record of each release: fix their formatting, but don't rewrite them.
 * Name every camera vendor a step applies to; when a feature only works with one vendor, say so at the top of the section.
 * Robot-to-camera positions are given forward, left, up, then roll, pitch, yaw, measured from the robot's center on the floor, with units on every number.
 * Java signatures take WPILib `Measure` types, never `double` for physical quantities.
@@ -142,7 +158,7 @@ These apply to every page:
 
 ## Step 7: Check it renders
 
-GitBook adds a preview to each PR: `gh pr checks <number>` lists a "GitBook (./documentation)" and a "GitBook (./api-reference)" check whose link is the preview revision. Open every page the PR changes in the preview, not on the live site, and look for Markdown that rendered as text: `{% %}` tags, `](https://` link syntax, code fences, table rows, `**`, `#` headings and raw HTML. Check every relative link, image and anchor resolves, and that every link added to the API reference or the Javadoc lands on an anchor that exists.
+GitBook adds a preview to each PR: `gh pr checks <number>` lists a "GitBook (./documentation)" and a "GitBook (./api-reference)" check whose link is the preview revision. Open every page the PR changes in the preview, not on the live site, and look for Markdown that rendered as text: `{% %}` tags, `](https://` link syntax, code fences, table rows, `**`, `#` headings and raw HTML. Check every relative link, image and anchor resolves, and that every link added to the API reference or the Javadoc lands on an anchor that exists. Then view each page at phone width: no table or text should scroll the page sideways.
 
 Flag anything that renders wrong as a **Blocker**.
 
