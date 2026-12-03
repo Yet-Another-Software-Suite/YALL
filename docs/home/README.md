@@ -27,6 +27,8 @@ layout:
 
 # Yet Another Localization Library
 
+<figure><img src=".gitbook/assets/yall-logo.png" alt="The YALL logo: a pixel-art green game controller in a cowboy hat, holding a blue camera." width="232"><figcaption></figcaption></figure>
+
 **YALL** helps an FRC robot use its cameras to know where it is on the field and to find targets. It works with **PhotonVision**, **Limelight** and **Synapse** cameras and **QuestNav** headsets, and your code reads all of them the same way.
 
 ![A robot drives a figure of eight. The red wheels-only path drifts away from the black true path, while the blue path with cameras stays on it.](.gitbook/assets/vision-corrects-odometry.gif)
