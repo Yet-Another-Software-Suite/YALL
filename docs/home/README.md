@@ -59,12 +59,13 @@ One camera, in `Robot.java`. This works the same with Commands v2 (`TimedRobot`)
 
 ```java
 private final VisionCamera camera =
-    new PhotonVisionWrapper(  // or LimelightWrapper / SynapseWrapper
-        new PhotonCamera("front"),
+    new LimelightWrapper(  // or PhotonVisionWrapper / SynapseWrapper
+        new Limelight("limelight"),
         new VisionCameraConfig()
-            .withCameraModel(CameraModel.ARDUCAM_OV9281)    // which camera it is
+            .withCameraModel(CameraModel.LIMELIGHT_4)    // which camera it is
             .withRobotToCamera(Inches.of(12), Inches.zero(), Inches.of(10),
-                               Degrees.zero(), Degrees.of(-15), Degrees.zero())); // where it sits
+                               Degrees.zero(), Degrees.of(-15), Degrees.zero()) // where it sits
+            .withPoseEstimationMode(PoseEstimationMode.HEADING_ASSISTED)); // MegaTag2
 
 @Override
 public void robotPeriodic() {
