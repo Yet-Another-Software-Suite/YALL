@@ -11,6 +11,7 @@ import java.util.Optional;
 import java.util.function.Consumer;
 import org.photonvision.PhotonPoseEstimator;
 import org.photonvision.simulation.PhotonCameraSim;
+import org.photonvision.targeting.PhotonPipelineResult;
 import org.wpilib.datalog.BooleanLogEntry;
 import org.wpilib.datalog.DataLog;
 import org.wpilib.datalog.DataLogEntry;
@@ -122,6 +123,16 @@ public abstract class VisionCamera implements AutoCloseable {
   protected abstract List<VisionFrame> readFrames();
 
   /**
+   * Called in simulation with the frames the simulated camera produced since the last {@link
+   * #update()}, oldest first, before they become results. Wrappers override it to publish the
+   * frames where the real camera would, so code that reads the vendor's library directly works in
+   * simulation too. Does nothing by default.
+   *
+   * @param results The simulated frames, without any the simulated world dropped.
+   */
+  protected void publishSimulatedResults(List<PhotonPipelineResult> results) {}
+
+  /**
    * Switches the real camera's pipeline.
    *
    * @param index Pipeline index.
@@ -177,22 +188,30 @@ public abstract class VisionCamera implements AutoCloseable {
    * filter's decisions and publishes telemetry. Call once per loop, before the getters.
    */
   public void update() {
-    List<VisionFrame> frames =
-        cameraSim != null
-            ? PhotonVisionFrames.read(
-                name, cameraSim.getCamera(), simPoseEstimator, config.getPoseEstimationMode())
-            : readFrames();
+    double now = Timer.getMonotonicTimestamp();
+    List<VisionFrame> frames;
+    if (cameraSim != null) {
+      // Frames the simulated world drops (blackouts, dropouts) never reach the camera's outputs.
+      var simResults = new ArrayList<PhotonPipelineResult>();
+      for (PhotonPipelineResult result : cameraSim.getCamera().getAllUnreadResults()) {
+        if (visionSim == null || !visionSim.shouldDropFrame(now)) {
+          simResults.add(result);
+        }
+      }
+      publishSimulatedResults(simResults);
+      frames =
+          PhotonVisionFrames.toFrames(
+              name, simResults, simPoseEstimator, config.getPoseEstimationMode());
+    } else {
+      frames = readFrames();
+    }
     var field = config.getField();
     var filter = config.getPoseFilter();
-    double now = Timer.getMonotonicTimestamp();
 
     var newResults = new ArrayList<VisionResult>(frames.size());
     var accepted = new ArrayList<VisionPoseEstimate>();
     var rejected = new ArrayList<VisionPoseEstimate>();
     for (VisionFrame frame : frames) {
-      if (cameraSim != null && visionSim != null && visionSim.shouldDropFrame(now)) {
-        continue;
-      }
       newResults.add(frame.result());
       if (frame.estimate().isEmpty()) {
         continue;
