@@ -1,6 +1,9 @@
 package yall.cameras;
 
+import io.avaje.json.JsonWriter;
+import io.avaje.jsonb.Jsonb;
 import java.io.ByteArrayOutputStream;
+import java.io.StringWriter;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -715,72 +718,62 @@ final class LimelightSimPublisher {
     }
   }
 
-  /** Writes a results dump as JSON, as the {@code json} entry carries it. */
+  /**
+   * Writes a results dump as JSON, as the {@code json} entry carries it, with avaje-jsonb, the JSON
+   * library WPILib ships. NaN and infinity, which JSON can't carry, are written as {@code 0}.
+   */
   static final class Json {
+    private static final Jsonb JSONB = Jsonb.builder().build();
+
     private Json() {}
 
     static String write(Object value) {
-      var out = new StringBuilder();
-      writeValue(out, value);
+      var out = new StringWriter();
+      try (JsonWriter writer = JSONB.writer(out)) {
+        writer.serializeNulls(true);
+        writer.serializeEmpty(true);
+        writeValue(writer, value);
+      }
       return out.toString();
     }
 
-    private static void writeValue(StringBuilder out, Object value) {
+    private static void writeValue(JsonWriter writer, Object value) {
       if (value == null) {
-        out.append("null");
+        writer.nullValue();
       } else if (value instanceof Integer || value instanceof Long) {
-        out.append(value);
+        writer.value(((Number) value).longValue());
       } else if (value instanceof Number n) {
-        double d = n.doubleValue();
-        out.append(Double.isFinite(d) ? Double.toString(d) : "0");
+        writer.value(finite(n.doubleValue()));
       } else if (value instanceof Boolean b) {
-        out.append(b);
+        writer.value(b.booleanValue());
       } else if (value instanceof String s) {
-        out.append('"');
-        for (char c : s.toCharArray()) {
-          if (c == '"' || c == '\\') {
-            out.append('\\').append(c);
-          } else if (c < 0x20) {
-            out.append(String.format("\\u%04x", (int) c));
-          } else {
-            out.append(c);
-          }
-        }
-        out.append('"');
+        writer.value(s);
       } else if (value instanceof double[] array) {
-        out.append('[');
-        for (int i = 0; i < array.length; i++) {
-          if (i > 0) {
-            out.append(',');
-          }
-          writeValue(out, array[i]);
+        writer.beginArray();
+        for (double d : array) {
+          writer.value(finite(d));
         }
-        out.append(']');
+        writer.endArray();
       } else if (value instanceof List<?> list) {
-        out.append('[');
-        for (int i = 0; i < list.size(); i++) {
-          if (i > 0) {
-            out.append(',');
-          }
-          writeValue(out, list.get(i));
+        writer.beginArray();
+        for (Object element : list) {
+          writeValue(writer, element);
         }
-        out.append(']');
+        writer.endArray();
       } else if (value instanceof Map<?, ?> map) {
-        out.append('{');
-        boolean first = true;
+        writer.beginObject();
         for (var entry : map.entrySet()) {
-          if (!first) {
-            out.append(',');
-          }
-          first = false;
-          writeValue(out, entry.getKey().toString());
-          out.append(':');
-          writeValue(out, entry.getValue());
+          writer.name(entry.getKey().toString());
+          writeValue(writer, entry.getValue());
         }
-        out.append('}');
+        writer.endObject();
       } else {
         throw new IllegalArgumentException("Can't write " + value.getClass() + " as JSON");
       }
+    }
+
+    private static double finite(double value) {
+      return Double.isFinite(value) ? value : 0;
     }
   }
 }

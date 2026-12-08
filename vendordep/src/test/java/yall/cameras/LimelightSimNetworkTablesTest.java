@@ -7,7 +7,10 @@ import com.limelightvision.Limelight;
 import com.limelightvision.LimelightResults;
 import com.limelightvision.PoseEstimateType;
 import com.limelightvision.Status;
+import io.avaje.jsonb.Jsonb;
 import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -112,7 +115,11 @@ class LimelightSimNetworkTablesTest {
     assertTrue(table.getEntry("ta").getDouble(0) > 0);
     assertTrue(table.getEntry("hb").getDouble(0) > 0);
     assertEquals("pipe_fiducial", table.getEntry("getpipetype").getString(""));
-    assertTrue(table.getEntry("json").getString("").contains("\"fID\":" + tagId));
+    var json = (Map<?, ?>) Jsonb.builder().build().type(Object.class)
+        .fromJson(table.getEntry("json").getString(""));
+    assertEquals(1, ((Number) json.get("v")).intValue());
+    assertTrue(((List<?>) json.get("Fiducial")).stream()
+        .anyMatch(f -> ((Number) ((Map<?, ?>) f).get("fID")).intValue() == tagId));
 
     double[] rawFiducials = table.getEntry("rawfiducials").getDoubleArray(new double[0]);
     assertTrue(rawFiducials.length >= 7);
