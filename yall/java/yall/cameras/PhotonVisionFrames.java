@@ -36,8 +36,25 @@ public final class PhotonVisionFrames {
       PhotonCamera camera,
       PhotonPoseEstimator poseEstimator,
       PoseEstimationMode mode) {
-    var frames = new ArrayList<VisionFrame>();
-    for (PhotonPipelineResult result : camera.getAllUnreadResults()) {
+    return toFrames(cameraName, camera.getAllUnreadResults(), poseEstimator, mode);
+  }
+
+  /**
+   * Turns PhotonVision results into frames.
+   *
+   * @param cameraName Name to give the frames.
+   * @param results The PhotonVision results, oldest first.
+   * @param poseEstimator PhotonVision's pose estimator for the camera.
+   * @param mode How to estimate the robot pose.
+   * @return The frames, oldest first.
+   */
+  public static List<VisionFrame> toFrames(
+      String cameraName,
+      List<PhotonPipelineResult> results,
+      PhotonPoseEstimator poseEstimator,
+      PoseEstimationMode mode) {
+    var frames = new ArrayList<VisionFrame>(results.size());
+    for (PhotonPipelineResult result : results) {
       frames.add(
           new VisionFrame(
               toVisionResult(cameraName, result),

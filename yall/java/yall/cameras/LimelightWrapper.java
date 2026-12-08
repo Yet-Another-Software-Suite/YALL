@@ -12,6 +12,7 @@ import com.limelightvision.PoseEstimateType;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import org.photonvision.targeting.PhotonPipelineResult;
 import org.wpilib.math.geometry.Pose3d;
 import org.wpilib.math.geometry.Rotation3d;
 import org.wpilib.math.geometry.Transform3d;
@@ -42,6 +43,12 @@ import yall.sim.VisionSim;
  * </ul>
  *
  * <p>Without a camera model in the config, it is simulated as a {@link CameraModel#LIMELIGHT_4}.
+ * In simulation, each simulated frame is also published to the Limelight's NetworkTables table, as
+ * a real Limelight would publish it: the {@code results_msgpack} frame LimelightLib 2 reads, the
+ * {@code json} dump, and the classic entries such as {@code tv}, {@code tx}, {@code ty}, {@code
+ * botpose_wpiblue}, {@code rawfiducials} and {@code hb}. Code that reads the Limelight directly,
+ * and dashboards, see a connected Limelight. MegaTag2 entries need the robot's heading, from
+ * {@link #setRobotOrientation}.
  *
  * <p>This wrapper reads {@link Limelight#readResultsQueue()}, so don't read any of the Limelight's
  * queues elsewhere: each frame is handed out only once.
@@ -49,6 +56,7 @@ import yall.sim.VisionSim;
 public class LimelightWrapper extends VisionCamera {
 
   private final Limelight limelight;
+  private final LimelightSimPublisher simPublisher;
   private boolean useLimelightFilter;
 
   /**
@@ -63,6 +71,7 @@ public class LimelightWrapper extends VisionCamera {
         config,
         VisionSim.createCameraSim(limelight.getName(), config, CameraModel.LIMELIGHT_4, null));
     this.limelight = limelight;
+    simPublisher = isSimulated() ? new LimelightSimPublisher(limelight.getName()) : null;
     config.getVendorConfig().ifPresent(this::applyVendorConfig);
     if (!isSimulated()) {
       config.getRobotToCamera().ifPresent(this::applyRobotToCamera);
@@ -177,6 +186,21 @@ public class LimelightWrapper extends VisionCamera {
             ? Optional.empty()
             : Optional.of("Limelight rejected it (flags " + poseEstimate.rejectionFlags + ")"),
         Optional.of(poseEstimate.stdDevs));
+  }
+
+  @Override
+  protected void publishSimulatedResults(List<PhotonPipelineResult> results) {
+    var poseEstimator = getSimulatedPoseEstimator().orElseThrow();
+    for (PhotonPipelineResult result : results) {
+      simPublisher.publish(
+          name,
+          result,
+          poseEstimator,
+          getRobotToCamera(),
+          config.getField(),
+          config.getPoseFilter(),
+          getPipelineIndex());
+    }
   }
 
   @Override
