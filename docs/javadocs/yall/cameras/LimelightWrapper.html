@@ -64,6 +64,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#readFrames()" tabindex="0">readFrames()</a></li>
+<li><a href="#publishSimulatedResults(java.util.List)" tabindex="0">publishSimulatedResults(List)</a></li>
 <li><a href="#applyPipelineIndex(int)" tabindex="0">applyPipelineIndex(int)</a></li>
 <li><a href="#readPipelineIndex()" tabindex="0">readPipelineIndex()</a></li>
 <li><a href="#readConnected()" tabindex="0">readConnected()</a></li>
@@ -108,6 +109,12 @@ robot-to-camera transform, if set, overrides the camera pose from the Limelight 
 </ul>
 
 <p>Without a camera model in the config, it is simulated as a <a href="../sim/CameraModel.html#LIMELIGHT_4"><code>CameraModel.LIMELIGHT_4</code></a>.
+In simulation, each simulated frame is also published to the Limelight's NetworkTables table, as
+a real Limelight would publish it: the <code>results_msgpack</code> frame LimelightLib 2 reads, the
+<code>json</code> dump, and the classic entries such as <code>tv</code>, <code>tx</code>, <code>ty</code>, <code>
+botpose_wpiblue</code>, <code>rawfiducials</code> and <code>hb</code>. Code that reads the Limelight directly,
+and dashboards, see a connected Limelight. MegaTag2 entries need the robot's heading, from
+<a href="../VisionCamera.html#setRobotOrientation(org.wpilib.math.geometry.Rotation3d,org.wpilib.units.measure.AngularVelocity)"><code>VisionCamera.setRobotOrientation(Rotation3d, AngularVelocity)</code></a>.
 
 <p>This wrapper reads <code>Limelight.readResultsQueue()</code>, so don't read any of the Limelight's
 queues elsewhere: each frame is handed out only once.</div>
@@ -173,26 +180,31 @@ queues elsewhere: each frame is handed out only once.</div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The vendor's camera object, for settings YALL doesn't cover.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#readConnected()" class="member-name-link">readConnected</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#publishSimulatedResults(java.util.List)" class="member-name-link">publishSimulatedResults</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;org.photonvision.targeting.PhotonPipelineResult&gt;&nbsp;results)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Called in simulation with the frames the simulated camera produced since the last <a href="../VisionCamera.html#update()"><code>VisionCamera.update()</code></a>, oldest first, before they become results.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#readConnected()" class="member-name-link">readConnected</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Whether the real camera is sending data.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../VisionFrame.html" title="class in yall">VisionFrame</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#readFrames()" class="member-name-link">readFrames</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../VisionFrame.html" title="class in yall">VisionFrame</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#readFrames()" class="member-name-link">readFrames</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Reads the frames the real camera produced since the last call.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#readPipelineIndex()" class="member-name-link">readPipelineIndex</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#readPipelineIndex()" class="member-name-link">readPipelineIndex</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Reads the real camera's pipeline.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setRobotToCameraAndOrientation(org.wpilib.math.geometry.Transform3d,org.wpilib.math.geometry.Rotation3d,org.wpilib.units.measure.AngularVelocity)" class="member-name-link">setRobotToCameraAndOrientation</a><wbr>(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/geometry/Transform3d.html" title="class or interface in org.wpilib.math.geometry" class="external-link">Transform3d</a>&nbsp;robotToCamera,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setRobotToCameraAndOrientation(org.wpilib.math.geometry.Transform3d,org.wpilib.math.geometry.Rotation3d,org.wpilib.units.measure.AngularVelocity)" class="member-name-link">setRobotToCameraAndOrientation</a><wbr>(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/geometry/Transform3d.html" title="class or interface in org.wpilib.math.geometry" class="external-link">Transform3d</a>&nbsp;robotToCamera,
  <a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/geometry/Rotation3d.html" title="class or interface in org.wpilib.math.geometry" class="external-link">Rotation3d</a>&nbsp;orientation,
  <a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/AngularVelocity.html" title="class or interface in org.wpilib.units.measure" class="external-link">AngularVelocity</a>&nbsp;yawRate)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Updates both a moving/turret-mounted camera's robot-to-camera transform and the robot's
 orientation in a single NetworkTables flush so MegaTag2 receives both values atomically.</div>
 </div>
@@ -251,6 +263,24 @@ orientation in a single NetworkTables flush so MegaTag2 receives both values ato
 <dd><code><a href="../VisionCamera.html#readFrames()">readFrames</a></code>&nbsp;in class&nbsp;<code><a href="../VisionCamera.html" title="class in yall">VisionCamera</a></code></dd>
 <dt>Returns:</dt>
 <dd>The frames, oldest first.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="publishSimulatedResults(java.util.List)">
+<h3>publishSimulatedResults</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">publishSimulatedResults</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;org.photonvision.targeting.PhotonPipelineResult&gt;&nbsp;results)</span></div>
+<div class="block"><span class="description-from-type-label">Description copied from class:&nbsp;<code><a href="../VisionCamera.html#publishSimulatedResults(java.util.List)">VisionCamera</a></code></span></div>
+<div class="block">Called in simulation with the frames the simulated camera produced since the last <a href="../VisionCamera.html#update()"><code>VisionCamera.update()</code></a>, oldest first, before they become results. Wrappers override it to publish the
+frames where the real camera would, so code that reads the vendor's library directly works in
+simulation too. Does nothing by default.</div>
+<dl class="notes">
+<dt>Overrides:</dt>
+<dd><code><a href="../VisionCamera.html#publishSimulatedResults(java.util.List)">publishSimulatedResults</a></code>&nbsp;in class&nbsp;<code><a href="../VisionCamera.html" title="class in yall">VisionCamera</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>results</code> - The simulated frames, without any the simulated world dropped.</dd>
 </dl>
 </div>
 </section>

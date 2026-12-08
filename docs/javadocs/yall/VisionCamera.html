@@ -70,6 +70,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#readFrames()" tabindex="0">readFrames()</a></li>
+<li><a href="#publishSimulatedResults(java.util.List)" tabindex="0">publishSimulatedResults(List)</a></li>
 <li><a href="#applyPipelineIndex(int)" tabindex="0">applyPipelineIndex(int)</a></li>
 <li><a href="#readPipelineIndex()" tabindex="0">readPipelineIndex()</a></li>
 <li><a href="#readConnected()" tabindex="0">readConnected()</a></li>
@@ -371,66 +372,71 @@ cover.</div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Whether this camera is giving simulated results.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>protected abstract boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#readConnected()" class="member-name-link">readConnected</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#publishSimulatedResults(java.util.List)" class="member-name-link">publishSimulatedResults</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;org.photonvision.targeting.PhotonPipelineResult&gt;&nbsp;results)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Called in simulation with the frames the simulated camera produced since the last <a href="#update()"><code>update()</code></a>, oldest first, before they become results.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>protected abstract boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#readConnected()" class="member-name-link">readConnected</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Whether the real camera is sending data.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>protected abstract <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="VisionFrame.html" title="class in yall">VisionFrame</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#readFrames()" class="member-name-link">readFrames</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>protected abstract <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="VisionFrame.html" title="class in yall">VisionFrame</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#readFrames()" class="member-name-link">readFrames</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Reads the frames the real camera produced since the last call.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>protected abstract int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#readPipelineIndex()" class="member-name-link">readPipelineIndex</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>protected abstract int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#readPipelineIndex()" class="member-name-link">readPipelineIndex</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Reads the real camera's pipeline.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#resetFilterStats()" class="member-name-link">resetFilterStats</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#resetFilterStats()" class="member-name-link">resetFilterStats</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Starts the pose filter stats counting again.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setPipelineIndex(int)" class="member-name-link">setPipelineIndex</a><wbr>(int&nbsp;index)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setPipelineIndex(int)" class="member-name-link">setPipelineIndex</a><wbr>(int&nbsp;index)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Switches the camera's pipeline.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setRobotOrientation(org.wpilib.math.geometry.Rotation2d)" class="member-name-link">setRobotOrientation</a><wbr>(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/geometry/Rotation2d.html" title="class or interface in org.wpilib.math.geometry" class="external-link">Rotation2d</a>&nbsp;heading)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setRobotOrientation(org.wpilib.math.geometry.Rotation2d)" class="member-name-link">setRobotOrientation</a><wbr>(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/geometry/Rotation2d.html" title="class or interface in org.wpilib.math.geometry" class="external-link">Rotation2d</a>&nbsp;heading)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Gives the camera the robot's heading on the field, without a yaw rate.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setRobotOrientation(org.wpilib.math.geometry.Rotation2d,org.wpilib.units.measure.AngularVelocity)" class="member-name-link">setRobotOrientation</a><wbr>(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/geometry/Rotation2d.html" title="class or interface in org.wpilib.math.geometry" class="external-link">Rotation2d</a>&nbsp;heading,
- <a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/AngularVelocity.html" title="class or interface in org.wpilib.units.measure" class="external-link">AngularVelocity</a>&nbsp;yawRate)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Gives the camera the robot's heading on the field and its yaw rate, with no roll or pitch.</div>
-</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setRobotOrientation(org.wpilib.math.geometry.Rotation3d,org.wpilib.units.measure.AngularVelocity)" class="member-name-link">setRobotOrientation</a><wbr>(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/geometry/Rotation3d.html" title="class or interface in org.wpilib.math.geometry" class="external-link">Rotation3d</a>&nbsp;orientation,
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setRobotOrientation(org.wpilib.math.geometry.Rotation2d,org.wpilib.units.measure.AngularVelocity)" class="member-name-link">setRobotOrientation</a><wbr>(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/geometry/Rotation2d.html" title="class or interface in org.wpilib.math.geometry" class="external-link">Rotation2d</a>&nbsp;heading,
  <a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/AngularVelocity.html" title="class or interface in org.wpilib.units.measure" class="external-link">AngularVelocity</a>&nbsp;yawRate)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Gives the camera the robot's orientation on the field.</div>
+<div class="block">Gives the camera the robot's heading on the field and its yaw rate, with no roll or pitch.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setRobotToCamera(org.wpilib.math.geometry.Transform3d)" class="member-name-link">setRobotToCamera</a><wbr>(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/geometry/Transform3d.html" title="class or interface in org.wpilib.math.geometry" class="external-link">Transform3d</a>&nbsp;robotToCamera)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setRobotOrientation(org.wpilib.math.geometry.Rotation3d,org.wpilib.units.measure.AngularVelocity)" class="member-name-link">setRobotOrientation</a><wbr>(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/geometry/Rotation3d.html" title="class or interface in org.wpilib.math.geometry" class="external-link">Rotation3d</a>&nbsp;orientation,
+ <a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/AngularVelocity.html" title="class or interface in org.wpilib.units.measure" class="external-link">AngularVelocity</a>&nbsp;yawRate)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Moves the camera on the robot, for a camera on a turret or other moving mechanism.</div>
+<div class="block">Gives the camera the robot's orientation on the field.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setRobotToCamera(org.wpilib.units.measure.Distance,org.wpilib.units.measure.Distance,org.wpilib.units.measure.Distance,org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle)" class="member-name-link">setRobotToCamera</a><wbr>(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Distance.html" title="class or interface in org.wpilib.units.measure" class="external-link">Distance</a>&nbsp;forward,
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setRobotToCamera(org.wpilib.math.geometry.Transform3d)" class="member-name-link">setRobotToCamera</a><wbr>(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.math/org/wpilib/math/geometry/Transform3d.html" title="class or interface in org.wpilib.math.geometry" class="external-link">Transform3d</a>&nbsp;robotToCamera)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Moves the camera on the robot, for a camera on a turret or other moving mechanism.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setRobotToCamera(org.wpilib.units.measure.Distance,org.wpilib.units.measure.Distance,org.wpilib.units.measure.Distance,org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle)" class="member-name-link">setRobotToCamera</a><wbr>(<a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Distance.html" title="class or interface in org.wpilib.units.measure" class="external-link">Distance</a>&nbsp;forward,
  <a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Distance.html" title="class or interface in org.wpilib.units.measure" class="external-link">Distance</a>&nbsp;left,
  <a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Distance.html" title="class or interface in org.wpilib.units.measure" class="external-link">Distance</a>&nbsp;up,
  <a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Angle.html" title="class or interface in org.wpilib.units.measure" class="external-link">Angle</a>&nbsp;roll,
  <a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Angle.html" title="class or interface in org.wpilib.units.measure" class="external-link">Angle</a>&nbsp;pitch,
  <a href="https://github.wpilib.org/allwpilib/docs/development/java/wpilib.units/org/wpilib/units/measure/Angle.html" title="class or interface in org.wpilib.units.measure" class="external-link">Angle</a>&nbsp;yaw)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Moves the camera on the robot, for a camera on a turret or other moving mechanism.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#update()" class="member-name-link">update</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#update()" class="member-name-link">update</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Reads new frames from the camera (or its simulation), filters their pose estimates, counts the
 filter's decisions and publishes telemetry.</div>
 </div>
@@ -512,6 +518,21 @@ filter's decisions and publishes telemetry.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The frames, oldest first.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="publishSimulatedResults(java.util.List)">
+<h3>publishSimulatedResults</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">publishSimulatedResults</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;org.photonvision.targeting.PhotonPipelineResult&gt;&nbsp;results)</span></div>
+<div class="block">Called in simulation with the frames the simulated camera produced since the last <a href="#update()"><code>update()</code></a>, oldest first, before they become results. Wrappers override it to publish the
+frames where the real camera would, so code that reads the vendor's library directly works in
+simulation too. Does nothing by default.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>results</code> - The simulated frames, without any the simulated world dropped.</dd>
 </dl>
 </div>
 </section>

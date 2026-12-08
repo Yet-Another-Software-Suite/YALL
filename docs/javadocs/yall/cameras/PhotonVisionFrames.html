@@ -57,6 +57,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#read(java.lang.String,org.photonvision.PhotonCamera,org.photonvision.PhotonPoseEstimator,yall.PoseEstimationMode)" tabindex="0">read(String, PhotonCamera, PhotonPoseEstimator, PoseEstimationMode)</a></li>
+<li><a href="#toFrames(java.lang.String,java.util.List,org.photonvision.PhotonPoseEstimator,yall.PoseEstimationMode)" tabindex="0">toFrames(String, List, PhotonPoseEstimator, PoseEstimationMode)</a></li>
 <li><a href="#toVisionResult(java.lang.String,org.photonvision.targeting.PhotonPipelineResult)" tabindex="0">toVisionResult(String, PhotonPipelineResult)</a></li>
 <li><a href="#estimatePose(java.lang.String,org.photonvision.targeting.PhotonPipelineResult,org.photonvision.PhotonPoseEstimator,yall.PoseEstimationMode)" tabindex="0">estimatePose(String, PhotonPipelineResult, PhotonPoseEstimator, PoseEstimationMode)</a></li>
 </ol>
@@ -110,10 +111,18 @@ lowest-ambiguity tag.</div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Reads a PhotonVision camera's unread results and turns them into frames.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../results/VisionResult.html" title="class in yall.results">VisionResult</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#toVisionResult(java.lang.String,org.photonvision.targeting.PhotonPipelineResult)" class="member-name-link">toVisionResult</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;cameraName,
- org.photonvision.targeting.PhotonPipelineResult&nbsp;result)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../VisionFrame.html" title="class in yall">VisionFrame</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#toFrames(java.lang.String,java.util.List,org.photonvision.PhotonPoseEstimator,yall.PoseEstimationMode)" class="member-name-link">toFrames</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;cameraName,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;org.photonvision.targeting.PhotonPipelineResult&gt;&nbsp;results,
+ org.photonvision.PhotonPoseEstimator&nbsp;poseEstimator,
+ <a href="../PoseEstimationMode.html" title="enum class in yall">PoseEstimationMode</a>&nbsp;mode)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Turns PhotonVision results into frames.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../results/VisionResult.html" title="class in yall.results">VisionResult</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#toVisionResult(java.lang.String,org.photonvision.targeting.PhotonPipelineResult)" class="member-name-link">toVisionResult</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;cameraName,
+ org.photonvision.targeting.PhotonPipelineResult&nbsp;result)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Turns one PhotonVision result into a YALL result.</div>
 </div>
 </div>
@@ -146,6 +155,27 @@ lowest-ambiguity tag.</div>
 <dt>Parameters:</dt>
 <dd><code>cameraName</code> - Name to give the frames.</dd>
 <dd><code>camera</code> - The PhotonVision camera.</dd>
+<dd><code>poseEstimator</code> - PhotonVision's pose estimator for the camera.</dd>
+<dd><code>mode</code> - How to estimate the robot pose.</dd>
+<dt>Returns:</dt>
+<dd>The frames, oldest first.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="toFrames(java.lang.String,java.util.List,org.photonvision.PhotonPoseEstimator,yall.PoseEstimationMode)">
+<h3>toFrames</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../VisionFrame.html" title="class in yall">VisionFrame</a>&gt;</span>&nbsp;<span class="element-name">toFrames</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;cameraName,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;org.photonvision.targeting.PhotonPipelineResult&gt;&nbsp;results,
+ org.photonvision.PhotonPoseEstimator&nbsp;poseEstimator,
+ <a href="../PoseEstimationMode.html" title="enum class in yall">PoseEstimationMode</a>&nbsp;mode)</span></div>
+<div class="block">Turns PhotonVision results into frames.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>cameraName</code> - Name to give the frames.</dd>
+<dd><code>results</code> - The PhotonVision results, oldest first.</dd>
 <dd><code>poseEstimator</code> - PhotonVision's pose estimator for the camera.</dd>
 <dd><code>mode</code> - How to estimate the robot pose.</dd>
 <dt>Returns:</dt>
