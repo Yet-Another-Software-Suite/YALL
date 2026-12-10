@@ -14,6 +14,8 @@ public class PhotonVisionWrapper extends VisionCamera
 
 A PhotonVision camera as a [`VisionCamera`](../yall/vision-camera.md). Needs PhotonLib, which YALL requires anyway.
 
+To wrap a PhotonVision camera:
+
 ```java
 VisionCamera camera =
     new PhotonVisionWrapper(
@@ -53,7 +55,7 @@ Every other method comes from [`VisionCamera`](../yall/vision-camera.md).
 
 * **Results:** read with `PhotonCamera.getAllUnreadResults()`, which hands each result out only once. Let the wrapper read them; read results from the wrapper, not from `getCamera()`.
 * **Pose estimates:** from the wrapper's own `PhotonPoseEstimator`, through [`PhotonVisionFrames`](photonvision-frames.md): the coprocessor's multi-tag result, then the lowest-ambiguity tag. With `HEADING_ASSISTED`, the PnP distance trig solve comes first. `setRobotOrientation` adds heading data to it, and `setRobotToCamera` moves its camera offset.
-* **Simulation:** the camera's PhotonVision simulation ([`getCameraSim()`](../yall/vision-camera.md)) publishes to this same `PhotonCamera`, so code that uses `getCamera()` directly sees simulated results too.
+* **Simulation:** the camera's PhotonVision simulation ([`getCameraSim()`](../yall/vision-camera.md)) publishes to this same `PhotonCamera`, so code that uses `getCamera()` directly gets simulated results too.
 * **Pipeline and connection:** `PhotonCamera.setPipelineIndex`, `getPipelineIndex` and `isConnected`.
 * **Default camera model:** [`CameraModel.ARDUCAM_OV9281`](../yall.sim/camera-model.md).
 

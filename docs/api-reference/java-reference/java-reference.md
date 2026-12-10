@@ -12,7 +12,7 @@ import yall.VisionCameraConfig;
 import yall.cameras.PhotonVisionWrapper;
 ```
 
-## Package Layout
+## Package layout
 
 | Package          | Contents                                                                                                                                                                                                                                                          |
 | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -23,7 +23,7 @@ import yall.cameras.PhotonVisionWrapper;
 | `yall.sim`       | [`VisionSim`](yall.sim/vision-sim.md), [`CameraModel`](yall.sim/camera-model.md)                                                                                                                                                                                  |
 | `yall.telemetry` | [`VisionTelemetryConfig`](yall.telemetry/vision-telemetry-config.md), [`VisionTelemetryField`](yall.telemetry/vision-telemetry-field.md), [`TelemetryVerbosity`](yall.telemetry/telemetry-verbosity.md)                                                           |
 
-## Where to Start
+## Where to start
 
 Every use of YALL begins with one wrapped camera per physical camera:
 
@@ -39,7 +39,7 @@ VisionCamera camera =
 
 From there:
 
-* [`update()`](yall/vision-camera.md#updating) reads new frames once per loop.
+* [`update()`](yall/vision-camera.md#update-every-loop) reads new frames once per loop.
 * [`getTargets()`](yall/vision-camera.md#targets) and [`getBestTarget()`](yall/vision-camera.md#targets) return [`VisionTarget`](yall.results/vision-target.md)s.
 * [`getEstimatedPose()`](yall/vision-camera.md#pose-estimates) and [`addVisionMeasurements(poseEstimator)`](yall/vision-camera.md#pose-estimates) give [`VisionPoseEstimate`](yall.results/vision-pose-estimate.md)s that passed the [`VisionPoseFilter`](yall.filter/vision-pose-filter.md).
 * [`getFilterStats()`](yall/vision-camera.md#pose-estimates) returns the [`PoseFilterStats`](yall.filter/pose-filter-stats.md): what the filter kept and threw out.

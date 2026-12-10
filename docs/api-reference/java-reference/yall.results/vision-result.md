@@ -37,6 +37,8 @@ One processed camera frame, in the same form for every camera vendor. [`VisionCa
 | `getAprilTags()` | `List<VisionTarget>` | Targets with a fiducial ID. |
 | `getDetectedObjects()` | `List<VisionTarget>` | Targets with an object detection class ID. |
 
+To read the detected objects in the newest frame:
+
 ```java
 camera.getLatestResult().ifPresent(result -> {
   for (VisionTarget piece : result.getDetectedObjects()) {

@@ -92,7 +92,7 @@ Every estimate goes through the camera's [`VisionPoseFilter`](https://yall.yassr
 
 Field bounds use the field from the camera's config (`withField`), which defaults to WPILib's `Fields.DEFAULT_FIELD`.
 
-A [QuestNav headset](../how-to-guides/how-do-i-use-a-questnav-headset.md) sees no tags, so its estimates only go through the checks that don't need them: non-finite pose, age, field bounds, height, tilt, pose jump and your own checks ([`checkWithoutTags`](https://yall.yassrobotics.com/api-reference/java-reference/yall.filter/vision-pose-filter#applying-the-filter)). They get the headset's own standard deviations.
+A [QuestNav headset](../how-to-guides/how-do-i-use-a-questnav-headset.md) sees no tags, so its estimates only go through the checks that don't need them: non-finite pose, age, field bounds, height, tilt, pose jump and your own checks ([`checkWithoutTags`](https://yall.yassrobotics.com/api-reference/java-reference/yall.filter/vision-pose-filter#apply-the-filter)). They get the headset's own standard deviations.
 
 Every check except "non-finite pose" and "no tags" turns off with `null`. While the robot is disabled, [pre-enable alignment](../how-to-guides/how-do-i-tune-the-pose-filter.md#line-up-before-the-match), if it's on, skips the pose jump check, requires its own tag count and trusts the heading, so the cameras can line the robot up before the match. See [How do I tune the pose filter?](../how-to-guides/how-do-i-tune-the-pose-filter.md)
 

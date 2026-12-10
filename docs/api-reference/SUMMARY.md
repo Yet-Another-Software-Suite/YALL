@@ -2,7 +2,7 @@
 
 * [Overview](README.md)
 
-## Java Reference
+## Java reference
 
 * [Overview](java-reference/java-reference.md)
 * [yall](java-reference/yall/README.md)
@@ -32,6 +32,6 @@
   * [VisionTelemetryField](java-reference/yall.telemetry/vision-telemetry-field.md)
   * [TelemetryVerbosity](java-reference/yall.telemetry/telemetry-verbosity.md)
 
-## Python Reference
+## Python reference
 
 * [Overview](python-reference/python-reference.md)
