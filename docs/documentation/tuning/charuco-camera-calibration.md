@@ -47,10 +47,12 @@ On a Limelight, open the **Calibration** tab and click **Calibrate with Snapshot
 
 ## What "good" looks like
 
-| Metric | Good | Investigate if |
-| --- | --- | --- |
-| Reprojection error | under 1 px (0.3 to 0.8 is typical) | Consistently > 1 px: board is likely warped or the marker measurements are off |
-| Pixel aspect ratio | about 1.0 (0.99 to 1.01 is fine) | Noticeably off 1.0: same causes as above |
+* **Reprojection error**
+  * Good: under 1 px (0.3 to 0.8 is typical)
+  * Investigate if: Consistently > 1 px: board is likely warped or the marker measurements are off
+* **Pixel aspect ratio**
+  * Good: about 1.0 (0.99 to 1.01 is fine)
+  * Investigate if: Noticeably off 1.0: same causes as above
 
 A good calibration's per-image reprojection error plot is tight and evenly scattered around zero. A warning-level calibration shows a visibly larger spread, which is your cue to redo the capture pass with more foreshortened images or a flatter board:
 

@@ -92,6 +92,8 @@ The same goes for reading data YALL doesn't cover, such as neural classifier res
 
 {% tabs %}
 {% tab title="YALL 2026" %}
+For example:
+
 ```java
 Limelight limelight = new Limelight("limelight");
 limelight.getSettings()

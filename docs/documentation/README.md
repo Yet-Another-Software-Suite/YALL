@@ -48,18 +48,16 @@ Stuck? See [Troubleshooting](how-to-guides/troubleshooting.md).
 
 ## Words you'll see
 
-| Word | Meaning |
-| --- | --- |
-| AprilTag | A square black and white code on the field. Each has an ID and a known spot. |
-| Pose | Where the robot is (x and y in meters) and which way it faces. |
-| Odometry | Working out the pose by counting how far the wheels turned. It drifts. |
-| Pose estimator | WPILib code that mixes odometry with camera guesses to keep the pose right. |
-| Yaw and pitch | How far a target is right (+) or left (−), and up (+) or down (−), of the crosshair, in degrees. |
-| Field of view | How wide and how tall a camera sees, in degrees. |
-| Latency | The delay between taking a picture and the result reaching your code. |
-| Standard deviation | How far off a guess might be. Smaller means trust it more. |
-| Simulation | Running the robot program on your computer with a pretend robot and field. |
-| Vendordep | A library you add to a WPILib project, like YALL or PhotonLib. |
+* **AprilTag:** A square black and white code on the field. Each has an ID and a known spot.
+* **Pose:** Where the robot is (x and y in meters) and which way it faces.
+* **Odometry:** Working out the pose by counting how far the wheels turned. It drifts.
+* **Pose estimator:** WPILib code that mixes odometry with camera guesses to keep the pose right.
+* **Yaw and pitch:** How far a target is right (+) or left (−), and up (+) or down (−), of the crosshair, in degrees.
+* **Field of view:** How wide and how tall a camera sees, in degrees.
+* **Latency:** The delay between taking a picture and the result reaching your code.
+* **Standard deviation:** How far off a guess might be. Smaller means trust it more.
+* **Simulation:** Running the robot program on your computer with a pretend robot and field.
+* **Vendordep:** A library you add to a WPILib project, like YALL or PhotonLib.
 
 ## The rest of this site
 

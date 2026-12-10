@@ -36,13 +36,21 @@ PhotonVision's version of MegaTag is **MultiTag**, solved on the camera's comput
 
 LimelightLib's `IMUMode` controls how the Limelight 4's internal IMU interacts with the orientation YALL sends from `setRobotOrientation`. Set it on the `Limelight` from the wrapper's `getCamera()`:
 
-| `IMUMode` | Behavior | When to use |
-| --- | --- | --- |
-| `EXTERNAL` | Internal IMU ignored entirely; MT2 uses only the orientation you send. | Simplest option; fine if your external gyro is trustworthy every loop. |
-| `EXTERNAL_SEED_INTERNAL` | Uses the orientation you send, and keeps seeding the internal IMU with it. | Good default while disabled/pre-match. |
-| `INTERNAL` | Internal IMU drives MT2; the orientation you send is ignored. | Rarely, only if you have no reliable external gyro. |
-| `INTERNAL_MT1_ASSIST` | Internal IMU drives MT2, continuously corrected toward the MegaTag1 (vision-only) yaw. | Enabled, vision-heavy matches; gentle correction without needing a gyro. |
-| `INTERNAL_EXTERNAL_ASSIST` | Internal IMU drives MT2, continuously corrected toward the orientation you send. | Enabled: a good default once your gyro is confirmed working, more robust to a single bad gyro read than `EXTERNAL`. |
+* **`EXTERNAL`**
+  * Behavior: Internal IMU ignored entirely; MT2 uses only the orientation you send.
+  * When to use: Simplest option; fine if your external gyro is trustworthy every loop.
+* **`EXTERNAL_SEED_INTERNAL`**
+  * Behavior: Uses the orientation you send, and keeps seeding the internal IMU with it.
+  * When to use: Good default while disabled/pre-match.
+* **`INTERNAL`**
+  * Behavior: Internal IMU drives MT2; the orientation you send is ignored.
+  * When to use: Rarely, only if you have no reliable external gyro.
+* **`INTERNAL_MT1_ASSIST`**
+  * Behavior: Internal IMU drives MT2, continuously corrected toward the MegaTag1 (vision-only) yaw.
+  * When to use: Enabled, vision-heavy matches; gentle correction without needing a gyro.
+* **`INTERNAL_EXTERNAL_ASSIST`**
+  * Behavior: Internal IMU drives MT2, continuously corrected toward the orientation you send.
+  * When to use: Enabled: a good default once your gyro is confirmed working, more robust to a single bad gyro read than `EXTERNAL`.
 
 A common pattern: seed with `EXTERNAL_SEED_INTERNAL` while disabled, then switch to an assist mode once enabled:
 

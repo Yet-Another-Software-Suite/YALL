@@ -10,17 +10,41 @@ icon: chart-line
 
 Each camera publishes to NetworkTables under `YALL/<camera name>`, updated by every `update()`. How much it publishes is its **verbosity**: `LOW`, `MID` (the default) or `HIGH`. Each level adds to the one below it.
 
-| Topic | Type | Verbosity | Meaning |
-| --- | --- | --- | --- |
-| `connected` | boolean | `LOW` | Whether the camera is sending data |
-| `hasTargets` | boolean | `LOW` | Whether the newest frame has targets |
-| `targetCount` | integer | `LOW` | Targets in the newest frame |
-| `acceptedPoses` | `Pose3d[]` | `LOW` | Estimates from the last `update()` that passed the pose filter |
-| `rejectedPoses` | `Pose3d[]` | `MID` | Estimates from the last `update()` the filter rejected |
-| `rejectionReason` | string | `MID` | Why the filter last rejected an estimate, for example `tags too far` |
-| `latencyMillis` | double | `MID` | The newest frame's latency |
-| `stats/...` | | `HIGH` | The pose filter stats: counts, `rejectedBy/<check>`, spread and a `reset` switch. See [Measuring Standard Deviations](../tutorials/measuring-standard-deviations.md). |
-| `targets/fiducialIds`, `targets/yawDegrees`, `targets/pitchDegrees`, `targets/areaPercent` | arrays | `HIGH` | Every target in the newest frame |
+* **`connected`**
+  * Type: boolean
+  * Verbosity: `LOW`
+  * Meaning: Whether the camera is sending data
+* **`hasTargets`**
+  * Type: boolean
+  * Verbosity: `LOW`
+  * Meaning: Whether the newest frame has targets
+* **`targetCount`**
+  * Type: integer
+  * Verbosity: `LOW`
+  * Meaning: Targets in the newest frame
+* **`acceptedPoses`**
+  * Type: `Pose3d[]`
+  * Verbosity: `LOW`
+  * Meaning: Estimates from the last `update()` that passed the pose filter
+* **`rejectedPoses`**
+  * Type: `Pose3d[]`
+  * Verbosity: `MID`
+  * Meaning: Estimates from the last `update()` the filter rejected
+* **`rejectionReason`**
+  * Type: string
+  * Verbosity: `MID`
+  * Meaning: Why the filter last rejected an estimate, for example `tags too far`
+* **`latencyMillis`**
+  * Type: double
+  * Verbosity: `MID`
+  * Meaning: The newest frame's latency
+* **`stats/...`**
+  * Verbosity: `HIGH`
+  * Meaning: The pose filter stats: counts, `rejectedBy/<check>`, spread and a `reset` switch. See [Measuring Standard Deviations](../tutorials/measuring-standard-deviations.md).
+* **`targets/fiducialIds`, `targets/yawDegrees`, `targets/pitchDegrees`, `targets/areaPercent`**
+  * Type: arrays
+  * Verbosity: `HIGH`
+  * Meaning: Every target in the newest frame
 
 ## Choosing what to publish
 

@@ -14,17 +14,23 @@ The gains below come from Limelight's documentation, but they work for any camer
 
 Limelight's own aiming/ranging example uses simple proportional-only control as its starting point, a reasonable baseline before you add integral/derivative terms:
 
-| Term | Starting value | Drives |
-| --- | --- | --- |
-| `kP_aim` | `-0.1` | Turn rate, from yaw (heading error) |
-| `kP_distance` | `-0.1` | Forward/back speed, from pitch (range error) |
-| `minAimCommand` | `0.05` | Deadband floor: the minimum command applied once outside the deadband, so small errors don't get commanded a near-zero output that never overcomes static friction |
+* **`kP_aim`**
+  * Starting value: `-0.1`
+  * Drives: Turn rate, from yaw (heading error)
+* **`kP_distance`**
+  * Starting value: `-0.1`
+  * Drives: Forward/back speed, from pitch (range error)
+* **`minAimCommand`**
+  * Starting value: `0.05`
+  * Drives: Deadband floor: the minimum command applied once outside the deadband, so small errors don't get commanded a near-zero output that never overcomes static friction
 
 The negative sign matters: a positive yaw (target to the right) should produce a *negative* turn command if your convention is "positive turn = counterclockwise." Get the sign backwards and the loop actively drives away from the target instead of toward it. Check the range sign the same way against your camera's tilt and target height.
 
 ## Deadband
 
 Only apply the aim correction once `|yaw| > 1.0` degrees (this exact threshold is a starting point, not a hard rule). Without a deadband, the loop chases sensor noise once it's essentially on-target, and oscillates instead of settling.
+
+For example:
 
 ```java
 double steer = 0.0;

@@ -9,6 +9,8 @@ Each camera maker's library can do things the others can't, like a Limelight's L
 * **`getCamera()`** returns the vendor's camera object: a `PhotonCamera`, a LimelightLib `Limelight` or a `SynapseCamera`. Each wrapper's `getCamera()` returns its own type, so no cast is needed.
 * **`withVendorConfig(...)`** passes a vendor config object to the wrapper, as YAMS does for motor controllers. Each wrapper takes the types listed below and throws `IllegalArgumentException` for anything else.
 
+For example:
+
 ```java
 LimelightWrapper back = new LimelightWrapper(new Limelight("limelight-back"), config);
 Limelight limelight = back.getCamera();
@@ -27,6 +29,8 @@ In simulation the vendor object isn't simulated: YALL's simulated results come f
 ### Pose estimate config
 
 `withVendorConfig` takes LimelightLib's `PoseEstimateConfig`. Limelight's own pose filter and standard deviations then replace YALL's [`VisionPoseFilter`](https://yall.yassrobotics.com/api-reference/java-reference/yall.filter/vision-pose-filter) for that camera. The config applies to MegaTag1 and MegaTag2.
+
+For example:
 
 ```java
 config.withVendorConfig(PoseEstimateConfig.defaultMT2().withMinTagCount(2));
@@ -71,6 +75,8 @@ The stale frame threshold keeps a throttled camera from being reported as discon
 
 ### Snapshots and rewind
 
+For example:
+
 ```java
 limelight.triggerSnapshot();          // the Limelight rate-limits this
 limelight.setRewindEnabled(true);
@@ -80,6 +86,8 @@ limelight.triggerRewindCapture(10);   // the last 10 seconds, up to 165
 `limelight.getLatestResults().rewind` reports the rewind buffer: `enabled`, `storedSeconds`, `bufferUsage`, `flushing`.
 
 ### LEDs, IMU and crop window
+
+For example:
 
 ```java
 limelight.setLEDMode(LEDMode.FORCE_OFF);  // PIPELINE_CONTROL, FORCE_OFF, FORCE_BLINK, FORCE_ON

@@ -24,6 +24,8 @@ In this tutorial a simulated robot drives in a circle while a camera keeps its p
 {% tab title="Kitbot (this tutorial)" %}
 This tutorial uses a simulated kitbot whose wheels slip 5%, so you can watch odometry drift. On your robot, use your drivetrain's encoders, gyro and pose estimator instead.
 
+For example:
+
 ```java
 private static final double WHEEL_SLIP = 1.05;
 private final Pose2d startPose = new Pose2d(3, 4, Rotation2d.ZERO);
@@ -52,6 +54,8 @@ Your drive already updates its odometry when your swerve code calls `swerveDrive
 {% tab title="Kitbot (this tutorial)" %}
 Every loop: update odometry, give the camera the pose estimator's heading, read the camera, then add its guesses.
 
+For example:
+
 ```java
 @Override
 public void robotPeriodic() {
@@ -73,6 +77,8 @@ The camera gets the pose estimator's heading, not the gyro's: when the pose esti
 
 {% tab title="YAMS SwerveDrive" %}
 Every loop, after the scheduler runs (so your drive's odometry is up to date): give the camera the drive's heading and how fast it's spinning, read the camera, then hand each guess to the drive.
+
+For example:
 
 ```java
 @Override

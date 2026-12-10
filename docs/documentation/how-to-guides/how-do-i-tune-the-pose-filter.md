@@ -23,19 +23,39 @@ Every check is set with its `withX(...)` method and turned off by passing `null`
 
 ## The checks
 
-| Method | Default | Rejects an estimate when |
-| --- | --- | --- |
-| `withFieldBounds(margin)` | 0.5 m | the robot would be more than the margin off the field |
-| `withMaxHeightError(height)` | 0.5 m | the robot would float above or sink below the floor by more than the limit |
-| `withMaxTilt(angle)` | off | the robot would be rolled or pitched past the limit |
-| `withMaxAmbiguity(ambiguity)` | 0.2 | a single-tag estimate's ambiguity is above the limit |
-| `withMinSingleTagArea(percent)` | off | a single-tag estimate's tag covers less of the image than the limit (0 to 100) |
-| `withMinTagCount(count)` | 1 | fewer tags were used |
-| `withMaxTagDistance(single, multi)` | 4 m / 8 m | the tags are, on average, further than the limit for its tag count |
-| `withMaxYawRate(rate)` | 720 °/s | the robot spun faster than the limit (needs a yaw rate from `setRobotOrientation`) |
-| `withYawRateWindow(halfWindow)` | off | with the yaw rate check on: the robot spun faster than the limit at any point from `halfWindow` before to `halfWindow` after the picture |
-| `withMaxAge(age)` | 0.5 s | the image is older than the limit, or timestamped more than 50 ms in the future |
-| `withMaxDistanceFromPose(pose, distance)` | off | the estimate is further than the limit from the robot's current pose |
+* **`withFieldBounds(margin)`**
+  * Default: 0.5 m
+  * Rejects an estimate when: the robot would be more than the margin off the field
+* **`withMaxHeightError(height)`**
+  * Default: 0.5 m
+  * Rejects an estimate when: the robot would float above or sink below the floor by more than the limit
+* **`withMaxTilt(angle)`**
+  * Default: off
+  * Rejects an estimate when: the robot would be rolled or pitched past the limit
+* **`withMaxAmbiguity(ambiguity)`**
+  * Default: 0.2
+  * Rejects an estimate when: a single-tag estimate's ambiguity is above the limit
+* **`withMinSingleTagArea(percent)`**
+  * Default: off
+  * Rejects an estimate when: a single-tag estimate's tag covers less of the image than the limit (0 to 100)
+* **`withMinTagCount(count)`**
+  * Default: 1
+  * Rejects an estimate when: fewer tags were used
+* **`withMaxTagDistance(single, multi)`**
+  * Default: 4 m / 8 m
+  * Rejects an estimate when: the tags are, on average, further than the limit for its tag count
+* **`withMaxYawRate(rate)`**
+  * Default: 720 °/s
+  * Rejects an estimate when: the robot spun faster than the limit (needs a yaw rate from `setRobotOrientation`)
+* **`withYawRateWindow(halfWindow)`**
+  * Default: off
+  * Rejects an estimate when: with the yaw rate check on: the robot spun faster than the limit at any point from `halfWindow` before to `halfWindow` after the picture
+* **`withMaxAge(age)`**
+  * Default: 0.5 s
+  * Rejects an estimate when: the image is older than the limit, or timestamped more than 50 ms in the future
+* **`withMaxDistanceFromPose(pose, distance)`**
+  * Default: off
+  * Rejects an estimate when: the estimate is further than the limit from the robot's current pose
 
 Notes:
 

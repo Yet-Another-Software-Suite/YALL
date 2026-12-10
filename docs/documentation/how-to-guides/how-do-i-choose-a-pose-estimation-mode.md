@@ -10,6 +10,8 @@ A **pose estimation mode** is how a camera turns the AprilTags it sees into a ro
 
 Use `HEADING_ASSISTED` on a Limelight or PhotonVision camera if your gyro is reliable, and call `setRobotOrientation` every loop. Otherwise keep the default, `TAGS_ONLY`.
 
+For example:
+
 ```java
 config.withPoseEstimationMode(PoseEstimationMode.HEADING_ASSISTED);
 ```

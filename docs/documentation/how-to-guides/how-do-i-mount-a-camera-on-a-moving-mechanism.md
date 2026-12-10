@@ -10,6 +10,8 @@ Call `setRobotToCamera` every loop with the camera's current position. It update
 
 ## Example: camera on a turret
 
+For example:
+
 ```java
 // Measured once, with the turret at its zero angle.
 private final Transform3d robotToTurretPivot =

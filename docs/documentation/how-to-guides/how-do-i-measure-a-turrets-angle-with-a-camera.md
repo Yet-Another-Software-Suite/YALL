@@ -16,6 +16,8 @@ A camera on a turret can tell you which way the turret points, from the AprilTag
 
 [`VisionCamera.getCameraFieldPose()`](https://yall.yassrobotics.com/api-reference/java-reference/yall/vision-camera) works out where the camera itself is on the field from the closest tag it sees. It uses only the tag, not the robot's pose or the camera offset you set, so it can measure them. `getCameraYawOnRobot(gyroHeading)` takes the camera's heading on the field and subtracts the robot's heading: what's left is which way the camera points on the robot.
 
+For example:
+
 ```
 turret angle = camera yaw on robot - camera's angle on the turret
 ```

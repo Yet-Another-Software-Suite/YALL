@@ -56,6 +56,8 @@ Move to a spot where the camera sees two or more tags, reset, wait and read agai
 
 Put the suggested bases into `withStdDevs`: the one-tag numbers first, then the several-tag numbers. Round up a little: a robot that is driving wobbles more than one standing still.
 
+For example:
+
 ```java
 new VisionCameraConfig()
     .withPoseFilter(

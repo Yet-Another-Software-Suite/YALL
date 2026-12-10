@@ -29,6 +29,8 @@ In this tutorial you add one camera to a robot program, run it in simulation, an
 
 Open `first/robot/Robot.java` and add a camera as a field of the `Robot` class. This one is a PhotonVision camera named `front`. Use [`LimelightWrapper`](https://yall.yassrobotics.com/api-reference/java-reference/yall.cameras/limelight-wrapper) with `new Limelight("limelight")`, or [`SynapseWrapper`](https://yall.yassrobotics.com/api-reference/java-reference/yall.cameras/synapse-wrapper) with `new SynapseCamera("camera")`, for the other vendors.
 
+For example:
+
 ```java
 private final VisionCamera camera =
     new PhotonVisionWrapper(

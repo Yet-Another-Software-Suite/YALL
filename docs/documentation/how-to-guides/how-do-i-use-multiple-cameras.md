@@ -10,6 +10,8 @@ More cameras see more AprilTags, so the robot knows where it is more often.
 
 Put the cameras in a [`VisionSystem`](https://yall.yassrobotics.com/api-reference/java-reference/yall/vision-system). They can be any mix of vendors.
 
+For example:
+
 ```java
 VisionCamera front = new PhotonVisionWrapper(new PhotonCamera("front"), frontConfig);
 VisionCamera back = new LimelightWrapper(new Limelight("limelight-back"), backConfig);
