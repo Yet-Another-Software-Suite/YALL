@@ -2,7 +2,9 @@
 icon: code
 ---
 
-# Python & C++ Support
+# Python and C++ support
+
+YALL's camera API is Java only. This page explains what that covers, and what the Python and C++ folders in the repository hold instead.
 
 ## Java only
 

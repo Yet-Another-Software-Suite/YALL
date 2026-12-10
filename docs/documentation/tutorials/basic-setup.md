@@ -2,7 +2,7 @@
 icon: camera
 ---
 
-# Basic Setup
+# Basic setup
 
 In this tutorial you add one camera to a robot program, run it in simulation, and watch it see AprilTags. It takes about 15 minutes, and you don't need a robot.
 
@@ -29,6 +29,8 @@ In this tutorial you add one camera to a robot program, run it in simulation, an
 
 Open `first/robot/Robot.java` and add a camera as a field of the `Robot` class. This one is a PhotonVision camera named `front`. Use [`LimelightWrapper`](https://yall.yassrobotics.com/api-reference/java-reference/yall.cameras/limelight-wrapper) with `new Limelight("limelight")`, or [`SynapseWrapper`](https://yall.yassrobotics.com/api-reference/java-reference/yall.cameras/synapse-wrapper) with `new SynapseCamera("camera")`, for the other vendors.
 
+For example:
+
 ```java
 private final VisionCamera camera =
     new PhotonVisionWrapper(
@@ -40,7 +42,7 @@ private final VisionCamera camera =
                 Degrees.zero(), Degrees.of(-15), Degrees.zero()));
 ```
 
-* `withCameraModel` says which camera you have, so the simulation sees what the real one would: its **field of view** (how wide it sees) and frame rate. [Simulating Cameras](simulating-cameras.md) lists the models.
+* `withCameraModel` says which camera you have, so the simulation sees what the real one would: its **field of view** (how wide it sees) and frame rate. [Simulating cameras](simulating-cameras.md) lists the models.
 * `withRobotToCamera` says where the camera is, measured from the middle of the robot on the floor: forward, left, up, then how it is turned. This one is 12" forward, centered, 10" up and tilted 15° up.
 
 ![Top and side views of a robot. Forward, left and up are measured from the robot center on the floor. A negative pitch tilts the camera up.](../.gitbook/assets/robot-to-camera.png)
@@ -229,4 +231,4 @@ public class Robot extends OpModeRobot {
 {% endtab %}
 {% endtabs %}
 
-Pick a target the robot should drive toward with its yaw, as in [PID Tuning for Aiming & Ranging](../tuning/pid-tuning-for-aiming-and-ranging.md).
+Pick a target the robot should drive toward with its yaw, as in [PID tuning for aiming and ranging](../tuning/pid-tuning-for-aiming-and-ranging.md).

@@ -2,14 +2,14 @@
 icon: ruler
 ---
 
-# Measuring Standard Deviations
+# Measuring standard deviations
 
 A **standard deviation** says how far off a camera's position guess might be. YALL starts with safe guesses for it, but your camera, lens and mounting are different. In this tutorial you measure your camera's real standard deviations with the robot standing still, and give them to the pose filter.
 
 ## Before you start
 
-* Finish [AprilTag Pose Estimation](apriltag-pose-estimation.md).
-* The stats are on NetworkTables at `HIGH` telemetry verbosity. The code below turns that on; see [Telemetry](../understanding/telemetry.md).
+* Finish [AprilTag pose estimation](apriltag-pose-estimation.md).
+* The stats are on NetworkTables at `HIGH` telemetry verbosity. The code in this tutorial turns that on; see [Telemetry](../understanding/telemetry.md).
 * The idea: if the robot doesn't move, every guess should be the same. How much they wobble anyway is the camera's real standard deviation at that distance.
 
 Every camera keeps [`PoseFilterStats`](https://yall.yassrobotics.com/api-reference/java-reference/yall.filter/pose-filter-stats): what its [`VisionPoseFilter`](https://yall.yassrobotics.com/api-reference/java-reference/yall.filter/vision-pose-filter) kept and threw out, by check, and how much the kept guesses wobble. Read them in code with `camera.getFilterStats()`, or on a dashboard under `YALL/<camera name>/stats/`.
@@ -55,6 +55,8 @@ Move to a spot where the camera sees two or more tags, reset, wait and read agai
 ### Give the numbers to the pose filter
 
 Put the suggested bases into `withStdDevs`: the one-tag numbers first, then the several-tag numbers. Round up a little: a robot that is driving wobbles more than one standing still.
+
+For example:
 
 ```java
 new VisionCameraConfig()
@@ -221,5 +223,5 @@ public class Robot extends OpModeRobot {
 
 ## Read more
 
-* [Pose Estimation & Filtering](../understanding/pose-estimation-and-filtering.md)
+* [Pose estimation and filtering](../understanding/pose-estimation-and-filtering.md)
 * [`PoseFilterStats`](https://yall.yassrobotics.com/api-reference/java-reference/yall.filter/pose-filter-stats)

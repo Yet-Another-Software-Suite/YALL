@@ -4,11 +4,13 @@ icon: layer-group
 
 # How do I use multiple cameras?
 
-More cameras see more AprilTags, so the robot knows where it is more often.
+More cameras see more AprilTags, so the robot finds its position more often.
 
 ![After 10 seconds of driving with a front, back and side camera: the blue path with cameras ends 1.5 cm from the true black path, while the red wheels-only path ends 9.7 cm off. Dots show each camera's guesses.](../.gitbook/assets/vision-corrects-odometry.png)
 
 Put the cameras in a [`VisionSystem`](https://yall.yassrobotics.com/api-reference/java-reference/yall/vision-system). They can be any mix of vendors.
+
+For example:
 
 ```java
 VisionCamera front = new PhotonVisionWrapper(new PhotonCamera("front"), frontConfig);
@@ -99,4 +101,4 @@ Give each Limelight its own hostname in its web interface (for example `limeligh
 ## Read more
 
 * [AprilTag Pose Estimation tutorial](../tutorials/apriltag-pose-estimation.md)
-* [Pose Estimation & Filtering](../understanding/pose-estimation-and-filtering.md)
+* [Pose estimation and filtering](../understanding/pose-estimation-and-filtering.md)

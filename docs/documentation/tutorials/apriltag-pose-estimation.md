@@ -2,19 +2,19 @@
 icon: location-crosshairs
 ---
 
-# AprilTag Pose Estimation
+# AprilTag pose estimation
 
 In this tutorial a simulated robot drives in a circle while a camera keeps its position correct. You'll see the difference cameras make.
 
 ## Before you start
 
-* Finish [Basic Setup](basic-setup.md).
+* Finish [Basic setup](basic-setup.md).
 * A few words you'll need:
   * **Odometry** works out where the robot is by counting how far the wheels turned. It drifts: wheels slip, so small errors add up over a match.
   * A **pose estimator** (WPILib's `SwerveDrivePoseEstimator` or `DifferentialDrivePoseEstimator`) mixes odometry with camera guesses to keep the pose right.
   * A **standard deviation** says how much to trust a guess: small means "trust it a lot", big means "barely trust it". YALL works these out for you.
 
-![How a camera finds the robot: the camera sees AprilTag 7 and how far away it is, the field map knows where tag 7 is, so the robot must be where the arrow points.](../.gitbook/assets/how-vision-finds-the-robot.png)
+![How a camera finds the robot: the camera sees AprilTag 7 and how far away it is, the field map says where tag 7 is, so the robot must be where the arrow points.](../.gitbook/assets/how-vision-finds-the-robot.png)
 
 {% stepper %}
 {% step %}
@@ -23,6 +23,8 @@ In this tutorial a simulated robot drives in a circle while a camera keeps its p
 {% tabs %}
 {% tab title="Kitbot (this tutorial)" %}
 This tutorial uses a simulated kitbot whose wheels slip 5%, so you can watch odometry drift. On your robot, use your drivetrain's encoders, gyro and pose estimator instead.
+
+For example:
 
 ```java
 private static final double WHEEL_SLIP = 1.05;
@@ -52,6 +54,8 @@ Your drive already updates its odometry when your swerve code calls `swerveDrive
 {% tab title="Kitbot (this tutorial)" %}
 Every loop: update odometry, give the camera the pose estimator's heading, read the camera, then add its guesses.
 
+For example:
+
 ```java
 @Override
 public void robotPeriodic() {
@@ -73,6 +77,8 @@ The camera gets the pose estimator's heading, not the gyro's: when the pose esti
 
 {% tab title="YAMS SwerveDrive" %}
 Every loop, after the scheduler runs (so your drive's odometry is up to date): give the camera the drive's heading and how fast it's spinning, read the camera, then hand each guess to the drive.
+
+For example:
 
 ```java
 @Override
@@ -98,7 +104,7 @@ public void robotPeriodic() {
 
 This needs `import static org.wpilib.units.Units.RadiansPerSecond;` and `import org.wpilib.math.geometry.Rotation3d;`.
 
-For a complete YAGSL swerve robot with a PhotonVision camera and a MegaTag2 Limelight, see YALL's [Commands v2](../../../examples/yagsl-commands2/) and [Commands v3](../../../examples/yagsl-commands3/) YAGSL examples, described in [Example Robots](../example-robots.md).
+For a complete YAGSL swerve robot with a PhotonVision camera and a MegaTag2 Limelight, see YALL's [Commands v2](../../../examples/yagsl-commands2/) and [Commands v3](../../../examples/yagsl-commands3/) YAGSL examples, described in [Example robots](../example-robots.md).
 {% endtab %}
 {% endtabs %}
 
@@ -188,7 +194,7 @@ Every guess goes through the camera's pose filter first. The filter throws out g
 ## If it did not work
 
 * **The estimate drifts like odometry:** the camera sees no tags, or the filter throws out every guess. Check `YALL/front/targetCount` and `YALL/front/rejectionReason`.
-* **The estimate jumps around:** the camera offset is wrong. Measure it again, as in [Basic Setup](basic-setup.md).
+* **The estimate jumps around:** the camera offset is wrong. Measure it again, as in [Basic setup](basic-setup.md).
 * **More problems:** [Troubleshooting](../how-to-guides/troubleshooting.md).
 
 ## The complete file
@@ -369,7 +375,7 @@ public class Robot extends OpModeRobot {
 
 ## Read more
 
-* [Pose Estimation & Filtering](../understanding/pose-estimation-and-filtering.md): how the filter and standard deviations work.
+* [Pose estimation and filtering](../understanding/pose-estimation-and-filtering.md): how the filter and standard deviations work.
 * [How do I choose a pose estimation mode?](../how-to-guides/how-do-i-choose-a-pose-estimation-mode.md): MegaTag2 and other gyro-assisted modes.
 * [How do I use multiple cameras?](../how-to-guides/how-do-i-use-multiple-cameras.md)
 * Tuning a PhotonVision camera for poses: [3D Tracking](https://docs.photonvision.org/en/latest/docs/apriltag-pipelines/3D-tracking.html), [MultiTag Localization](https://docs.photonvision.org/en/latest/docs/apriltag-pipelines/multitag.html) and [PhotonPoseEstimator](https://docs.photonvision.org/en/latest/docs/programming/photonlib/robot-pose-estimator.html).

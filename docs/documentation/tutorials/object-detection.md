@@ -2,13 +2,13 @@
 icon: magnifying-glass
 ---
 
-# Object Detection
+# Object detection
 
 **Object detection** finds game pieces in the camera's picture with a trained model. In this tutorial a camera finds a ball in simulation and tells you which way to turn to reach it.
 
 ## Before you start
 
-* Finish [Basic Setup](basic-setup.md).
+* Finish [Basic setup](basic-setup.md).
 * On a real robot you need a camera that runs object detection: a Limelight neural detector pipeline, or a PhotonVision object detection pipeline.
   * Tuning a PhotonVision camera: [About Object Detection](https://docs.photonvision.org/en/latest/docs/objectDetection/about-object-detection.html).
   * Tuning a Limelight: [Getting Started with Neural Networks](https://docs.limelightvision.io/docs/docs-limelight/pipeline-neural/getting-started-with-neural-networks).
@@ -227,4 +227,4 @@ public class Robot extends OpModeRobot {
 {% endtab %}
 {% endtabs %}
 
-To drive to the piece, turn by its yaw, as in [PID Tuning for Aiming & Ranging](../tuning/pid-tuning-for-aiming-and-ranging.md).
+To drive to the piece, turn by its yaw, as in [PID tuning for aiming and ranging](../tuning/pid-tuning-for-aiming-and-ranging.md).

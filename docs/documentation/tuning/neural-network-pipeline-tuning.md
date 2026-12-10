@@ -2,7 +2,7 @@
 icon: brain
 ---
 
-# Tuning an Object Detection Pipeline
+# Tuning an object detection pipeline
 
 An object detection pipeline runs a trained **model** (a neural network) that has learned to spot game pieces. Most of the tuning is in training the model, not in the pipeline's settings.
 
@@ -32,6 +32,6 @@ On a Limelight 1, 2 or 3, neural pipelines need a Google Coral USB accelerator p
 
 ## Read more
 
-* [Tuning Workflow Overview](tuning-workflow-overview.md)
-* [Results Model](../understanding/results-model.md#what-each-vendor-reports): which Limelight results YALL maps to [`VisionTarget`](https://yall.yassrobotics.com/api-reference/java-reference/yall.results/vision-target); classifier results stay in LimelightLib.
+* [Tuning workflow overview](tuning-workflow-overview.md)
+* [Results model](../understanding/results-model.md#what-each-vendor-reports): which Limelight results YALL maps to [`VisionTarget`](https://yall.yassrobotics.com/api-reference/java-reference/yall.results/vision-target); classifier results stay in LimelightLib.
 * [Object Detection tutorial](../tutorials/object-detection.md)

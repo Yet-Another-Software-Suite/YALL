@@ -10,6 +10,8 @@ Call `setRobotToCamera` every loop with the camera's current position. It update
 
 ## Example: camera on a turret
 
+For example:
+
 ```java
 // Measured once, with the turret at its zero angle.
 private final Transform3d robotToTurretPivot =
@@ -48,4 +50,4 @@ camera.setRobotToCamera(Inches.of(10), Inches.zero(), Inches.of(30),
 
 * [How do I measure a turret's angle with a camera?](how-do-i-measure-a-turrets-angle-with-a-camera.md): the other direction, the turret's angle from the camera.
 * [AprilTag Pose Estimation tutorial](../tutorials/apriltag-pose-estimation.md)
-* [Basic Setup](../tutorials/basic-setup.md#add-the-camera)
+* [Basic setup](../tutorials/basic-setup.md#add-the-camera)

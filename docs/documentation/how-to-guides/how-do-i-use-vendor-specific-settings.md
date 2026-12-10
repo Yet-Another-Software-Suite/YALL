@@ -7,7 +7,9 @@ icon: sliders
 Each camera maker's library can do things the others can't, like a Limelight's LEDs or snapshots. YALL covers what PhotonVision, Limelight and Synapse have in common. For everything else, reach the vendor's library directly:
 
 * **`getCamera()`** returns the vendor's camera object: a `PhotonCamera`, a LimelightLib `Limelight` or a `SynapseCamera`. Each wrapper's `getCamera()` returns its own type, so no cast is needed.
-* **`withVendorConfig(...)`** passes a vendor config object to the wrapper, as YAMS does for motor controllers. Each wrapper takes the types listed below and throws `IllegalArgumentException` for anything else.
+* **`withVendorConfig(...)`** passes a vendor config object to the wrapper, as YAMS does for motor controllers. Each wrapper takes the types in this list and throws `IllegalArgumentException` for anything else.
+
+For example:
 
 ```java
 LimelightWrapper back = new LimelightWrapper(new Limelight("limelight-back"), config);
@@ -27,6 +29,8 @@ In simulation the vendor object isn't simulated: YALL's simulated results come f
 ### Pose estimate config
 
 `withVendorConfig` takes LimelightLib's `PoseEstimateConfig`. Limelight's own pose filter and standard deviations then replace YALL's [`VisionPoseFilter`](https://yall.yassrobotics.com/api-reference/java-reference/yall.filter/vision-pose-filter) for that camera. The config applies to MegaTag1 and MegaTag2.
+
+For example:
 
 ```java
 config.withVendorConfig(PoseEstimateConfig.defaultMT2().withMinTagCount(2));
@@ -71,6 +75,8 @@ The stale frame threshold keeps a throttled camera from being reported as discon
 
 ### Snapshots and rewind
 
+For example:
+
 ```java
 limelight.triggerSnapshot();          // the Limelight rate-limits this
 limelight.setRewindEnabled(true);
@@ -81,13 +87,15 @@ limelight.triggerRewindCapture(10);   // the last 10 seconds, up to 165
 
 ### LEDs, IMU and crop window
 
+For example:
+
 ```java
 limelight.setLEDMode(LEDMode.FORCE_OFF);  // PIPELINE_CONTROL, FORCE_OFF, FORCE_BLINK, FORCE_ON
 limelight.setIMUMode(IMUMode.INTERNAL_EXTERNAL_ASSIST);
 limelight.setCropWindowOverride(-0.5, 0.5, -0.5, 0.5); // x min, x max, y min, y max, each -1 to 1
 ```
 
-See [AprilTag Localization Tuning](../tuning/apriltag-and-megatag2-tuning.md) for the IMU modes.
+See [AprilTag localization tuning](../tuning/apriltag-and-megatag2-tuning.md) for the IMU modes.
 
 ### Raw results
 
@@ -118,5 +126,5 @@ synapse.setRecordStatus(true);
 
 ## Read more
 
-* [Vendor Wrappers & Pass-Through](../understanding/vendor-wrappers-and-pass-through.md)
+* [Vendor wrappers and pass-through](../understanding/vendor-wrappers-and-pass-through.md)
 * [How do I tune the pose filter?](how-do-i-tune-the-pose-filter.md)

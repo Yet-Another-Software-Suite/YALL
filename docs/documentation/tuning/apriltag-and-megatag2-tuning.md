@@ -2,7 +2,7 @@
 icon: qrcode
 ---
 
-# AprilTag Localization Tuning
+# AprilTag localization tuning
 
 **Localization** means working out where the robot is on the field. This page covers the camera-side setup that makes it accurate.
 
@@ -32,17 +32,25 @@ PhotonVision's version of MegaTag is **MultiTag**, solved on the camera's comput
 3. **Blue-corner origin**: MegaTag2 (2024+) always uses the blue-corner field origin; a mismatched origin convention silently rotates/flips every pose.
 4. **Robot orientation every loop**: `camera.setRobotOrientation(...)` (or [`VisionSystem.setRobotOrientation(...)`](https://yall.yassrobotics.com/api-reference/java-reference/yall/vision-system)) must be called every loop, in `Robot.robotPeriodic()`, *before* `update()`. This is the single most common MegaTag2 mistake. Skip it and you get stale or inaccurate poses with no error thrown.
 
-## Tuning the internal IMU (Limelight 4)
+## Tune the internal IMU (Limelight 4)
 
 LimelightLib's `IMUMode` controls how the Limelight 4's internal IMU interacts with the orientation YALL sends from `setRobotOrientation`. Set it on the `Limelight` from the wrapper's `getCamera()`:
 
-| `IMUMode` | Behavior | When to use |
-| --- | --- | --- |
-| `EXTERNAL` | Internal IMU ignored entirely; MT2 uses only the orientation you send. | Simplest option; fine if your external gyro is trustworthy every loop. |
-| `EXTERNAL_SEED_INTERNAL` | Uses the orientation you send, and keeps seeding the internal IMU with it. | Good default while disabled/pre-match. |
-| `INTERNAL` | Internal IMU drives MT2; the orientation you send is ignored. | Rarely, only if you have no reliable external gyro. |
-| `INTERNAL_MT1_ASSIST` | Internal IMU drives MT2, continuously corrected toward the MegaTag1 (vision-only) yaw. | Enabled, vision-heavy matches; gentle correction without needing a gyro. |
-| `INTERNAL_EXTERNAL_ASSIST` | Internal IMU drives MT2, continuously corrected toward the orientation you send. | Enabled: a good default once your gyro is confirmed working, more robust to a single bad gyro read than `EXTERNAL`. |
+* **`EXTERNAL`**
+  * Behavior: Internal IMU ignored entirely; MT2 uses only the orientation you send.
+  * When to use: Simplest option; fine if your external gyro is trustworthy every loop.
+* **`EXTERNAL_SEED_INTERNAL`**
+  * Behavior: Uses the orientation you send, and keeps seeding the internal IMU with it.
+  * When to use: Good default while disabled/pre-match.
+* **`INTERNAL`**
+  * Behavior: Internal IMU drives MT2; the orientation you send is ignored.
+  * When to use: Rarely, only if you have no reliable external gyro.
+* **`INTERNAL_MT1_ASSIST`**
+  * Behavior: Internal IMU drives MT2, continuously corrected toward the MegaTag1 (vision-only) yaw.
+  * When to use: Enabled, vision-heavy matches; gentle correction without needing a gyro.
+* **`INTERNAL_EXTERNAL_ASSIST`**
+  * Behavior: Internal IMU drives MT2, continuously corrected toward the orientation you send.
+  * When to use: Enabled: a good default once your gyro is confirmed working, more robust to a single bad gyro read than `EXTERNAL`.
 
 A common pattern: seed with `EXTERNAL_SEED_INTERNAL` while disabled, then switch to an assist mode once enabled:
 
@@ -71,14 +79,14 @@ Start at the default and only raise it if you observe heading drift the assist s
 
 ## Common setup mistakes
 
-* Forgetting `setRobotOrientation(...)` on some loop iterations (e.g. an early `return` before the call).
+* Forgetting `setRobotOrientation(...)` on some loop iterations (for example, an early `return` before the call).
 * No `.fmap` uploaded, or an outdated one from a previous season.
 * Mounting a Limelight 4 in portrait orientation: its internal IMU requires landscape mounting.
 * Assuming the field origin convention from a pre-2024 season still applies.
 
 ## Read more
 
-* [Tuning Workflow Overview](tuning-workflow-overview.md)
-* [ChArUco Camera Calibration](charuco-camera-calibration.md): accurate intrinsics are a prerequisite for accurate MegaTag poses.
+* [Tuning workflow overview](tuning-workflow-overview.md)
+* [ChArUco camera calibration](charuco-camera-calibration.md): accurate intrinsics are a prerequisite for accurate MegaTag poses.
 * [How do I choose a pose estimation mode?](../how-to-guides/how-do-i-choose-a-pose-estimation-mode.md)
-* [Pose Estimation & Filtering](../understanding/pose-estimation-and-filtering.md)
+* [Pose estimation and filtering](../understanding/pose-estimation-and-filtering.md)

@@ -2,38 +2,44 @@
 icon: scale-balanced
 ---
 
-# Pose Estimation & Filtering
+# Pose estimation and filtering
 
 A **pose estimate** is a camera's guess at where the robot is. This page explains where the guesses come from, why some get thrown out, and how much the rest are trusted.
 
-![How a camera finds the robot: the camera sees AprilTag 7 and how far away it is, the field map knows where tag 7 is, so the robot must be where the arrow points.](../.gitbook/assets/how-vision-finds-the-robot.png)
+![How a camera finds the robot: the camera sees AprilTag 7 and how far away it is, the field map says where tag 7 is, so the robot must be where the arrow points.](../.gitbook/assets/how-vision-finds-the-robot.png)
 
 ## Where an estimate comes from
 
 Each camera frame with AprilTags can produce one [`VisionPoseEstimate`](https://yall.yassrobotics.com/api-reference/java-reference/yall.results/vision-pose-estimate). How the wrapper makes it depends on the vendor and the [pose estimation mode](../how-to-guides/how-do-i-choose-a-pose-estimation-mode.md):
 
-| Source | `TAGS_ONLY` | `HEADING_ASSISTED` |
-| --- | --- | --- |
-| Limelight | MegaTag1, blue origin | MegaTag2, blue origin |
-| PhotonVision | PhotonVision's coprocessor multi-tag result, then the lowest-ambiguity tag | PnP distance trig solve, then `TAGS_ONLY` |
-| Synapse | Synapse's field-space camera pose, moved to the robot with the camera offset | same as `TAGS_ONLY` |
-| Simulation, any vendor | PhotonVision's multi-tag result, then the lowest-ambiguity tag | PnP distance trig solve, then `TAGS_ONLY` |
-| QuestNav headset | The headset's tracked pose, moved to the robot with its mounting transform, once it has been told where the robot is. No AprilTags. | same |
+* **Limelight**
+  * `TAGS_ONLY`: MegaTag1, blue origin
+  * `HEADING_ASSISTED`: MegaTag2, blue origin
+* **PhotonVision**
+  * `TAGS_ONLY`: PhotonVision's coprocessor multi-tag result, then the lowest-ambiguity tag
+  * `HEADING_ASSISTED`: PnP distance trig solve, then `TAGS_ONLY`
+* **Synapse**
+  * `TAGS_ONLY`: Synapse's field-space camera pose, moved to the robot with the camera offset
+  * `HEADING_ASSISTED`: same as `TAGS_ONLY`
+* **Simulation, any vendor**
+  * `TAGS_ONLY`: PhotonVision's multi-tag result, then the lowest-ambiguity tag
+  * `HEADING_ASSISTED`: PnP distance trig solve, then `TAGS_ONLY`
+* **QuestNav headset**
+  * `TAGS_ONLY`: The headset's tracked pose, moved to the robot with its mounting transform, once it has been told where the robot is. No AprilTags.
+  * `HEADING_ASSISTED`: same
 
 Every estimate is in WPILib's blue-origin field coordinates, whatever the alliance.
 
 ## What an estimate holds
 
-| Field | Meaning |
-| --- | --- |
-| `cameraName()` | The camera that produced it |
-| `pose()` / `pose2d()` | The robot pose, in 3D or on the floor |
-| `timestampSeconds()` | When the image was captured, on `Timer.getMonotonicTimestamp()`'s timebase |
-| `tagIds()` / `tagCount()` | The AprilTags used |
-| `averageTagDistanceMeters()` | Average camera-to-tag distance |
-| `ambiguity()` | Single-tag pose ambiguity, 0 to 1. 0 for multi-tag estimates, NaN when the camera doesn't report it (Synapse) |
-| `headingAssisted()` | Whether the heading came from `setRobotOrientation` |
-| `stdDevs()` | x and y (meters) and heading (radians) standard deviations, for `addVisionMeasurement` |
+* **`cameraName()`:** The camera that produced it
+* **`pose()` / `pose2d()`:** The robot pose, in 3D or on the floor
+* **`timestampSeconds()`:** When the image was captured, on `Timer.getMonotonicTimestamp()`'s timebase
+* **`tagIds()` / `tagCount()`:** The AprilTags used
+* **`averageTagDistanceMeters()`:** Average camera-to-tag distance
+* **`ambiguity()`:** Single-tag pose ambiguity, 0 to 1. 0 for multi-tag estimates, NaN when the camera doesn't report it (Synapse)
+* **`headingAssisted()`:** Whether the heading came from `setRobotOrientation`
+* **`stdDevs()`:** x and y (meters) and heading (radians) standard deviations, for `addVisionMeasurement`
 
 Always pass `timestampSeconds()` to `addVisionMeasurement`, never the current time. The pose estimator uses it to apply the measurement where the robot was when the image was taken.
 
@@ -47,20 +53,42 @@ Not every estimate is trustworthy. A single distant tag seen at a sharp angle ca
 
 Every estimate goes through the camera's [`VisionPoseFilter`](https://yall.yassrobotics.com/api-reference/java-reference/yall.filter/vision-pose-filter) in `update()`. The first failing check rejects it; the rest go to `getEstimatedPoses()`. Checks run in this order:
 
-| Check | Default | Rejects when |
-| --- | --- | --- |
-| Non-finite pose | always on | the timestamp or pose holds a NaN or infinite number |
-| No tags | always on | no tags were used |
-| Tag count | 1 | fewer tags were used |
-| Age | 0.5 s | the image is older than the limit, or more than 50 ms in the future |
-| Field bounds | 0.5 m | x or y is more than the margin outside the field |
-| Height | 0.5 m | `|z|` is above the limit |
-| Tilt | off | roll or pitch is above the limit |
-| Ambiguity | 0.2 | a single-tag estimate's known ambiguity is above the limit |
-| Tag area | off | a single-tag estimate's tag covers less of the image than the limit |
-| Tag distance | 4 m single, 8 m multi | the average tag distance is above the limit for its tag count |
-| Yaw rate | 720 °/s | the last yaw rate from `setRobotOrientation`, or with a yaw rate window the fastest around the picture's time, is above the limit |
-| Pose jump | off | the estimate is further than the limit from the current pose |
+* **Non-finite pose**
+  * Default: always on
+  * Rejects when: the timestamp or pose holds a NaN or infinite number
+* **No tags**
+  * Default: always on
+  * Rejects when: no tags were used
+* **Tag count**
+  * Default: 1
+  * Rejects when: fewer tags were used
+* **Age**
+  * Default: 0.5 s
+  * Rejects when: the image is older than the limit, or more than 50 ms in the future
+* **Field bounds**
+  * Default: 0.5 m
+  * Rejects when: x or y is more than the margin outside the field
+* **Height**
+  * Default: 0.5 m
+  * Rejects when: `
+* **Tilt**
+  * Default: off
+  * Rejects when: roll or pitch is above the limit
+* **Ambiguity**
+  * Default: 0.2
+  * Rejects when: a single-tag estimate's known ambiguity is above the limit
+* **Tag area**
+  * Default: off
+  * Rejects when: a single-tag estimate's tag covers less of the image than the limit
+* **Tag distance**
+  * Default: 4 m single, 8 m multi
+  * Rejects when: the average tag distance is above the limit for its tag count
+* **Yaw rate**
+  * Default: 720 °/s
+  * Rejects when: the last yaw rate from `setRobotOrientation`, or with a yaw rate window the fastest around the picture's time, is above the limit
+* **Pose jump**
+  * Default: off
+  * Rejects when: the estimate is further than the limit from the current pose
 
 Field bounds use the field from the camera's config (`withField`), which defaults to WPILib's `Fields.DEFAULT_FIELD`.
 
@@ -72,13 +100,15 @@ Every check except "non-finite pose" and "no tags" turns off with `null`. While 
 
 After the built-in checks, the filter runs any checks you add with `withCustomCheck`. Each needs a name: it becomes the rejection reason, and the filter stats count that check's rejections under it, so you can always see which check threw out what.
 
+For example:
+
 ```java
 filter.withCustomCheck("not in our half", estimate -> estimate.pose().getX() < 8.27);
 ```
 
-### Counting what it decides
+### What it counts
 
-Each camera's [`PoseFilterStats`](https://yall.yassrobotics.com/api-reference/java-reference/yall.filter/pose-filter-stats) counts what its filter accepts and rejects, by check, and measures how much the accepted poses wobble. That wobble is the camera's real standard deviation. See [Measuring Standard Deviations](../tutorials/measuring-standard-deviations.md).
+Each camera's [`PoseFilterStats`](https://yall.yassrobotics.com/api-reference/java-reference/yall.filter/pose-filter-stats) counts what its filter accepts and rejects, by check, and measures how much the accepted poses wobble. That wobble is the camera's real standard deviation. See [Measuring standard deviations](../tutorials/measuring-standard-deviations.md).
 
 ## Standard deviations
 
@@ -96,7 +126,7 @@ stdDev = base * (1 + d² / 30)
 
 Change all of these with `withStdDevs(...)` and `withHeadingAssistedThetaStdDev(Radians.of(...))`. `withStdDevScale(...)` and `withHighTagCountBoost(...)` then multiply the x and y standard deviations, for example to trust vision more while lining up or when a guess used many tags.
 
-To use a formula of your own instead, give the filter one with [`withStdDevCalculator(...)`](https://yall.yassrobotics.com/api-reference/java-reference/yall.filter/vision-pose-filter#standard-deviations): it gets each accepted estimate and returns its three standard deviations. If it returns something unusable (`null`, NaN, zero or negative), that estimate falls back to the formula above.
+To use a formula of your own instead, give the filter one with [`withStdDevCalculator(...)`](https://yall.yassrobotics.com/api-reference/java-reference/yall.filter/vision-pose-filter#standard-deviations): it gets each accepted estimate and returns its three standard deviations. If it returns something unusable (`null`, NaN, zero or negative), that estimate falls back to the [standard formula](#standard-deviations).
 
 ## Limelight's own filter
 
@@ -111,5 +141,5 @@ A Limelight given a `PoseEstimateConfig` through `withVendorConfig` uses Limelig
 ## Read more
 
 * [AprilTag Pose Estimation tutorial](../tutorials/apriltag-pose-estimation.md)
-* [AprilTag Localization Tuning](../tuning/apriltag-and-megatag2-tuning.md)
-* [ChArUco Camera Calibration](../tuning/charuco-camera-calibration.md): accurate intrinsics are what make the estimates accurate in the first place.
+* [AprilTag localization tuning](../tuning/apriltag-and-megatag2-tuning.md)
+* [ChArUco camera calibration](../tuning/charuco-camera-calibration.md): accurate intrinsics are what make the estimates accurate in the first place.

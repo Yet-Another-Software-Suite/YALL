@@ -2,18 +2,18 @@
 icon: robot
 ---
 
-# Running on the Real Robot
+# Running on the real robot
 
 Simulation is a great start, but the real robot has real cameras, a real gyro and real mistakes. This tutorial checks each piece safely before you trust vision in a match.
 
 ## Before you start
 
-* Finish [AprilTag Pose Estimation](apriltag-pose-estimation.md) in simulation.
+* Finish [AprilTag pose estimation](apriltag-pose-estimation.md) in simulation.
 * Set up the camera in its maker's tools first: name it, give it a fixed IP address, and set up an AprilTag pipeline.
   * PhotonVision: [Selecting Hardware](https://docs.photonvision.org/en/latest/docs/hardware/selecting-hardware.html), then [Camera Tuning / Input](https://docs.photonvision.org/en/latest/docs/pipelines/input.html) and [2D AprilTag Tuning](https://docs.photonvision.org/en/latest/docs/apriltag-pipelines/2D-tracking-tuning.html).
   * Limelight: [Pipeline Setup](https://docs.limelightvision.io/docs/docs-limelight/getting-started/pipelines) and [Tracking AprilTags](https://docs.limelightvision.io/docs/docs-limelight/pipeline-apriltag/apriltags).
   * Synapse: [the Synapse docs](https://danpeled.gitbook.io/synapse/).
-* Calibrate the camera (teach it its exact lens), so its distances are right: [ChArUco Camera Calibration](../tuning/charuco-camera-calibration.md).
+* Calibrate the camera (teach it its exact lens), so its distances are right: [ChArUco camera calibration](../tuning/charuco-camera-calibration.md).
 * Put the robot on blocks or somewhere it can't drive into anything. This tutorial doesn't drive.
 
 {% stepper %}
@@ -52,7 +52,7 @@ Measure from the middle of the robot, on the floor, to the middle of the camera 
 {% step %}
 ### Compare with odometry
 
-Turn on `addVisionMeasurements` (as in [AprilTag Pose Estimation](apriltag-pose-estimation.md)), then drive slowly around the field.
+Turn on `addVisionMeasurements` (as in [AprilTag pose estimation](apriltag-pose-estimation.md)), then drive slowly around the field.
 
 **Check it:** the pose estimate stays steady and matches where the robot really is. `YALL/<camera name>/acceptedPoses` sit on the robot, and `rejectionReason` says why the others were thrown out.
 {% endstep %}
@@ -70,7 +70,7 @@ Turn on `addVisionMeasurements` (as in [AprilTag Pose Estimation](apriltag-pose-
 
 ## The complete file
 
-This one uses a Limelight. Swap the wrapper for your camera, as in [Basic Setup](basic-setup.md).
+This one uses a Limelight. Swap the wrapper for your camera, as in [Basic setup](basic-setup.md).
 
 {% tabs %}
 {% tab title="Commands v2" %}

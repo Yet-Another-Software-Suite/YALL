@@ -10,7 +10,7 @@ A [QuestNav](https://questnav.gg) headset is a Meta Quest mounted on the robot. 
 
 ## How it differs from a camera
 
-A camera finds the robot on the field from AprilTags. The headset only knows how far it has moved since its tracking started, so its positions mean nothing on the field until you tell it where the robot is with [`setRobotPose(...)`](https://yall.yassrobotics.com/api-reference/java-reference/yall.cameras/questnav-wrapper#methods). Until then YALL throws its estimates out. A good moment is the start of autonomous, once your AprilTag cameras have lined the pose estimator up with the field while the robot was disabled.
+A camera finds the robot on the field from AprilTags. The headset only tracks how far it has moved since its tracking started, so its positions mean nothing on the field until you tell it where the robot is with [`setRobotPose(...)`](https://yall.yassrobotics.com/api-reference/java-reference/yall.cameras/questnav-wrapper#methods). Until then YALL throws its estimates out. A good moment is the start of autonomous, once your AprilTag cameras have lined the pose estimator up with the field while the robot was disabled.
 
 {% stepper %}
 {% step %}
@@ -60,6 +60,8 @@ The six numbers are placeholders: use the ones you measured. Keep calling `visio
 {% step %}
 ### Tell the headset where the robot is
 
+For example:
+
 ```java
 @Override
 public void autonomousInit() {
@@ -77,7 +79,7 @@ If you start from a known spot instead, pass that pose. In simulation, call it t
 ## How much YALL trusts it
 
 * **Standard deviations** default to QuestNav's recommended 2 cm and 2°. Change them with [`quest.withStdDevs(Meters.of(0.02), Degrees.of(2))`](https://yall.yassrobotics.com/api-reference/java-reference/yall.cameras/questnav-wrapper#methods). The pose filter's tag-based standard deviations don't apply to the headset.
-* **The pose filter** runs only the checks that don't need tags: non-finite pose, age, field bounds, height, tilt, pose jump and your own checks. See [Pose Estimation & Filtering](../understanding/pose-estimation-and-filtering.md).
+* **The pose filter** runs only the checks that don't need tags: non-finite pose, age, field bounds, height, tilt, pose jump and your own checks. See [Pose estimation and filtering](../understanding/pose-estimation-and-filtering.md).
 
 ## After a restart
 
@@ -88,12 +90,18 @@ If you start from a known spot instead, pass that pose. In simulation, call it t
 
 The headset's rejection reason (`YALL/QuestNav/rejectionReason` in NetworkTables, or [`getLastRejectionReason()`](https://yall.yassrobotics.com/api-reference/java-reference/yall/vision-camera)) says why its estimates are thrown out:
 
-| Reason | What it means | Fix |
-| --- | --- | --- |
-| `pose not set` | The headset hasn't been told where the robot is, or the QuestNav app restarted. | Call `setRobotPose(...)`. |
-| `pose reset pending` | A reset was sent, and the headset hasn't confirmed it yet. Frames from before the confirmation are thrown out too. | Wait a moment. If it never clears, check the headset is connected and the QuestNav app is running. |
-| `not tracking` | The headset lost tracking: it can't see enough of the room, or it is covered. | Check its cameras are clear and the area is lit. |
-| `too far from the current pose`, `off the field` | The estimate disagrees with the robot's pose, often because the headset's mounting transform is wrong. | Measure the headset's position and yaw again. |
+* **`pose not set`**
+  * What it means: The headset hasn't been told where the robot is, or the QuestNav app restarted.
+  * Fix: Call `setRobotPose(...)`.
+* **`pose reset pending`**
+  * What it means: A reset was sent, and the headset hasn't confirmed it yet. Frames from before the confirmation are thrown out too.
+  * Fix: Wait a moment. If it never clears, check the headset is connected and the QuestNav app is running.
+* **`not tracking`**
+  * What it means: The headset lost tracking: it can't see enough of the room, or it is covered.
+  * Fix: Check its cameras are clear and the area is lit.
+* **`too far from the current pose`, `off the field`**
+  * What it means: The estimate disagrees with the robot's pose, often because the headset's mounting transform is wrong.
+  * Fix: Measure the headset's position and yaw again.
 
 * **`QuestNav` can't be found:** the QuestNavLib vendordep is missing.
 * **The estimates move the wrong way when the robot turns:** the headset's yaw in `withRobotToCamera` is wrong.

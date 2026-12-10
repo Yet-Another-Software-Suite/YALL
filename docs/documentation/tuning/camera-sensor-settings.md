@@ -2,11 +2,11 @@
 icon: sun
 ---
 
-# Camera Sensor Settings
+# Camera sensor settings
 
 Before anything else, tune the camera's sensor in its own web page. This is the same image feeding every pipeline type, so getting it right first makes AprilTag detection more consistent and retroreflective thresholding dramatically easier.
 
-## Tuning order
+## Order to tune in
 
 {% stepper %}
 {% step %}
@@ -28,7 +28,7 @@ Black level darkens the picture at the sensor, without the noise or blur a longe
 {% step %}
 ### Add gain only if needed
 
-**Gain** brightens the picture but adds speckles (noise). If the picture is too dark after the steps above, add a little gain rather than raising exposure, which keeps motion blur low.
+**Gain** brightens the picture but adds speckles (noise). If the picture is too dark after these steps, add a little gain rather than raising exposure, which keeps motion blur low.
 
 **Check it:** targets are bright enough to detect, without heavy speckles.
 {% endstep %}
@@ -53,4 +53,4 @@ None of these are set through YALL. They're saved on the camera, per pipeline, f
 
 ## Read more
 
-* [Tuning Workflow Overview](tuning-workflow-overview.md)
+* [Tuning workflow overview](tuning-workflow-overview.md)

@@ -2,13 +2,13 @@
 icon: list
 ---
 
-# Results Model
+# Results model
 
 Every camera, whatever its maker, reports what it saw the same way, with three kinds of result:
 
 * a **frame** ([`VisionResult`](https://yall.yassrobotics.com/api-reference/java-reference/yall.results/vision-result)): one picture the camera processed;
 * a **target** ([`VisionTarget`](https://yall.yassrobotics.com/api-reference/java-reference/yall.results/vision-target)): one thing in that picture, like an AprilTag or a game piece;
-* a **pose estimate** ([`VisionPoseEstimate`](https://yall.yassrobotics.com/api-reference/java-reference/yall.results/vision-pose-estimate)): where the camera thinks the robot is.
+* a **pose estimate** ([`VisionPoseEstimate`](https://yall.yassrobotics.com/api-reference/java-reference/yall.results/vision-pose-estimate)): where the camera places the robot.
 
 They live in the `yall.results` package.
 
@@ -44,7 +44,7 @@ Helpers: `isAprilTag()`, `isDetectedObject()`.
 
 ## `VisionPoseEstimate`: one robot pose
 
-See [Pose Estimation & Filtering](pose-estimation-and-filtering.md#what-an-estimate-holds).
+See [Pose estimation and filtering](pose-estimation-and-filtering.md#what-an-estimate-holds).
 
 ## What each vendor reports
 
@@ -67,5 +67,5 @@ For results YALL doesn't map, use the vendor's library through `getCamera()`. Se
 
 ## Read more
 
-* [Basic Setup](../tutorials/basic-setup.md#read-the-camera-every-loop)
-* [Object Detection](../tutorials/object-detection.md)
+* [Basic setup](../tutorials/basic-setup.md#read-the-camera-every-loop)
+* [Object detection](../tutorials/object-detection.md)

@@ -25,35 +25,61 @@ Find what you see, then try the fixes in order. Most problems show up in Network
 ## The real camera shows no targets
 
 * **`connected` is false:** the name in code doesn't match the camera's name, the camera has no power, or it's not on the robot's network.
-* **`connected` is true but `targetCount` is 0:** the camera isn't running an AprilTag pipeline, or the picture is too dark or blurry. Tune the camera: PhotonVision [Camera Tuning / Input](https://docs.photonvision.org/en/latest/docs/pipelines/input.html), Limelight [Tracking AprilTags](https://docs.limelightvision.io/docs/docs-limelight/pipeline-apriltag/apriltags), or [Camera Sensor Settings](../tuning/camera-sensor-settings.md).
+* **`connected` is true but `targetCount` is 0:** the camera isn't running an AprilTag pipeline, or the picture is too dark or blurry. Tune the camera: PhotonVision [Camera Tuning / Input](https://docs.photonvision.org/en/latest/docs/pipelines/input.html), Limelight [Tracking AprilTags](https://docs.limelightvision.io/docs/docs-limelight/pipeline-apriltag/apriltags), or [Camera sensor settings](../tuning/camera-sensor-settings.md).
 
 ## Every pose guess is rejected
 
 Read `YALL/<camera name>/rejectionReason`:
 
-| Reason | Usually means | Fix |
-| --- | --- | --- |
-| `too old` | The camera's clock isn't synced with the robot's, or the camera is very slow | Check the camera's time sync in its own tools, or raise `withMaxAge` |
-| `timestamp in the future` | Same clock problem | Same fix |
-| `off the field` | Wrong camera offset or wrong field | Measure `withRobotToCamera` again; check `withField` |
-| `off the floor` | Wrong camera height or tilt | Measure the up distance and pitch again |
-| `ambiguous` | One far tag seen nearly straight on | Normal now and then; see more tags, or use `HEADING_ASSISTED` |
-| `tags too far` | Tags farther than 4 m (one tag) or 8 m (several) | Normal at range; raise `withMaxTagDistance` if you trust them |
-| `spinning too fast` | The robot spun faster than 720 °/s | Normal; wait for the robot to slow down |
-| `too few tags` | You raised `withMinTagCount` | Lower it, or see more tags |
-| `no tags` | The guess used no AprilTags | Normal; it's always rejected |
-| `non-finite pose` | The camera sent a pose or timestamp with a NaN or infinite number | Normal now and then; if it happens every frame, check the camera's calibration and offset |
-| `pose not set`, `pose reset pending`, `not tracking` | A QuestNav headset hasn't been told where the robot is, is waiting to confirm it, or lost tracking | See [How do I use a QuestNav headset?](how-do-i-use-a-questnav-headset.md#if-it-did-not-work) |
-| `tilted` | You turned on `withMaxTilt` and the guess is rolled or pitched | Check the camera's tilt, or raise the limit |
-| `too far from the current pose` | You turned on `withMaxDistanceFromPose` before the robot knew where it was | Turn it on only after the pose is right |
-| `Limelight rejected it (flags ...)` | A Limelight's own `PoseEstimateConfig` rejected it | See [How do I use vendor-specific settings?](how-do-i-use-vendor-specific-settings.md#pose-estimate-config) |
+* **`too old`**
+  * Usually means: The camera's clock isn't synced with the robot's, or the camera is very slow
+  * Fix: Check the camera's time sync in its own tools, or raise `withMaxAge`
+* **`timestamp in the future`**
+  * Usually means: Same clock problem
+  * Fix: Same fix
+* **`off the field`**
+  * Usually means: Wrong camera offset or wrong field
+  * Fix: Measure `withRobotToCamera` again; check `withField`
+* **`off the floor`**
+  * Usually means: Wrong camera height or tilt
+  * Fix: Measure the up distance and pitch again
+* **`ambiguous`**
+  * Usually means: One far tag seen nearly straight on
+  * Fix: Normal now and then; see more tags, or use `HEADING_ASSISTED`
+* **`tags too far`**
+  * Usually means: Tags farther than 4 m (one tag) or 8 m (several)
+  * Fix: Normal at range; raise `withMaxTagDistance` if you trust them
+* **`spinning too fast`**
+  * Usually means: The robot spun faster than 720 °/s
+  * Fix: Normal; wait for the robot to slow down
+* **`too few tags`**
+  * Usually means: You raised `withMinTagCount`
+  * Fix: Lower it, or see more tags
+* **`no tags`**
+  * Usually means: The guess used no AprilTags
+  * Fix: Normal; it's always rejected
+* **`non-finite pose`**
+  * Usually means: The camera sent a pose or timestamp with a NaN or infinite number
+  * Fix: Normal now and then; if it happens every frame, check the camera's calibration and offset
+* **`pose not set`, `pose reset pending`, `not tracking`**
+  * Usually means: A QuestNav headset hasn't been told where the robot is, is waiting to confirm it, or lost tracking
+  * Fix: See [How do I use a QuestNav headset?](how-do-i-use-a-questnav-headset.md#if-it-did-not-work)
+* **`tilted`**
+  * Usually means: You turned on `withMaxTilt` and the guess is rolled or pitched
+  * Fix: Check the camera's tilt, or raise the limit
+* **`too far from the current pose`**
+  * Usually means: You turned on `withMaxDistanceFromPose` before the robot knew where it was
+  * Fix: Turn it on only after the pose is right
+* **`Limelight rejected it (flags ...)`**
+  * Usually means: A Limelight's own `PoseEstimateConfig` rejected it
+  * Fix: See [How do I use vendor-specific settings?](how-do-i-use-vendor-specific-settings.md#pose-estimate-config)
 
 See [How do I tune the pose filter?](how-do-i-tune-the-pose-filter.md)
 
 ## The pose estimate jumps or is off
 
 * **Off by the same amount everywhere:** the camera's forward or left offset is wrong.
-* **Off more the farther the tag is:** the camera's tilt (pitch) is wrong, or the camera needs calibrating: [ChArUco Camera Calibration](../tuning/charuco-camera-calibration.md).
+* **Off more the farther the tag is:** the camera's tilt (pitch) is wrong, or the camera needs calibrating: [ChArUco camera calibration](../tuning/charuco-camera-calibration.md).
 * **Jumps when a tag comes into view:** the guesses are trusted too much. Raise the standard deviations in [How do I tune the pose filter?](how-do-i-tune-the-pose-filter.md)
 * **Heading-assisted estimates drift:** `setRobotOrientation` isn't called every loop, or the heading isn't the robot's heading on the field. Send your pose estimator's rotation, not the gyro's own reading, which doesn't turn when the pose estimator is reset.
 
