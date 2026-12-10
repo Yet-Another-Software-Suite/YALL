@@ -8,7 +8,7 @@ Every camera, whatever its maker, reports what it saw the same way, with three k
 
 * a **frame** ([`VisionResult`](https://yall.yassrobotics.com/api-reference/java-reference/yall.results/vision-result)): one picture the camera processed;
 * a **target** ([`VisionTarget`](https://yall.yassrobotics.com/api-reference/java-reference/yall.results/vision-target)): one thing in that picture, like an AprilTag or a game piece;
-* a **pose estimate** ([`VisionPoseEstimate`](https://yall.yassrobotics.com/api-reference/java-reference/yall.results/vision-pose-estimate)): where the camera thinks the robot is.
+* a **pose estimate** ([`VisionPoseEstimate`](https://yall.yassrobotics.com/api-reference/java-reference/yall.results/vision-pose-estimate)): where the camera places the robot.
 
 They live in the `yall.results` package.
 

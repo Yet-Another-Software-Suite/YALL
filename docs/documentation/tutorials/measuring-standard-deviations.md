@@ -9,7 +9,7 @@ A **standard deviation** says how far off a camera's position guess might be. YA
 ## Before you start
 
 * Finish [AprilTag pose estimation](apriltag-pose-estimation.md).
-* The stats are on NetworkTables at `HIGH` telemetry verbosity. The code below turns that on; see [Telemetry](../understanding/telemetry.md).
+* The stats are on NetworkTables at `HIGH` telemetry verbosity. The code in this tutorial turns that on; see [Telemetry](../understanding/telemetry.md).
 * The idea: if the robot doesn't move, every guess should be the same. How much they wobble anyway is the camera's real standard deviation at that distance.
 
 Every camera keeps [`PoseFilterStats`](https://yall.yassrobotics.com/api-reference/java-reference/yall.filter/pose-filter-stats): what its [`VisionPoseFilter`](https://yall.yassrobotics.com/api-reference/java-reference/yall.filter/vision-pose-filter) kept and threw out, by check, and how much the kept guesses wobble. Read them in code with `camera.getFilterStats()`, or on a dashboard under `YALL/<camera name>/stats/`.

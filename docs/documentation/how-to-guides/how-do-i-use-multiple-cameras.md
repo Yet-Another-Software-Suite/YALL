@@ -4,7 +4,7 @@ icon: layer-group
 
 # How do I use multiple cameras?
 
-More cameras see more AprilTags, so the robot knows where it is more often.
+More cameras see more AprilTags, so the robot finds its position more often.
 
 ![After 10 seconds of driving with a front, back and side camera: the blue path with cameras ends 1.5 cm from the true black path, while the red wheels-only path ends 9.7 cm off. Dots show each camera's guesses.](../.gitbook/assets/vision-corrects-odometry.png)
 

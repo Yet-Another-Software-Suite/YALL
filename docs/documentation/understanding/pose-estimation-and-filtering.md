@@ -6,7 +6,7 @@ icon: scale-balanced
 
 A **pose estimate** is a camera's guess at where the robot is. This page explains where the guesses come from, why some get thrown out, and how much the rest are trusted.
 
-![How a camera finds the robot: the camera sees AprilTag 7 and how far away it is, the field map knows where tag 7 is, so the robot must be where the arrow points.](../.gitbook/assets/how-vision-finds-the-robot.png)
+![How a camera finds the robot: the camera sees AprilTag 7 and how far away it is, the field map says where tag 7 is, so the robot must be where the arrow points.](../.gitbook/assets/how-vision-finds-the-robot.png)
 
 ## Where an estimate comes from
 
@@ -126,7 +126,7 @@ stdDev = base * (1 + d² / 30)
 
 Change all of these with `withStdDevs(...)` and `withHeadingAssistedThetaStdDev(Radians.of(...))`. `withStdDevScale(...)` and `withHighTagCountBoost(...)` then multiply the x and y standard deviations, for example to trust vision more while lining up or when a guess used many tags.
 
-To use a formula of your own instead, give the filter one with [`withStdDevCalculator(...)`](https://yall.yassrobotics.com/api-reference/java-reference/yall.filter/vision-pose-filter#standard-deviations): it gets each accepted estimate and returns its three standard deviations. If it returns something unusable (`null`, NaN, zero or negative), that estimate falls back to the formula above.
+To use a formula of your own instead, give the filter one with [`withStdDevCalculator(...)`](https://yall.yassrobotics.com/api-reference/java-reference/yall.filter/vision-pose-filter#standard-deviations): it gets each accepted estimate and returns its three standard deviations. If it returns something unusable (`null`, NaN, zero or negative), that estimate falls back to the [standard formula](#standard-deviations).
 
 ## Limelight's own filter
 

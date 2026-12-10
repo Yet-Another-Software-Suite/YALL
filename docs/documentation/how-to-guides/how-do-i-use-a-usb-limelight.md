@@ -23,7 +23,7 @@ VisionCamera camera =
 {% hint style="info" %}
 The old robot controller's scheme, forwarding ports `5800`-`5809` from `172.29.<index>.1` with
 `PortForwarder`, came from the old LimelightHelpers. LimelightLib 2 has no port forwarding, and its
-SystemCore cameras are reached by the names above instead.
+SystemCore cameras are reached by the `SYSTEMCORE_USB` names instead.
 {% endhint %}
 
 ## Read more

@@ -79,7 +79,7 @@ Start at the default and only raise it if you observe heading drift the assist s
 
 ## Common setup mistakes
 
-* Forgetting `setRobotOrientation(...)` on some loop iterations (e.g. an early `return` before the call).
+* Forgetting `setRobotOrientation(...)` on some loop iterations (for example, an early `return` before the call).
 * No `.fmap` uploaded, or an outdated one from a previous season.
 * Mounting a Limelight 4 in portrait orientation: its internal IMU requires landscape mounting.
 * Assuming the field origin convention from a pre-2024 season still applies.

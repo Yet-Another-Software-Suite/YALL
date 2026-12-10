@@ -8,7 +8,7 @@ icon: bullseye
 
 Once tracking itself is stable (pipeline tuned, [crosshair calibrated](crosshair-calibration.md)), this is the last step: closing the loop between `tx`/`ty` and drivetrain output. This only applies to direct visual servoing off a target's angles and area ([`VisionTarget.yawDegrees()`](https://yall.yassrobotics.com/api-reference/java-reference/yall.results/vision-target) / `pitchDegrees()` / `areaPercent()`, as in [Basic setup](../tutorials/basic-setup.md)); if you're driving off a pose estimate instead, this doesn't apply, so tune the [pose filter](../how-to-guides/how-do-i-tune-the-pose-filter.md) instead.
 
-The gains below come from Limelight's documentation, but they work for any camera: YALL's yaw is positive right for every vendor (like Limelight's `tx`), and its pitch is positive up (the negative of Limelight's per-target `ty`).
+The gains on this page come from Limelight's documentation, but they work for any camera: YALL's yaw is positive right for every vendor (like Limelight's `tx`), and its pitch is positive up (the negative of Limelight's per-target `ty`).
 
 ## Gains to start from
 

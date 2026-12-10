@@ -28,7 +28,7 @@ layout:
 
 ![A robot drives a figure of eight. The red wheels-only path drifts away from the black true path, while the blue path with cameras stays on it.](.gitbook/assets/vision-corrects-odometry.gif)
 
-The black line is where a simulated robot really drove. The red dashed line is where the robot *thinks* it is from its wheels alone: it drifts about 10 cm in 10 seconds. The blue line adds three cameras through YALL and stays within about 2 cm.
+The black line is where a simulated robot really drove. The red dashed line is where the robot's wheels alone place it: it drifts about 10 cm in 10 seconds. The blue line adds three cameras through YALL and stays within about 2 cm.
 
 ## Where to start
 

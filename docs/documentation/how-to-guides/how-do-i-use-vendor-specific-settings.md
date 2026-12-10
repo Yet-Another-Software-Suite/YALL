@@ -7,7 +7,7 @@ icon: sliders
 Each camera maker's library can do things the others can't, like a Limelight's LEDs or snapshots. YALL covers what PhotonVision, Limelight and Synapse have in common. For everything else, reach the vendor's library directly:
 
 * **`getCamera()`** returns the vendor's camera object: a `PhotonCamera`, a LimelightLib `Limelight` or a `SynapseCamera`. Each wrapper's `getCamera()` returns its own type, so no cast is needed.
-* **`withVendorConfig(...)`** passes a vendor config object to the wrapper, as YAMS does for motor controllers. Each wrapper takes the types listed below and throws `IllegalArgumentException` for anything else.
+* **`withVendorConfig(...)`** passes a vendor config object to the wrapper, as YAMS does for motor controllers. Each wrapper takes the types in this list and throws `IllegalArgumentException` for anything else.
 
 For example:
 

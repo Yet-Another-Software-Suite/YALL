@@ -19,7 +19,7 @@ VisionCameraConfig config = new VisionCameraConfig()
         .withMaxYawRate(null));                         // null turns a check off
 ```
 
-Every check is set with its `withX(...)` method and turned off by passing `null`. A new [`VisionPoseFilter`](https://yall.yassrobotics.com/api-reference/java-reference/yall.filter/vision-pose-filter) starts with the defaults below. [`VisionPoseFilter.acceptAll()`](https://yall.yassrobotics.com/api-reference/java-reference/yall.filter/vision-pose-filter) starts with every check off; only estimates that used no tags are still rejected.
+Every check is set with its `withX(...)` method and turned off by passing `null`. A new [`VisionPoseFilter`](https://yall.yassrobotics.com/api-reference/java-reference/yall.filter/vision-pose-filter) starts with these defaults. [`VisionPoseFilter.acceptAll()`](https://yall.yassrobotics.com/api-reference/java-reference/yall.filter/vision-pose-filter) starts with every check off; only estimates that used no tags are still rejected.
 
 ## The checks
 
@@ -64,7 +64,7 @@ Notes:
 * **Tilt**: leave it off if the robot drives over ramps or bumps.
 * **Tag area**: a tag that looks tiny in the picture is far away or seen edge-on, so its corners are only a few pixels and the guess is shaky. Like ambiguity, it checks only single-tag estimates, and skips cameras that don't report target area.
 * **Yaw rate window**: the yaw rate check normally compares the last yaw rate you sent. A quick spin can end before the blurry picture taken during it arrives. `withYawRateWindow(Seconds.of(0.1))` checks the fastest yaw rate within 0.1 s either side of the picture instead. `setRobotOrientation` records the yaw rates it needs.
-* **Pose jump**: turn it on only once the robot knows where it is, or vision can never correct a bad starting pose:
+* **Pose jump**: turn it on only once the robot's pose is right, or vision can never correct a bad starting pose:
 
   ```java
   filter.withMaxDistanceFromPose(poseEstimator::getEstimatedPosition, Meters.of(1));

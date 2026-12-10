@@ -28,7 +28,7 @@ Black level darkens the picture at the sensor, without the noise or blur a longe
 {% step %}
 ### Add gain only if needed
 
-**Gain** brightens the picture but adds speckles (noise). If the picture is too dark after the steps above, add a little gain rather than raising exposure, which keeps motion blur low.
+**Gain** brightens the picture but adds speckles (noise). If the picture is too dark after these steps, add a little gain rather than raising exposure, which keeps motion blur low.
 
 **Check it:** targets are bright enough to detect, without heavy speckles.
 {% endstep %}

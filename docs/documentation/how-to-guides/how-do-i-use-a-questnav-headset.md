@@ -10,7 +10,7 @@ A [QuestNav](https://questnav.gg) headset is a Meta Quest mounted on the robot. 
 
 ## How it differs from a camera
 
-A camera finds the robot on the field from AprilTags. The headset only knows how far it has moved since its tracking started, so its positions mean nothing on the field until you tell it where the robot is with [`setRobotPose(...)`](https://yall.yassrobotics.com/api-reference/java-reference/yall.cameras/questnav-wrapper#methods). Until then YALL throws its estimates out. A good moment is the start of autonomous, once your AprilTag cameras have lined the pose estimator up with the field while the robot was disabled.
+A camera finds the robot on the field from AprilTags. The headset only tracks how far it has moved since its tracking started, so its positions mean nothing on the field until you tell it where the robot is with [`setRobotPose(...)`](https://yall.yassrobotics.com/api-reference/java-reference/yall.cameras/questnav-wrapper#methods). Until then YALL throws its estimates out. A good moment is the start of autonomous, once your AprilTag cameras have lined the pose estimator up with the field while the robot was disabled.
 
 {% stepper %}
 {% step %}

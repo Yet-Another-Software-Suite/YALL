@@ -14,7 +14,7 @@ In this tutorial a simulated robot drives in a circle while a camera keeps its p
   * A **pose estimator** (WPILib's `SwerveDrivePoseEstimator` or `DifferentialDrivePoseEstimator`) mixes odometry with camera guesses to keep the pose right.
   * A **standard deviation** says how much to trust a guess: small means "trust it a lot", big means "barely trust it". YALL works these out for you.
 
-![How a camera finds the robot: the camera sees AprilTag 7 and how far away it is, the field map knows where tag 7 is, so the robot must be where the arrow points.](../.gitbook/assets/how-vision-finds-the-robot.png)
+![How a camera finds the robot: the camera sees AprilTag 7 and how far away it is, the field map says where tag 7 is, so the robot must be where the arrow points.](../.gitbook/assets/how-vision-finds-the-robot.png)
 
 {% stepper %}
 {% step %}
