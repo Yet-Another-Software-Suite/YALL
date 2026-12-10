@@ -79,7 +79,7 @@ If you start from a known spot instead, pass that pose. In simulation, call it t
 ## How much YALL trusts it
 
 * **Standard deviations** default to QuestNav's recommended 2 cm and 2°. Change them with [`quest.withStdDevs(Meters.of(0.02), Degrees.of(2))`](https://yall.yassrobotics.com/api-reference/java-reference/yall.cameras/questnav-wrapper#methods). The pose filter's tag-based standard deviations don't apply to the headset.
-* **The pose filter** runs only the checks that don't need tags: non-finite pose, age, field bounds, height, tilt, pose jump and your own checks. See [Pose Estimation & Filtering](../understanding/pose-estimation-and-filtering.md).
+* **The pose filter** runs only the checks that don't need tags: non-finite pose, age, field bounds, height, tilt, pose jump and your own checks. See [Pose estimation and filtering](../understanding/pose-estimation-and-filtering.md).
 
 ## After a restart
 

@@ -2,11 +2,11 @@
 icon: sun
 ---
 
-# Camera Sensor Settings
+# Camera sensor settings
 
 Before anything else, tune the camera's sensor in its own web page. This is the same image feeding every pipeline type, so getting it right first makes AprilTag detection more consistent and retroreflective thresholding dramatically easier.
 
-## Tuning order
+## Order to tune in
 
 {% stepper %}
 {% step %}
@@ -53,4 +53,4 @@ None of these are set through YALL. They're saved on the camera, per pipeline, f
 
 ## Read more
 
-* [Tuning Workflow Overview](tuning-workflow-overview.md)
+* [Tuning workflow overview](tuning-workflow-overview.md)

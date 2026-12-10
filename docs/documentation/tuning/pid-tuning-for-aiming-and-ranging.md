@@ -2,15 +2,15 @@
 icon: bullseye
 ---
 
-# PID Tuning for Aiming & Ranging
+# PID tuning for aiming and ranging
 
 **Aiming** turns the robot until the target is at the crosshair. **Ranging** drives forward or back until the target is the right distance away. Both use a **PID controller**: code that turns an error (how far off you are) into a motor command. These gains start from Limelight's [Aiming and Ranging](https://docs.limelightvision.io/docs/docs-limelight/tutorials/tutorial-aiming-and-ranging) example; WPILib's PID docs explain the rest.
 
-Once tracking itself is stable (pipeline tuned, [crosshair calibrated](crosshair-calibration.md)), this is the last step: closing the loop between `tx`/`ty` and drivetrain output. This only applies to direct visual servoing off a target's angles and area ([`VisionTarget.yawDegrees()`](https://yall.yassrobotics.com/api-reference/java-reference/yall.results/vision-target) / `pitchDegrees()` / `areaPercent()`, as in [Basic Setup](../tutorials/basic-setup.md)); if you're driving off a pose estimate instead, this doesn't apply, so tune the [pose filter](../how-to-guides/how-do-i-tune-the-pose-filter.md) instead.
+Once tracking itself is stable (pipeline tuned, [crosshair calibrated](crosshair-calibration.md)), this is the last step: closing the loop between `tx`/`ty` and drivetrain output. This only applies to direct visual servoing off a target's angles and area ([`VisionTarget.yawDegrees()`](https://yall.yassrobotics.com/api-reference/java-reference/yall.results/vision-target) / `pitchDegrees()` / `areaPercent()`, as in [Basic setup](../tutorials/basic-setup.md)); if you're driving off a pose estimate instead, this doesn't apply, so tune the [pose filter](../how-to-guides/how-do-i-tune-the-pose-filter.md) instead.
 
 The gains below come from Limelight's documentation, but they work for any camera: YALL's yaw is positive right for every vendor (like Limelight's `tx`), and its pitch is positive up (the negative of Limelight's per-target `ty`).
 
-## Starting gains
+## Gains to start from
 
 Limelight's own aiming/ranging example uses simple proportional-only control as its starting point, a reasonable baseline before you add integral/derivative terms:
 
@@ -40,7 +40,7 @@ if (target.isPresent() && Math.abs(target.get().yawDegrees()) > 1.0) {
 }
 ```
 
-## Tuning order
+## Order to tune in
 
 {% stepper %}
 {% step %}
@@ -70,6 +70,6 @@ Turn both on. Together they're touchier, so you may need to lower each gain a li
 
 ## Read more
 
-* [Tuning Workflow Overview](tuning-workflow-overview.md)
-* [Crosshair Calibration](crosshair-calibration.md)
+* [Tuning workflow overview](tuning-workflow-overview.md)
+* [Crosshair calibration](crosshair-calibration.md)
 * [How do I tune the pose filter?](../how-to-guides/how-do-i-tune-the-pose-filter.md): the equivalent tuning problem when driving off a pose estimate instead of a target's angles.

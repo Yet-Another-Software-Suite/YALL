@@ -95,7 +95,7 @@ limelight.setIMUMode(IMUMode.INTERNAL_EXTERNAL_ASSIST);
 limelight.setCropWindowOverride(-0.5, 0.5, -0.5, 0.5); // x min, x max, y min, y max, each -1 to 1
 ```
 
-See [AprilTag Localization Tuning](../tuning/apriltag-and-megatag2-tuning.md) for the IMU modes.
+See [AprilTag localization tuning](../tuning/apriltag-and-megatag2-tuning.md) for the IMU modes.
 
 ### Raw results
 
@@ -126,5 +126,5 @@ synapse.setRecordStatus(true);
 
 ## Read more
 
-* [Vendor Wrappers & Pass-Through](../understanding/vendor-wrappers-and-pass-through.md)
+* [Vendor wrappers and pass-through](../understanding/vendor-wrappers-and-pass-through.md)
 * [How do I tune the pose filter?](how-do-i-tune-the-pose-filter.md)

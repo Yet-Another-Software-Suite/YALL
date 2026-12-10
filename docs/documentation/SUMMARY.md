@@ -2,19 +2,19 @@
 
 * [Welcome](README.md)
 * [Why YALL?](why-yall.md)
-* [Example Robots](example-robots.md)
+* [Example robots](example-robots.md)
 * [Upgrading from 2026 to 2027](upgrading-from-2026-to-2027.md)
 
 ## Tutorials
 
-* [Basic Setup](tutorials/basic-setup.md)
-* [AprilTag Pose Estimation](tutorials/apriltag-pose-estimation.md)
-* [Simulating Cameras](tutorials/simulating-cameras.md)
-* [Running on the Real Robot](tutorials/running-on-the-real-robot.md)
-* [Measuring Standard Deviations](tutorials/measuring-standard-deviations.md)
-* [Object Detection](tutorials/object-detection.md)
+* [Basic setup](tutorials/basic-setup.md)
+* [AprilTag pose estimation](tutorials/apriltag-pose-estimation.md)
+* [Simulating cameras](tutorials/simulating-cameras.md)
+* [Running on the real robot](tutorials/running-on-the-real-robot.md)
+* [Measuring standard deviations](tutorials/measuring-standard-deviations.md)
+* [Object detection](tutorials/object-detection.md)
 
-## How-To Guides
+## How-to guides
 
 * [How do I install YALL?](how-to-guides/how-do-i-install-yall.md)
 * [How do I choose a pose estimation mode?](how-to-guides/how-do-i-choose-a-pose-estimation-mode.md)
@@ -29,18 +29,18 @@
 
 ## Tuning
 
-* [Tuning Workflow Overview](tuning/tuning-workflow-overview.md)
-* [Camera Sensor Settings](tuning/camera-sensor-settings.md)
-* [Crosshair Calibration](tuning/crosshair-calibration.md)
-* [ChArUco Camera Calibration](tuning/charuco-camera-calibration.md)
-* [AprilTag Localization Tuning](tuning/apriltag-and-megatag2-tuning.md)
-* [Tuning an Object Detection Pipeline](tuning/neural-network-pipeline-tuning.md)
-* [PID Tuning for Aiming & Ranging](tuning/pid-tuning-for-aiming-and-ranging.md)
+* [Tuning workflow overview](tuning/tuning-workflow-overview.md)
+* [Camera sensor settings](tuning/camera-sensor-settings.md)
+* [Crosshair calibration](tuning/crosshair-calibration.md)
+* [ChArUco camera calibration](tuning/charuco-camera-calibration.md)
+* [AprilTag localization tuning](tuning/apriltag-and-megatag2-tuning.md)
+* [Tuning an object detection pipeline](tuning/neural-network-pipeline-tuning.md)
+* [PID tuning for aiming and ranging](tuning/pid-tuning-for-aiming-and-ranging.md)
 
 ## Understanding
 
-* [Results Model](understanding/results-model.md)
-* [Pose Estimation & Filtering](understanding/pose-estimation-and-filtering.md)
-* [Vendor Wrappers & Pass-Through](understanding/vendor-wrappers-and-pass-through.md)
+* [Results model](understanding/results-model.md)
+* [Pose estimation and filtering](understanding/pose-estimation-and-filtering.md)
+* [Vendor wrappers and pass-through](understanding/vendor-wrappers-and-pass-through.md)
 * [Telemetry](understanding/telemetry.md)
-* [Python & C++ Support](understanding/python-and-cpp-support.md)
+* [Python and C++ support](understanding/python-and-cpp-support.md)

@@ -2,7 +2,7 @@
 icon: code
 ---
 
-# Python & C++ Support
+# Python and C++ support
 
 ## Java only
 

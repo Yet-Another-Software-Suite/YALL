@@ -36,7 +36,7 @@ Because a heading-assisted estimate's heading is just the one you sent, YALL giv
 
 [`VisionPoseEstimate.headingAssisted()`](https://yall.yassrobotics.com/api-reference/java-reference/yall.results/vision-pose-estimate) says which method produced an estimate. A heading-assisted PhotonVision camera, or any camera in simulation, falls back to `TAGS_ONLY` when the trig solve has no answer, and those estimates have `headingAssisted() == false`.
 
-## Sending the heading
+## Send the heading
 
 In `Robot.robotPeriodic()` (Commands v2 or v3), every loop, before `update()`:
 
@@ -56,7 +56,7 @@ On a Limelight, `setRobotOrientation` passes the yaw, pitch, roll and yaw rate t
 ## Read more
 
 * [AprilTag Pose Estimation tutorial](../tutorials/apriltag-pose-estimation.md)
-* [Pose Estimation & Filtering](../understanding/pose-estimation-and-filtering.md)
-* [AprilTag Localization Tuning](../tuning/apriltag-and-megatag2-tuning.md): Limelight 4 IMU modes and assist alpha.
+* [Pose estimation and filtering](../understanding/pose-estimation-and-filtering.md)
+* [AprilTag localization tuning](../tuning/apriltag-and-megatag2-tuning.md): Limelight 4 IMU modes and assist alpha.
 * Tuning a Limelight: [Robot Localization with MegaTag2](https://docs.limelightvision.io/docs/docs-limelight/pipeline-apriltag/apriltag-robot-localization-megatag2).
 * Tuning a PhotonVision camera: [MultiTag Localization](https://docs.photonvision.org/en/latest/docs/apriltag-pipelines/multitag.html) and [PhotonPoseEstimator](https://docs.photonvision.org/en/latest/docs/programming/photonlib/robot-pose-estimator.html).

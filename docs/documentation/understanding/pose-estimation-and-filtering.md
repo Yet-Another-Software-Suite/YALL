@@ -2,7 +2,7 @@
 icon: scale-balanced
 ---
 
-# Pose Estimation & Filtering
+# Pose estimation and filtering
 
 A **pose estimate** is a camera's guess at where the robot is. This page explains where the guesses come from, why some get thrown out, and how much the rest are trusted.
 
@@ -106,9 +106,9 @@ For example:
 filter.withCustomCheck("not in our half", estimate -> estimate.pose().getX() < 8.27);
 ```
 
-### Counting what it decides
+### What it counts
 
-Each camera's [`PoseFilterStats`](https://yall.yassrobotics.com/api-reference/java-reference/yall.filter/pose-filter-stats) counts what its filter accepts and rejects, by check, and measures how much the accepted poses wobble. That wobble is the camera's real standard deviation. See [Measuring Standard Deviations](../tutorials/measuring-standard-deviations.md).
+Each camera's [`PoseFilterStats`](https://yall.yassrobotics.com/api-reference/java-reference/yall.filter/pose-filter-stats) counts what its filter accepts and rejects, by check, and measures how much the accepted poses wobble. That wobble is the camera's real standard deviation. See [Measuring standard deviations](../tutorials/measuring-standard-deviations.md).
 
 ## Standard deviations
 
@@ -141,5 +141,5 @@ A Limelight given a `PoseEstimateConfig` through `withVendorConfig` uses Limelig
 ## Read more
 
 * [AprilTag Pose Estimation tutorial](../tutorials/apriltag-pose-estimation.md)
-* [AprilTag Localization Tuning](../tuning/apriltag-and-megatag2-tuning.md)
-* [ChArUco Camera Calibration](../tuning/charuco-camera-calibration.md): accurate intrinsics are what make the estimates accurate in the first place.
+* [AprilTag localization tuning](../tuning/apriltag-and-megatag2-tuning.md)
+* [ChArUco camera calibration](../tuning/charuco-camera-calibration.md): accurate intrinsics are what make the estimates accurate in the first place.

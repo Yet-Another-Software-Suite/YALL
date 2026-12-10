@@ -2,12 +2,12 @@
 icon: chess-board
 ---
 
-# ChArUco Camera Calibration
+# ChArUco camera calibration
 
 **Calibration** teaches the camera its exact lens: how it bends the picture and where its middle is. A ChArUco board is a printed checkerboard with small AprilTag-like markers. You take pictures of it from many angles, and the camera works out its lens from them.
 
 * Tuning a PhotonVision camera: [Calibrating Your Camera](https://docs.photonvision.org/en/latest/docs/calibration/calibration.html) (PhotonVision's Cameras tab).
-* Tuning a Limelight: [ChArUco Camera Calibration](https://docs.limelightvision.io/docs/docs-limelight/getting-started/performing-charuco-camera-calibration). The steps below follow it.
+* Tuning a Limelight: [ChArUco camera calibration](https://docs.limelightvision.io/docs/docs-limelight/getting-started/performing-charuco-camera-calibration). The steps below follow it.
 
 Every [`VisionTarget.cameraToTarget()`](https://yall.yassrobotics.com/api-reference/java-reference/yall.results/vision-target), every [`VisionPoseEstimate`](https://yall.yassrobotics.com/api-reference/java-reference/yall.results/vision-pose-estimate), and AprilTag 3D tracking in general all depend on SolvePnP, which depends on an accurate camera intrinsic calibration. The factory calibration gets you close, and a ChArUco calibration done on your specific camera gets you accurate. If you're only using a target's yaw and pitch for visual servoing, you can skip this, since it's only worth doing when 3D pose accuracy matters.
 
@@ -62,6 +62,6 @@ A good calibration's per-image reprojection error plot is tight and evenly scatt
 
 ## Read more
 
-* [Tuning Workflow Overview](tuning-workflow-overview.md)
-* [Pose Estimation & Filtering](../understanding/pose-estimation-and-filtering.md)
-* [AprilTag Localization Tuning](apriltag-and-megatag2-tuning.md)
+* [Tuning workflow overview](tuning-workflow-overview.md)
+* [Pose estimation and filtering](../understanding/pose-estimation-and-filtering.md)
+* [AprilTag localization tuning](apriltag-and-megatag2-tuning.md)

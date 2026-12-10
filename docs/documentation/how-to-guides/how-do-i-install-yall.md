@@ -59,4 +59,4 @@ import yall.cameras.PhotonVisionWrapper;
 * **`NoClassDefFoundError` for `AprilTagImageGenerator`:** the AprilTag vendordep is missing.
 * **`PhotonCamera`, `Limelight`, `SynapseCamera` or `QuestNav` can't be found:** that camera's vendordep is missing.
 
-Start using it in [Basic Setup](../tutorials/basic-setup.md). Javadocs for every class are at [YALL Javadocs](https://yet-another-software-suite.github.io/YALL/javadocs/).
+Start using it in [Basic setup](../tutorials/basic-setup.md). Javadocs for every class are at [YALL Javadocs](https://yet-another-software-suite.github.io/YALL/javadocs/).

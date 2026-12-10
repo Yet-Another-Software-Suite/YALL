@@ -101,4 +101,4 @@ Give each Limelight its own hostname in its web interface (for example `limeligh
 ## Read more
 
 * [AprilTag Pose Estimation tutorial](../tutorials/apriltag-pose-estimation.md)
-* [Pose Estimation & Filtering](../understanding/pose-estimation-and-filtering.md)
+* [Pose estimation and filtering](../understanding/pose-estimation-and-filtering.md)

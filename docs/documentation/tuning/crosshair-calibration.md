@@ -2,10 +2,10 @@
 icon: crosshairs
 ---
 
-# Crosshair Calibration
+# Crosshair calibration
 
 {% hint style="info" %}
-This page is about Limelight's crosshair. See Limelight's [Crosshair Calibration](https://docs.limelightvision.io/docs/docs-limelight/getting-started/crosshair) for the full guide.
+This page is about Limelight's crosshair. See Limelight's [Crosshair calibration](https://docs.limelightvision.io/docs/docs-limelight/getting-started/crosshair) for the full guide.
 {% endhint %}
 
 The crosshair is the reference point Limelight's `tx`/`ty`, and so YALL's [`VisionTarget.yawDegrees()`](https://yall.yassrobotics.com/api-reference/java-reference/yall.results/vision-target) / `pitchDegrees()`, are measured against. If you're driving directly off `tx`/`ty` (visual servoing, not a full 3D pose), calibrating it correctly is what makes "`tx == 0`" actually mean "aligned with where I want to score," instead of just "aligned with the sensor's optical center."
@@ -60,5 +60,5 @@ Crosshair calibration only affects `tx`/`ty` (and the yaw and pitch YALL reads f
 
 ## Read more
 
-* [Tuning Workflow Overview](tuning-workflow-overview.md)
-* [PID Tuning for Aiming & Ranging](pid-tuning-for-aiming-and-ranging.md)
+* [Tuning workflow overview](tuning-workflow-overview.md)
+* [PID tuning for aiming and ranging](pid-tuning-for-aiming-and-ranging.md)

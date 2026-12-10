@@ -146,7 +146,7 @@ These apply to every page:
 * Robot-to-camera positions are given forward, left, up, then roll, pitch, yaw, measured from the robot's center on the floor, with units on every number.
 * Java signatures take WPILib `Measure` types, never `double` for physical quantities.
 * Images have alt text that describes what the reader should notice.
-* Link text names the destination ("Simulating Cameras"), never "here".
+* Link text names the destination ("Simulating cameras"), never "here".
 * Never tell the reader to press Enter on a dashboard: that disables the robot. Values are applied by clicking away from the field.
 * **Link every function and class.** In `docs/documentation`, every YALL function or class named in inline code links to the section of its page in the API reference that lists it, such as ``[`withDisconnectAlerts(...)`](https://yall.yassrobotics.com/api-reference/java-reference/yall/vision-system#methods)``. In `docs/api-reference`, every YALL class and function links to the hosted Javadoc (`https://yet-another-software-suite.github.io/YALL/javadocs/`), at the method's anchor, such as `yall/VisionSystem.html#withDisconnectAlerts(boolean)`. Leave user code (`Robot.robotPeriodic()`), WPILib methods and vendor library methods (PhotonLib, LimelightLib, SynapseLib, QuestNavLib) as plain code. A class not in the hosted Javadoc yet (such as one still in an open PR) stays plain until it is released.
 * **Link the right class.** A method name several classes share (`update`, `close`, `getCamera`, `withStdDevs`, `setPipelineIndex`) links to the class the sentence is about. A method the reader writes themselves is not linked.

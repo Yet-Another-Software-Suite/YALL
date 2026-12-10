@@ -134,7 +134,7 @@ camera.addVisionMeasurements(poseEstimator); // filtered, with standard deviatio
 
 ## Read more
 
-* [Basic Setup](tutorials/basic-setup.md)
+* [Basic setup](tutorials/basic-setup.md)
 * [How do I tune the pose filter?](how-to-guides/how-do-i-tune-the-pose-filter.md)
-* [Measuring Standard Deviations](tutorials/measuring-standard-deviations.md)
-* [Python & C++ Support](understanding/python-and-cpp-support.md)
+* [Measuring standard deviations](tutorials/measuring-standard-deviations.md)
+* [Python and C++ support](understanding/python-and-cpp-support.md)

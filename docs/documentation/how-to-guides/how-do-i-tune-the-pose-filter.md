@@ -110,7 +110,7 @@ filter
 
 Heading-assisted estimates (MegaTag2, PhotonVision's trig solve) take their heading from `setRobotOrientation`, so their heading standard deviation is fixed at 1,000,000 rad. Change it with `withHeadingAssistedThetaStdDev(Radians.of(...))`.
 
-Measure your camera's real values instead of guessing: [Measuring Standard Deviations](../tutorials/measuring-standard-deviations.md).
+Measure your camera's real values instead of guessing: [Measuring standard deviations](../tutorials/measuring-standard-deviations.md).
 
 ## Line up before the match
 
@@ -128,7 +128,7 @@ While the robot is disabled, the filter:
 
 Once the robot is enabled, every check is back to normal. Pass `null` for the first argument to turn it off; `null` for the others means 2 tags and 2°.
 
-## Adding your own check
+## Add your own check
 
 Add a check with a name and a test that returns true to keep a guess:
 
@@ -138,7 +138,7 @@ filter.withCustomCheck("not in our half", estimate -> estimate.pose().getX() < 8
 
 The name is required. It is the rejection reason, and it is counted under `YALL/<camera name>/stats/rejectedBy/not in our half`, so a custom check never throws guesses out without you seeing it. Pass `null` as the test to remove the check.
 
-## Finding the right values
+## Find the right values
 
 {% stepper %}
 {% step %}
@@ -160,17 +160,17 @@ If good guesses are thrown out, loosen the check named in `rejectionReason`. If 
 {% step %}
 ### Adjust the trust
 
-Measure the standard deviations, as in [Measuring Standard Deviations](../tutorials/measuring-standard-deviations.md). Then, if the pose estimate still jumps when a camera sees a tag, raise them; if it's slow to fix drift, lower them.
+Measure the standard deviations, as in [Measuring standard deviations](../tutorials/measuring-standard-deviations.md). Then, if the pose estimate still jumps when a camera sees a tag, raise them; if it's slow to fix drift, lower them.
 
 **Check it:** the estimate stays smooth and on the robot while you drive.
 {% endstep %}
 {% endstepper %}
 
-## Using Limelight's own filter instead
+## Use Limelight's own filter instead
 
 A Limelight can use LimelightLib's `PoseEstimateConfig` in place of YALL's filter. See [How do I use vendor-specific settings?](how-do-i-use-vendor-specific-settings.md#pose-estimate-config)
 
 ## Read more
 
-* [Pose Estimation & Filtering](../understanding/pose-estimation-and-filtering.md)
+* [Pose estimation and filtering](../understanding/pose-estimation-and-filtering.md)
 * [Telemetry](../understanding/telemetry.md)

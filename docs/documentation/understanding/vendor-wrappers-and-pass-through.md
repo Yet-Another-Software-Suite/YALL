@@ -2,7 +2,7 @@
 icon: plug
 ---
 
-# Vendor Wrappers & Pass-Through
+# Vendor wrappers and pass-through
 
 A **wrapper** is a class that sits around another one and gives it a new, common shape, like a universal phone case. YALL's wrappers sit around each camera maker's own camera class so they all work the same way. **Pass-through** means you can still reach the maker's own class inside.
 
@@ -46,11 +46,11 @@ In simulation, `isConnected()` is always true, and `setPipelineIndex` only store
 
 YALL doesn't try to cover every vendor feature. `getCamera()` and `withVendorConfig(...)` reach the rest, the way YAMS's `getMotorController()` and `withVendorConfig(...)` do for motor controllers. See [How do I use vendor-specific settings?](../how-to-guides/how-do-i-use-vendor-specific-settings.md)
 
-## Closing a camera
+## Close a camera
 
 `close()` removes the camera from simulation and closes its telemetry. [`VisionSystem.close()`](https://yall.yassrobotics.com/api-reference/java-reference/yall/vision-system) closes every camera in it. Tests that create cameras should close them.
 
 ## Read more
 
-* [Results Model](results-model.md)
-* [Simulating Cameras](../tutorials/simulating-cameras.md)
+* [Results model](results-model.md)
+* [Simulating cameras](../tutorials/simulating-cameras.md)

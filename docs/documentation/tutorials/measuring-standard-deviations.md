@@ -2,13 +2,13 @@
 icon: ruler
 ---
 
-# Measuring Standard Deviations
+# Measuring standard deviations
 
 A **standard deviation** says how far off a camera's position guess might be. YALL starts with safe guesses for it, but your camera, lens and mounting are different. In this tutorial you measure your camera's real standard deviations with the robot standing still, and give them to the pose filter.
 
 ## Before you start
 
-* Finish [AprilTag Pose Estimation](apriltag-pose-estimation.md).
+* Finish [AprilTag pose estimation](apriltag-pose-estimation.md).
 * The stats are on NetworkTables at `HIGH` telemetry verbosity. The code below turns that on; see [Telemetry](../understanding/telemetry.md).
 * The idea: if the robot doesn't move, every guess should be the same. How much they wobble anyway is the camera's real standard deviation at that distance.
 
@@ -223,5 +223,5 @@ public class Robot extends OpModeRobot {
 
 ## Read more
 
-* [Pose Estimation & Filtering](../understanding/pose-estimation-and-filtering.md)
+* [Pose estimation and filtering](../understanding/pose-estimation-and-filtering.md)
 * [`PoseFilterStats`](https://yall.yassrobotics.com/api-reference/java-reference/yall.filter/pose-filter-stats)

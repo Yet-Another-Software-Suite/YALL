@@ -25,7 +25,7 @@ Find what you see, then try the fixes in order. Most problems show up in Network
 ## The real camera shows no targets
 
 * **`connected` is false:** the name in code doesn't match the camera's name, the camera has no power, or it's not on the robot's network.
-* **`connected` is true but `targetCount` is 0:** the camera isn't running an AprilTag pipeline, or the picture is too dark or blurry. Tune the camera: PhotonVision [Camera Tuning / Input](https://docs.photonvision.org/en/latest/docs/pipelines/input.html), Limelight [Tracking AprilTags](https://docs.limelightvision.io/docs/docs-limelight/pipeline-apriltag/apriltags), or [Camera Sensor Settings](../tuning/camera-sensor-settings.md).
+* **`connected` is true but `targetCount` is 0:** the camera isn't running an AprilTag pipeline, or the picture is too dark or blurry. Tune the camera: PhotonVision [Camera Tuning / Input](https://docs.photonvision.org/en/latest/docs/pipelines/input.html), Limelight [Tracking AprilTags](https://docs.limelightvision.io/docs/docs-limelight/pipeline-apriltag/apriltags), or [Camera sensor settings](../tuning/camera-sensor-settings.md).
 
 ## Every pose guess is rejected
 
@@ -79,7 +79,7 @@ See [How do I tune the pose filter?](how-do-i-tune-the-pose-filter.md)
 ## The pose estimate jumps or is off
 
 * **Off by the same amount everywhere:** the camera's forward or left offset is wrong.
-* **Off more the farther the tag is:** the camera's tilt (pitch) is wrong, or the camera needs calibrating: [ChArUco Camera Calibration](../tuning/charuco-camera-calibration.md).
+* **Off more the farther the tag is:** the camera's tilt (pitch) is wrong, or the camera needs calibrating: [ChArUco camera calibration](../tuning/charuco-camera-calibration.md).
 * **Jumps when a tag comes into view:** the guesses are trusted too much. Raise the standard deviations in [How do I tune the pose filter?](how-do-i-tune-the-pose-filter.md)
 * **Heading-assisted estimates drift:** `setRobotOrientation` isn't called every loop, or the heading isn't the robot's heading on the field. Send your pose estimator's rotation, not the gyro's own reading, which doesn't turn when the pose estimator is reset.
 

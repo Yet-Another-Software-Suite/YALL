@@ -2,7 +2,7 @@
 icon: qrcode
 ---
 
-# AprilTag Localization Tuning
+# AprilTag localization tuning
 
 **Localization** means working out where the robot is on the field. This page covers the camera-side setup that makes it accurate.
 
@@ -32,7 +32,7 @@ PhotonVision's version of MegaTag is **MultiTag**, solved on the camera's comput
 3. **Blue-corner origin**: MegaTag2 (2024+) always uses the blue-corner field origin; a mismatched origin convention silently rotates/flips every pose.
 4. **Robot orientation every loop**: `camera.setRobotOrientation(...)` (or [`VisionSystem.setRobotOrientation(...)`](https://yall.yassrobotics.com/api-reference/java-reference/yall/vision-system)) must be called every loop, in `Robot.robotPeriodic()`, *before* `update()`. This is the single most common MegaTag2 mistake. Skip it and you get stale or inaccurate poses with no error thrown.
 
-## Tuning the internal IMU (Limelight 4)
+## Tune the internal IMU (Limelight 4)
 
 LimelightLib's `IMUMode` controls how the Limelight 4's internal IMU interacts with the orientation YALL sends from `setRobotOrientation`. Set it on the `Limelight` from the wrapper's `getCamera()`:
 
@@ -86,7 +86,7 @@ Start at the default and only raise it if you observe heading drift the assist s
 
 ## Read more
 
-* [Tuning Workflow Overview](tuning-workflow-overview.md)
-* [ChArUco Camera Calibration](charuco-camera-calibration.md): accurate intrinsics are a prerequisite for accurate MegaTag poses.
+* [Tuning workflow overview](tuning-workflow-overview.md)
+* [ChArUco camera calibration](charuco-camera-calibration.md): accurate intrinsics are a prerequisite for accurate MegaTag poses.
 * [How do I choose a pose estimation mode?](../how-to-guides/how-do-i-choose-a-pose-estimation-mode.md)
-* [Pose Estimation & Filtering](../understanding/pose-estimation-and-filtering.md)
+* [Pose estimation and filtering](../understanding/pose-estimation-and-filtering.md)

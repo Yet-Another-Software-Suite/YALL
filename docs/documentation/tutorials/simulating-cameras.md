@@ -2,13 +2,13 @@
 icon: computer
 ---
 
-# Simulating Cameras
+# Simulating cameras
 
 **Simulation** runs your robot program on your computer, with a pretend robot and field. In this tutorial you match the simulated camera to your real one and look through its eyes.
 
 ## Before you start
 
-* Finish [Basic Setup](basic-setup.md).
+* Finish [Basic setup](basic-setup.md).
 * Simulation works for every camera, whatever its vendor. YALL simulates them all with PhotonVision's camera simulation, which is why PhotonLib is needed even if you only use Limelights. Thanks to the PhotonVision project for it.
 
 ## How it works
@@ -258,7 +258,7 @@ Give one camera its own world with `config.withSimulation(myVisionSim)`, or turn
 
 ### Game pieces
 
-See [Object Detection](object-detection.md).
+See [Object detection](object-detection.md).
 
 ### Camera faults
 

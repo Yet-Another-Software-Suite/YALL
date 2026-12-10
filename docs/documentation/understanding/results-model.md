@@ -2,7 +2,7 @@
 icon: list
 ---
 
-# Results Model
+# Results model
 
 Every camera, whatever its maker, reports what it saw the same way, with three kinds of result:
 
@@ -44,7 +44,7 @@ Helpers: `isAprilTag()`, `isDetectedObject()`.
 
 ## `VisionPoseEstimate`: one robot pose
 
-See [Pose Estimation & Filtering](pose-estimation-and-filtering.md#what-an-estimate-holds).
+See [Pose estimation and filtering](pose-estimation-and-filtering.md#what-an-estimate-holds).
 
 ## What each vendor reports
 
@@ -67,5 +67,5 @@ For results YALL doesn't map, use the vendor's library through `getCamera()`. Se
 
 ## Read more
 
-* [Basic Setup](../tutorials/basic-setup.md#read-the-camera-every-loop)
-* [Object Detection](../tutorials/object-detection.md)
+* [Basic setup](../tutorials/basic-setup.md#read-the-camera-every-loop)
+* [Object detection](../tutorials/object-detection.md)

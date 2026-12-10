@@ -14,7 +14,7 @@ public class PoseFilterStats
 
 Counts of what a camera's [`VisionPoseFilter`](vision-pose-filter.md) accepted and rejected, and how spread out the accepted poses are. Every [`VisionCamera`](../yall/vision-camera.md) keeps one: `camera.getFilterStats()`, reset with `camera.resetFilterStats()`.
 
-The spread is how to find a camera's standard deviations: hold the robot still where it sees tags, reset, wait a few seconds, then read `getStdDevs()`. `getSuggestedBaseStdDevs(divisor)` turns that into the base for [`VisionPoseFilter.withStdDevs`](vision-pose-filter.md#standard-deviations). See [Measuring Standard Deviations](https://yall.yassrobotics.com/documentation/tutorials/measuring-standard-deviations).
+The spread is how to find a camera's standard deviations: hold the robot still where it sees tags, reset, wait a few seconds, then read `getStdDevs()`. `getSuggestedBaseStdDevs(divisor)` turns that into the base for [`VisionPoseFilter.withStdDevs`](vision-pose-filter.md#standard-deviations). See [Measuring standard deviations](https://yall.yassrobotics.com/documentation/tutorials/measuring-standard-deviations).
 
 ***
 
