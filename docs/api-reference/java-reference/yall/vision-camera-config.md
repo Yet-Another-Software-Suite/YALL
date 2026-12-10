@@ -14,6 +14,8 @@ public class VisionCameraConfig
 
 Settings shared by every [`VisionCamera`](vision-camera.md), whatever the vendor. Every `withX` method returns `this` for chaining. Pass the config to a wrapper's constructor.
 
+A typical config:
+
 ```java
 VisionCameraConfig config =
     new VisionCameraConfig()
@@ -62,6 +64,8 @@ Creates a config with the defaults below.
 | `withRobotToCamera(Transform3d robotToCamera)`                                                        | Sets where the camera is on the robot: the transform from the robot origin to the camera lens. Pose estimates, simulation and Synapse's robot pose need it. On a Limelight it overrides the camera pose set in the web interface.                                                                                                  |
 | `withRobotToCamera(Distance forward, Distance left, Distance up, Angle roll, Angle pitch, Angle yaw)` | The same, measured from the robot's center on the floor, in the order of Limelight's camera pose. `forward` is negative behind the center, `left` negative to the right, `up` is the height above the floor. `roll` and `yaw` are counterclockwise positive; negative `pitch` tilts the camera up; a `yaw` of 180° faces backward. |
 
+To place a camera from measurements:
+
 ```java
 // 12" forward, centered, 10" up, tilted 15° up.
 config.withRobotToCamera(Inches.of(12), Inches.zero(), Inches.of(10),
@@ -85,7 +89,7 @@ config.withRobotToCamera(Inches.of(12), Inches.zero(), Inches.of(10),
 
 | Method                                                                                            | Description                                                                                                                                                                                                                                                                                                                              |
 | ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `withCameraModel(CameraModel model)`                                                              | Sets the camera's resolution, field of view and frame rate from a camera's published specs. Use the model that matches the real camera, so simulation sees what it would.                                                                                                                                                                |
+| `withCameraModel(CameraModel model)`                                                              | Sets the camera's resolution, field of view and frame rate from a camera's published specs. Use the model that matches the real camera, so the simulation shows what the real camera would.                                                                                                                                                                |
 | `withCameraProperties(SimCameraProperties properties)`                                            | Sets the camera's resolution, field of view, frame rate, latency and noise from PhotonVision camera properties. Simulation uses them, and Synapse uses them to turn pixel positions into angles.                                                                                                                                         |
 | `withCameraProperties(int widthPixels, int heightPixels, Angle diagonalFov, Frequency frameRate)` | Sets the resolution, diagonal field of view and frame rate, with a 25 ± 5 ms latency and 0.25 ± 0.08 px calibration error. For example `withCameraProperties(1280, 720, Degrees.of(70), Hertz.of(30))`.                                                                                                                                  |
 | `withSimulation(boolean enabled)`                                                                 | Sets whether the camera gives simulated results when the robot program runs in simulation.                                                                                                                                                                                                                                               |

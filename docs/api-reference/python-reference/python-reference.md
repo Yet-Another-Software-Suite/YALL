@@ -14,6 +14,8 @@ The Python port is the older, Limelight-only YALL. It hasn't changed for the 202
 
 YALL ships a Python port of its older, Limelight-only Java library (the `limelight` package), with the same class names and most of the same method names, built on `ntcore` directly (no WPILib Python `Limelight`-specific dependency beyond networktables/geometry).
 
+To create a Limelight and change its settings in Python:
+
 ```python
 from yall.limelight import Limelight, EstimationMode
 from yall.networktables.geometry import Orientation3d, AngularVelocity3d
@@ -22,7 +24,7 @@ limelight = Limelight("limelight")
 limelight.getSettings().withLimelightLEDMode(LEDMode.PipelineControl).withCameraToRobot(Pose3d())
 ```
 
-## Module Layout
+## Module layout
 
 | Module                        | Contents                                                                                                                                                                                     |
 | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

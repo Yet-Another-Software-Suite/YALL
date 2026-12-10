@@ -14,6 +14,8 @@ public class LimelightWrapper extends VisionCamera
 
 A Limelight, through LimelightLib 2 (`com.limelightvision`), as a [`VisionCamera`](../yall/vision-camera.md). Needs the LimelightLib 2 vendordep.
 
+To wrap a Limelight:
+
 ```java
 VisionCamera camera =
     new LimelightWrapper(

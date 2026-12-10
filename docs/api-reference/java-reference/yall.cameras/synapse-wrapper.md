@@ -14,6 +14,8 @@ public class SynapseWrapper extends VisionCamera
 
 A Synapse camera as a [`VisionCamera`](../yall/vision-camera.md). Needs the SynapseLib vendordep.
 
+To wrap a Synapse camera:
+
 ```java
 VisionCamera camera =
     new SynapseWrapper(

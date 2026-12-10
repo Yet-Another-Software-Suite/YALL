@@ -16,6 +16,8 @@ A camera from any supported vendor, with one API for targets and robot pose esti
 
 Create one with the wrapper for the camera's vendor: [`PhotonVisionWrapper`](../yall.cameras/photonvision-wrapper.md), [`LimelightWrapper`](../yall.cameras/limelight-wrapper.md) or [`SynapseWrapper`](../yall.cameras/synapse-wrapper.md). Call `update()` once per loop (or [`VisionSystem.update()`](vision-system.md) for several cameras), then read the getters. They all report what the last `update()` read.
 
+To create a camera and update it every loop:
+
 ```java
 VisionCamera front = new PhotonVisionWrapper(new PhotonCamera("front"), config);
 
@@ -29,7 +31,7 @@ public void robotPeriodic() {
 
 ***
 
-## Updating
+## Update every loop
 
 | Method | Returns | Description |
 | --- | --- | --- |
@@ -130,7 +132,7 @@ With telemetry on (the default), each `update()` publishes to `YALL/<camera name
 
 ***
 
-## Writing a wrapper
+## Write a wrapper
 
 These are for vendor wrappers, not robot code.
 
@@ -150,7 +152,7 @@ Sets up the parts every camera shares. `cameraSim` comes from [`VisionSim.create
 | `protected abstract boolean readConnected()` | Whether the real camera is sending data. |
 | `protected void applyRobotOrientation(double timestampSeconds, Rotation3d orientation, double yawRateDegreesPerSecond)` | Passes the robot orientation to the real camera. Does nothing unless overridden. `yawRateDegreesPerSecond` is NaN if unknown. |
 | `protected void applyRobotToCamera(Transform3d robotToCamera)` | Passes a new camera position to the real camera. Does nothing unless overridden. |
-| `protected Optional<String> checkEstimate(VisionPoseEstimate estimate, VisionPoseFilter filter, Field field, double nowSeconds, double averageTagAreaPercent)` | Runs the pose filter on an estimate: why it was rejected, or empty to accept it. Calls [`VisionPoseFilter.check`](../yall.filter/vision-pose-filter.md#applying-the-filter) unless overridden. A pose source that doesn't use AprilTags overrides it, for example with `checkWithoutTags`, as [`QuestNavWrapper`](../yall.cameras/questnav-wrapper.md) does. |
+| `protected Optional<String> checkEstimate(VisionPoseEstimate estimate, VisionPoseFilter filter, Field field, double nowSeconds, double averageTagAreaPercent)` | Runs the pose filter on an estimate: why it was rejected, or empty to accept it. Calls [`VisionPoseFilter.check`](../yall.filter/vision-pose-filter.md#apply-the-filter) unless overridden. A pose source that doesn't use AprilTags overrides it, for example with `checkWithoutTags`, as [`QuestNavWrapper`](../yall.cameras/questnav-wrapper.md) does. |
 
 A PhotonVision-based wrapper can read frames with [`PhotonVisionFrames.read(...)`](../yall.cameras/photonvision-frames.md).
 

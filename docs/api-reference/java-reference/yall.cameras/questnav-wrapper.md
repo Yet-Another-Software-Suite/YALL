@@ -14,6 +14,8 @@ public class QuestNavWrapper extends VisionCamera
 
 A [QuestNav](https://questnav.gg) headset as a [`VisionCamera`](../yall/vision-camera.md): a Meta Quest on the robot that tracks its own pose with its cameras and IMU, through QuestNavLib. It sees no targets, but it gives robot pose estimates like a camera, so it works with [`VisionSystem`](../yall/vision-system.md), the pose filter and telemetry like every other camera. Needs the QuestNavLib vendordep. [Javadoc](https://yet-another-software-suite.github.io/YALL/javadocs/yall/cameras/QuestNavWrapper.html)
 
+To wrap a QuestNav headset:
+
 ```java
 QuestNavWrapper quest =
     new QuestNavWrapper(
@@ -77,7 +79,7 @@ Every other method comes from [`VisionCamera`](../yall/vision-camera.md).
 * **Pose resets:** the Quest tracks its pose from where its tracking started, not on the field, so its estimates are rejected with `"pose not set"` until `setRobotPose` (or `trustCurrentPose`). From each reset until the headset confirms it, they are rejected with `"pose reset pending"`, and so is any frame captured before the confirmation. A reset sent with `QuestNav.setPose` directly is followed too, once the wrapper exists.
 * **Lost tracking:** frames taken while the headset has lost tracking are rejected with `"not tracking"`.
 * **App restarts:** when the QuestNav app restarts, its frame count starts over and so does its tracking, so its estimates are rejected with `"pose not set"` until the next reset. A reset still waiting for a response is dropped.
-* **Pose filter:** estimates are checked with [`VisionPoseFilter.checkWithoutTags`](../yall.filter/vision-pose-filter.md#applying-the-filter): the non-finite pose, age, field bounds, height, tilt, pose jump and custom checks apply, and the tag checks don't.
+* **Pose filter:** estimates are checked with [`VisionPoseFilter.checkWithoutTags`](../yall.filter/vision-pose-filter.md#apply-the-filter): the non-finite pose, age, field bounds, height, tilt, pose jump and custom checks apply, and the tag checks don't.
 * **Standard deviations:** accepted estimates get the wrapper's `withStdDevs`, not the pose filter's.
 * **Pose estimates:** the Quest's pose, moved back to the robot's center by the robot-to-camera transform. An error in the headset's measured yaw turns every estimate.
 * **Timestamps:** QuestNav's frame time on the NetworkTables server clock, which on the robot is the same monotonic clock as `Timer.getMonotonicTimestamp()`.

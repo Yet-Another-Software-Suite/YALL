@@ -14,6 +14,8 @@ public class VisionSystem implements AutoCloseable
 
 Several [`VisionCamera`](vision-camera.md)s working together, from any mix of vendors.
 
+To combine three cameras and update them every loop:
+
 ```java
 VisionSystem vision = new VisionSystem(frontLimelight, backPhoton, sideSynapse);
 
@@ -78,6 +80,8 @@ VisionSystem(VisionCamera... cameras)
 ## Disconnected cameras
 
 `update()` notices when a camera stops sending data (its [`isConnected()`](vision-camera.md) turns false) and when it comes back. Use these to warn the drivers or to switch another camera over to AprilTags when one drops mid-match.
+
+To react when a camera disconnects:
 
 ```java
 VisionSystem vision =
