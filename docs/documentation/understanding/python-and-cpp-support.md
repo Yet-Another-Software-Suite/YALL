@@ -4,6 +4,8 @@ icon: code
 
 # Python and C++ support
 
+YALL's camera API is Java only. This page explains what that covers, and what the Python and C++ folders in the repository hold instead.
+
 ## Java only
 
 The YALL camera API ([`VisionCamera`](https://yall.yassrobotics.com/api-reference/java-reference/yall/vision-camera), the vendor wrappers, [`VisionPoseFilter`](https://yall.yassrobotics.com/api-reference/java-reference/yall.filter/vision-pose-filter), [`VisionSystem`](https://yall.yassrobotics.com/api-reference/java-reference/yall/vision-system) and [`VisionSim`](https://yall.yassrobotics.com/api-reference/java-reference/yall.sim/vision-sim)) is Java-only. The vendordep ships no C++ or Python artifact.

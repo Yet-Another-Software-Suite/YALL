@@ -4,6 +4,8 @@ icon: lightbulb
 
 # Why YALL?
 
+YALL gives every camera vendor one Java API, with simulation, pose filtering and telemetry built in. This page explains what each of those does for your robot.
+
 ## One API for every camera
 
 PhotonVision, Limelight and Synapse each have their own library, and each one names things differently, measures angles differently and times its pictures differently. Switching cameras, or using two kinds on one robot, means writing your vision code twice. YALL lets you write it once.
