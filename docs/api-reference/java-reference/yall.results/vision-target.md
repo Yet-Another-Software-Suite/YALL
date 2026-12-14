@@ -48,6 +48,8 @@ Angles follow PhotonVision's convention: yaw is positive to the right of the cro
 | `isAprilTag()`       | `boolean` | Whether `fiducialId()` is a tag ID. |
 | `isDetectedObject()` | `boolean` | Whether `classId()` is a class ID.  |
 
+To turn toward the best target:
+
 ```java
 camera.getBestTarget().ifPresent(target -> {
   double turn = -kP * target.yawDegrees(); // target to the right: turn right

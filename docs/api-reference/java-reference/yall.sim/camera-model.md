@@ -4,7 +4,7 @@ icon: camera-retro
 
 # CameraModel
 
-In short: real cameras' published specs, so the simulation sees what your camera would.
+In short: real cameras' published specs, so the simulation shows what your camera would.
 
 **Package:** `yall.sim`
 
@@ -12,7 +12,9 @@ In short: real cameras' published specs, so the simulation sees what your camera
 public enum CameraModel
 ```
 
-Published specs of common FRC vision cameras, for simulating them. Pass one to [`VisionCameraConfig.withCameraModel`](../yall/vision-camera-config.md#camera-properties-and-simulation), so the simulation sees what the real camera would.
+Published specs of common FRC vision cameras, for simulating them. Pass one to [`VisionCameraConfig.withCameraModel`](../yall/vision-camera-config.md#camera-properties-and-simulation), so the simulation shows what the real camera would.
+
+To simulate a Limelight 3G:
 
 ```java
 new VisionCameraConfig().withCameraModel(CameraModel.LIMELIGHT_3G);

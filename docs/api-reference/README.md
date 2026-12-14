@@ -17,12 +17,12 @@ YALL builds against WPILib 2027 (alpha 8). This reference covers every public cl
 * **[`VisionSim`](java-reference/yall.sim/vision-sim.md) and [`CameraModel`](java-reference/yall.sim/camera-model.md)**: PhotonVision simulation for every camera, with presets from each camera's published specs
 * **Results**: [`VisionResult`](java-reference/yall.results/vision-result.md), [`VisionTarget`](java-reference/yall.results/vision-target.md) and [`VisionPoseEstimate`](java-reference/yall.results/vision-pose-estimate.md), the same for every vendor
 
-## Quick Navigation
+## Quick navigation
 
 * [Java API](java-reference/java-reference.md)
 * [Python API](python-reference/python-reference.md) (the older Limelight-only library)
 
-## Supported Hardware
+## Supported hardware
 
 | Vendor | Library | Wrapper | Camera models |
 | --- | --- | --- | --- |

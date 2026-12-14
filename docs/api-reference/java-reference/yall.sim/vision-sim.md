@@ -59,6 +59,8 @@ VisionSim(String name, Field field)
 | `getVisionSystemSim()`                                               | `VisionSystemSim`           | The PhotonVision simulation underneath, for settings YALL doesn't cover.                                                                                                                                                |
 | `getCameraSim(String name)`                                          | `Optional<PhotonCameraSim>` | Finds a simulated camera by its PhotonVision name.                                                                                                                                                                      |
 
+To add game pieces to the simulated field:
+
 ```java
 // A ball 2 m ahead of the start, for an object detection pipeline with class 0.
 VisionSim.getDefault().addVisionTargets(
@@ -81,6 +83,8 @@ Faults make the simulated cameras misbehave like real ones, to test how your rob
 | `clearFaults()`                                            | `void`      | Ends any blackout and turns dropout and jitter off.                                                                                                                                                     |
 | `shouldDropFrame(double nowSeconds)`                       | `boolean`   | Whether a frame arriving at `nowSeconds` is dropped. [`VisionCamera.update()`](../yall/vision-camera.md) calls it for each simulated frame.                                                             |
 | `applyFieldTagJitter(Pose3d pose)`                         | `Pose3d`    | The pose with the jitter added. `VisionCamera.update()` calls it for each simulated pose estimate.                                                                                                      |
+
+To test how your code handles losing the cameras:
 
 ```java
 VisionSim sim = VisionSim.getDefault();
@@ -110,7 +114,7 @@ Each simulated [`VisionCamera`](../yall/vision-camera.md) gets a PhotonVision `P
 
 ***
 
-## Making a camera's simulation
+## Make a camera's simulation
 
 Vendor wrappers call these; robot code doesn't need to.
 

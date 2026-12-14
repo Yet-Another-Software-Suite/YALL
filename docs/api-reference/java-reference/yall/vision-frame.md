@@ -4,7 +4,7 @@ icon: film
 
 # VisionFrame
 
-In short: one picture from a camera, before the pose filter sees it. Camera wrappers make these.
+In short: one picture from a camera, before the pose filter checks it. Camera wrappers make these.
 
 **Package:** `yall`
 
@@ -42,5 +42,5 @@ One frame read from a camera, before the pose filter. Vendor wrappers return the
 
 ## Read more
 
-* [VisionCamera: writing a wrapper](vision-camera.md#writing-a-wrapper)
+* [VisionCamera: writing a wrapper](vision-camera.md#write-a-wrapper)
 * [PhotonVisionFrames](../yall.cameras/photonvision-frames.md)

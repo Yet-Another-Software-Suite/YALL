@@ -22,6 +22,8 @@ public record VisionPoseEstimate(
 
 A robot pose estimated from AprilTags, ready for a WPILib pose estimator. [`VisionCamera`](../yall/vision-camera.md) returns them from `getEstimatedPose()` and `getEstimatedPoses()`, after the [`VisionPoseFilter`](../yall.filter/vision-pose-filter.md) has accepted them and filled in their standard deviations.
 
+To add the newest estimate to a pose estimator:
+
 ```java
 camera.getEstimatedPose().ifPresent(estimate ->
     poseEstimator.addVisionMeasurement(

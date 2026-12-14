@@ -21,7 +21,7 @@ How a camera turns the AprilTags it sees into a robot pose. Set it with [`Vision
 | Value              | Description                                                                                                                                                                                                                                                                        |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `TAGS_ONLY`        | Solve the robot pose from the tags alone: Limelight MegaTag1, PhotonVision's multi-tag result with a lowest-ambiguity fallback, and Synapse's field-space camera pose. The default.                                                                                                |
-| `HEADING_ASSISTED` | Use the robot heading from [`VisionCamera.setRobotOrientation`](vision-camera.md#updating) to steady the estimate: Limelight MegaTag2 and PhotonVision's PnP distance trig solve. Synapse doesn't support it and falls back to `TAGS_ONLY`. Call `setRobotOrientation` every loop. |
+| `HEADING_ASSISTED` | Use the robot heading from [`VisionCamera.setRobotOrientation`](vision-camera.md#update-every-loop) to steady the estimate: Limelight MegaTag2 and PhotonVision's PnP distance trig solve. Synapse doesn't support it and falls back to `TAGS_ONLY`. Call `setRobotOrientation` every loop. |
 
 ***
 

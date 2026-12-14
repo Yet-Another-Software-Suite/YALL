@@ -14,6 +14,8 @@ public class VisionTelemetryConfig
 
 What a camera publishes to NetworkTables and logs to a WPILib DataLog, and where. Pass it to [`VisionCameraConfig.withTelemetry`](../yall/vision-camera-config.md). By default a camera publishes every [`MID`](telemetry-verbosity.md) field to NetworkTables under `YALL/<camera name>`, and logs nothing.
 
+To publish less, keep the filter stats, move the table and log to a DataLog:
+
 ```java
 new VisionCameraConfig()
     .withTelemetry(new VisionTelemetryConfig()

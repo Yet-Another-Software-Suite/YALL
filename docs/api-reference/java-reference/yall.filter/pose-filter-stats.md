@@ -42,7 +42,7 @@ The spread is how to find a camera's standard deviations: hold the robot still w
 
 ***
 
-## Recording
+## Methods the camera calls
 
 [`VisionCamera`](../yall/vision-camera.md) calls these in `update()`; robot code doesn't need to.
 
