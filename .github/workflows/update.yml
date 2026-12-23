@@ -53,23 +53,18 @@ jobs:
       - name: Create new vendor JSON
         run: cp ${{ env.working-directory }}/build/maven/yall.json ${{ env.working-directory }}/build/maven/yall-${{inputs.releaseVersion}}.json
       # Each example zipped as a team would use it: YALL from the vendordep instead of this
-      # repository's source. GradleRIO refuses a vendordep for a different WPILib year than the
-      # project, so an example on another WPILib version than the vendordep is left out.
+      # repository's source. An example on another WPILib version than the vendordep is left out.
+      # This compares GradleRIO versions, since wpilibYear can't tell alpha 7 and alpha 8 apart: both
+      # are 2027_alpha7.
       - name: Zip the examples
         run: |
           mkdir -p release-artifacts
-          VENDORDEP_YEAR=$(jq -r .wpilibYear "${{ env.working-directory }}/build/maven/yall.json")
+          VENDORDEP_GRADLERIO=$(grep -oP "org\.wpilib\.GradleRIO'\s+version\s+'\K[^']+" "${{ env.working-directory }}/build.gradle")
           for example in kitbot yagsl-commands2 yagsl-commands3; do
             dir="examples/$example"
             gradlerio=$(grep -oP 'org\.wpilib\.GradleRIO"\s+version\s+"\K[^"]+' "$dir/build.gradle")
-            # 2027.0.0-alpha-8 is the year 2027_alpha8; a full release such as 2027.1.1 is 2027.
-            if [[ "$gradlerio" =~ ^([0-9]+)\.[0-9]+\.[0-9]+-([a-z]+)-?([0-9]+) ]]; then
-              year="${BASH_REMATCH[1]}_${BASH_REMATCH[2]}${BASH_REMATCH[3]}"
-            else
-              year="${gradlerio%%.*}"
-            fi
-            if [ "$year" != "$VENDORDEP_YEAR" ]; then
-              echo "::warning::Leaving out $example: it uses WPILib $year and the vendordep is for $VENDORDEP_YEAR."
+            if [ "$gradlerio" != "$VENDORDEP_GRADLERIO" ]; then
+              echo "::warning::Leaving out $example: it uses WPILib $gradlerio and the vendordep is for $VENDORDEP_GRADLERIO."
               continue
             fi
             sed -i "/\/\/ Build YALL from/,/srcDirs '..\/..\/yall\/java'/d" "$dir/build.gradle"
