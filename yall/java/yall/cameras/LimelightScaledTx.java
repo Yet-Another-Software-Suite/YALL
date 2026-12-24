@@ -4,43 +4,13 @@
 package yall.cameras;
 
 import java.util.Objects;
-import java.util.Optional;
 import java.util.OptionalDouble;
 
 /**
- * Limelight 4 IMU mode lifecycle state machine and FRC 2910 {@code scaledTx} gyro-to-camera ratio
- * calibration helper.
- *
- * <p>Lifecycle behavior:
- *
- * <ul>
- *   <li><b>Disabled:</b> commands IMU Mode 1 ({@link ImuMode#EXTERNAL_SEED}) so the Limelight 4
- *       internal IMU stays seeded to the robot gyro.
- *   <li><b>Enabled:</b> transitions to IMU Mode 4 ({@link ImuMode#INTERNAL_EXTERNAL_ASSIST}) for
- *       high-rate internal IMU fusion assisted by the external robot gyro.
- * </ul>
+ * FRC 2910 {@code scaledTx} calibration: corrects the scale of a Limelight's {@code tx} against the
+ * robot's gyro.
  */
-public final class LimelightImuLifecycle {
-
-  /** Limelight 4 {@code imumode_set} operating modes. */
-  public enum ImuMode {
-    EXTERNAL_ONLY(0),
-    EXTERNAL_SEED(1),
-    INTERNAL_ONLY(2),
-    INTERNAL_MT1_ASSIST(3),
-    INTERNAL_EXTERNAL_ASSIST(4);
-
-    private final int modeId;
-
-    ImuMode(int modeId) {
-      this.modeId = modeId;
-    }
-
-    /** Returns the NetworkTables {@code imumode_set} integer value. */
-    public int getModeId() {
-      return modeId;
-    }
-  }
+public final class LimelightScaledTx {
 
   /**
    * Calibrated linear {@code scaledTx} parameters (FRC 2910 pattern) correcting Limelight {@code
@@ -66,43 +36,7 @@ public final class LimelightImuLifecycle {
 
   private static final double MIN_CALIBRATION_DELTA_DEG = 1e-3;
 
-  private ImuMode currentMode;
-
-  /** Creates a lifecycle controller initialized in {@link ImuMode#EXTERNAL_SEED} (Mode 1). */
-  public LimelightImuLifecycle() {
-    this.currentMode = ImuMode.EXTERNAL_SEED;
-  }
-
-  /** Returns the desired Limelight 4 IMU mode for the given robot enabled state. */
-  public static ImuMode desiredMode(boolean robotEnabled) {
-    return robotEnabled ? ImuMode.INTERNAL_EXTERNAL_ASSIST : ImuMode.EXTERNAL_SEED;
-  }
-
-  /**
-   * Updates the lifecycle state machine and returns the new {@link ImuMode} only when a transition
-   * occurs so callers avoid redundant NetworkTables writes.
-   *
-   * @param robotEnabled {@code true} when the robot is enabled, {@code false} when disabled.
-   * @return Newly commanded {@link ImuMode} on transition, or {@link Optional#empty()} if unchanged.
-   */
-  public Optional<ImuMode> update(boolean robotEnabled) {
-    ImuMode next = desiredMode(robotEnabled);
-    if (next != currentMode) {
-      currentMode = next;
-      return Optional.of(next);
-    }
-    return Optional.empty();
-  }
-
-  /** Returns the active {@link ImuMode}. */
-  public ImuMode getCurrentMode() {
-    return currentMode;
-  }
-
-  /** Resets back to {@link ImuMode#EXTERNAL_SEED} (Mode 1). */
-  public void reset() {
-    currentMode = ImuMode.EXTERNAL_SEED;
-  }
+  private LimelightScaledTx() {}
 
   /**
    * Applies FRC 2910 linear {@code scaledTx} calibration to a raw Limelight {@code tx} angle in

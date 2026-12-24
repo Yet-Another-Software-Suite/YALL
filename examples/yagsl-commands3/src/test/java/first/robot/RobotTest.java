@@ -18,6 +18,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.wpilib.hardware.hal.HAL;
 import org.wpilib.networktables.NetworkTableInstance;
+import org.wpilib.simulation.DriverStationSim;
 import org.wpilib.simulation.SimHooks;
 import yall.results.VisionPoseEstimate;
 
@@ -70,5 +71,12 @@ class RobotTest
     }
     double drift = robot.swerve.getPose().getTranslation().getDistance(truth.getTranslation());
     assertTrue(drift < 0.3, "the pose estimate is " + drift + " m from the simulated robot");
+
+    // Once enabled, the Limelight 4 uses its own IMU, corrected by the robot's heading (mode 4).
+    DriverStationSim.setDsAttached(true);
+    DriverStationSim.setEnabled(true);
+    DriverStationSim.notifyNewData();
+    robot.robotPeriodic();
+    assertEquals(4, NetworkTableInstance.getDefault().getTable("limelight-back").getEntry("imumode_set").getDouble(-1));
   }
 }

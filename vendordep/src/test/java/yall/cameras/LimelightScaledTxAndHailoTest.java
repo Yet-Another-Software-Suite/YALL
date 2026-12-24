@@ -12,39 +12,20 @@ import java.util.Optional;
 import java.util.SplittableRandom;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.jupiter.api.Test;
-import yall.cameras.LimelightImuLifecycle.ImuMode;
-import yall.cameras.LimelightImuLifecycle.ScaledTxCalibration;
+import yall.cameras.LimelightScaledTx.ScaledTxCalibration;
 import yall.sim.HailoRawDetectionSim;
 import yall.sim.HailoRawDetectionSim.RawDetection;
 
-class LimelightImuAndHailoLifecycleTest {
-
-  @Test
-  void limelightImuLifecycleTransitionsMode1DisabledToMode4EnabledWithoutRedundantWrites() {
-    LimelightImuLifecycle lifecycle = new LimelightImuLifecycle();
-    assertEquals(ImuMode.EXTERNAL_SEED, lifecycle.getCurrentMode());
-    assertTrue(lifecycle.update(false).isEmpty());
-
-    Optional<ImuMode> onEnable = lifecycle.update(true);
-    assertTrue(onEnable.isPresent());
-    assertEquals(ImuMode.INTERNAL_EXTERNAL_ASSIST, onEnable.orElseThrow());
-    assertEquals(4, onEnable.orElseThrow().getModeId());
-    assertTrue(lifecycle.update(true).isEmpty());
-
-    Optional<ImuMode> onDisable = lifecycle.update(false);
-    assertTrue(onDisable.isPresent());
-    assertEquals(ImuMode.EXTERNAL_SEED, onDisable.orElseThrow());
-    assertEquals(1, onDisable.orElseThrow().getModeId());
-  }
+class LimelightScaledTxAndHailoTest {
 
   @Test
   void scaledTxCalibrationAppliesLinearRatioAndFitsGyroDelta() {
-    double ratio = LimelightImuLifecycle.fitGyroToTxRatio(30.6, 30.0).orElseThrow();
+    double ratio = LimelightScaledTx.fitGyroToTxRatio(30.6, 30.0).orElseThrow();
     assertEquals(1.02, ratio, 1e-6);
     ScaledTxCalibration cal = new ScaledTxCalibration(ratio, 0.5);
-    assertEquals(10.2, LimelightImuLifecycle.applyScaledTxDeg(10.5, cal), 1e-6);
-    assertEquals(0.0, LimelightImuLifecycle.applyScaledTxDeg(Double.NaN, cal), 1e-9);
-    assertTrue(LimelightImuLifecycle.fitGyroToTxRatio(10.0, 0.0).isEmpty());
+    assertEquals(10.2, LimelightScaledTx.applyScaledTxDeg(10.5, cal), 1e-6);
+    assertEquals(0.0, LimelightScaledTx.applyScaledTxDeg(Double.NaN, cal), 1e-9);
+    assertTrue(LimelightScaledTx.fitGyroToTxRatio(10.0, 0.0).isEmpty());
   }
 
   @Test
