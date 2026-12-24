@@ -5,6 +5,7 @@ import static org.wpilib.units.Units.DegreesPerSecond;
 import static org.wpilib.units.Units.Inches;
 import static org.wpilib.units.Units.Meters;
 
+import com.limelightvision.IMUMode;
 import com.limelightvision.Limelight;
 import org.photonvision.PhotonCamera;
 import org.wpilib.driverstation.Gamepad;
@@ -207,6 +208,8 @@ public class Robot extends TimedRobot {
     // before it counts as disconnected.
     backLimelight.setThrottle(150);
     backLimelight.withStaleFrameThreshold(5);
+    // Seed the Limelight 4's own IMU from the robot's heading while disabled.
+    backLimelight.setIMUMode(IMUMode.EXTERNAL_SEED_INTERNAL);
   }
 
   @Override
@@ -214,6 +217,8 @@ public class Robot extends TimedRobot {
     // Process every frame while enabled.
     backLimelight.setThrottle(0);
     backLimelight.withStaleFrameThreshold(Limelight.STALE_FRAME_SECONDS);
+    // Use the Limelight 4's own IMU, corrected by the robot's heading, while enabled.
+    backLimelight.setIMUMode(IMUMode.INTERNAL_EXTERNAL_ASSIST);
   }
 
   @Override

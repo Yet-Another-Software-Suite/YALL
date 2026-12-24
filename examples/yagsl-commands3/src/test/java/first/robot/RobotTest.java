@@ -60,6 +60,8 @@ class RobotTest
     assertFalse(estimates.isEmpty(), "no camera saw a tag from the starting pose");
     // The robot is disabled here, so the Limelight 4 skips frames to stay cool.
     assertEquals(150, NetworkTableInstance.getDefault().getTable("limelight-back").getEntry("throttle_set").getDouble(-1));
+    // It is also seeding its own IMU from the robot's heading (mode 1).
+    assertEquals(1, NetworkTableInstance.getDefault().getTable("limelight-back").getEntry("imumode_set").getDouble(-1));
     var truth = robot.swerve.getSimPose();
     for (VisionPoseEstimate estimate : estimates)
     {
