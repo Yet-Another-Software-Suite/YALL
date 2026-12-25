@@ -20,6 +20,7 @@ import org.wpilib.system.Filesystem;
 import org.wpilib.units.measure.Angle;
 import org.wpilib.units.measure.AngularVelocity;
 import org.wpilib.units.measure.Distance;
+import com.limelightvision.IMUMode;
 import com.limelightvision.Limelight;
 import org.photonvision.PhotonCamera;
 import yall.PoseEstimationMode;
@@ -315,6 +316,9 @@ public class SwerveDriveMechanism implements Mechanism
       // So the throttled Limelight isn't reported as disconnected between its processed frames.
       backLimelight.withStaleFrameThreshold(disabled ? LIMELIGHT_THROTTLED_STALE_SECONDS
                                                      : Limelight.STALE_FRAME_SECONDS);
+      // Seed the Limelight 4's own IMU from the robot's heading while disabled, then use that IMU, corrected by
+      // the robot's heading, while enabled.
+      backLimelight.setIMUMode(disabled ? IMUMode.EXTERNAL_SEED_INTERNAL : IMUMode.INTERNAL_EXTERNAL_ASSIST);
       limelightThrottled = disabled;
     }
 
