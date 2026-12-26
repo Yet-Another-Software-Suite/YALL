@@ -6,6 +6,10 @@ on:
         description: "Release version number"
         type: string
         required: true
+
+permissions:
+  contents: read
+
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -16,11 +20,18 @@ jobs:
       releaseVersion: ${{ inputs.releaseVersion }}
       working-directory: ${{github.workspace}}/vendordep
     steps:
+      # The version becomes part of file names, URLs and a git tag.
+      - name: Check the release version
+        run: |
+          if [[ ! "$releaseVersion" =~ ^[0-9A-Za-z][0-9A-Za-z._-]*$ ]]; then
+            echo "::error::The release version may only contain letters, digits, dots, underscores and hyphens."
+            exit 1
+          fi
       # Full history and tags, so the release notes can list the commits since the last release.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
         with:
           distribution: 'temurin'
           java-version: 25
@@ -28,7 +39,7 @@ jobs:
         run: chmod a+x gradlew
         working-directory: ${{env.working-directory}}
       - name: Checkout gh-pages branch
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: gh-pages
           path: ${{ env.working-directory }}/build/maven/
@@ -51,7 +62,7 @@ jobs:
         run: for try in 1 2 3; do ./gradlew publish && exit 0; echo "Attempt $try failed"; [ $try -lt 3 ] && sleep 60; done; exit 1
         working-directory: ${{env.working-directory}}
       - name: Create new vendor JSON
-        run: cp ${{ env.working-directory }}/build/maven/yall.json ${{ env.working-directory }}/build/maven/yall-${{inputs.releaseVersion}}.json
+        run: cp ${{ env.working-directory }}/build/maven/yall.json "${{ env.working-directory }}/build/maven/yall-$releaseVersion.json"
       # Each example zipped as a team would use it: YALL from the vendordep instead of this
       # repository's source. GradleRIO refuses a vendordep for a different WPILib year than the
       # project, so an example on another WPILib version than the vendordep is left out.
@@ -87,7 +98,7 @@ jobs:
       # maven repository and vendordeps/ is where "Install new libraries (offline)" looks.
       - name: Zip the offline install
         run: |
-          TAG="${{ inputs.releaseVersion }}"
+          TAG="$releaseVersion"
           maven="${{ env.working-directory }}/build/maven"
           offline="$RUNNER_TEMP/offline"
           mkdir -p "$offline/maven/yall/YALL-java" "$offline/vendordeps"
@@ -104,14 +115,14 @@ jobs:
           git config --global user.name "thenetworkgrinch"
           git config --global user.email "thenetworkgrinch@users.noreply.github.com"
           git add .
-          git commit -m "Upgrading to ${{ inputs.releaseVersion }}"
+          git commit -m "Upgrading to $releaseVersion"
           git push
         working-directory: ${{ env.working-directory }}/build/maven/
       # Tags the commit this run built. YALL's tags have no "v" prefix (2026.4.22). Re-running a
       # release moves the tag to the new commit.
       - name: Create and push release tag
         run: |
-          TAG="${{ inputs.releaseVersion }}"
+          TAG="$releaseVersion"
           if git ls-remote --exit-code --tags origin "refs/tags/$TAG" > /dev/null 2>&1; then
             echo "Tag $TAG already exists on origin, deleting it before re-creating."
             git push origin ":refs/tags/$TAG"
@@ -126,7 +137,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="${{ inputs.releaseVersion }}"
+          TAG="$releaseVersion"
           REPO_URL="${{ github.server_url }}/${{ github.repository }}"
           # GradleRIO resolves the WPILib home as wpilib/<wpilibYear>, so the vendordep's wpilibYear
           # names the exact folder the offline zip goes into.
@@ -224,7 +235,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="${{ inputs.releaseVersion }}"
+          TAG="$releaseVersion"
           if gh release view "$TAG" > /dev/null 2>&1; then
             echo "Release $TAG already exists, deleting it before re-creating."
             gh release delete "$TAG" --yes
