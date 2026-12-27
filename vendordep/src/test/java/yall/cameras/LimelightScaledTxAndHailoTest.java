@@ -24,7 +24,10 @@ class LimelightScaledTxAndHailoTest {
     assertEquals(1.02, ratio, 1e-6);
     ScaledTxCalibration cal = new ScaledTxCalibration(ratio, 0.5);
     assertEquals(10.2, LimelightScaledTx.applyScaledTxDeg(10.5, cal), 1e-6);
-    assertEquals(0.0, LimelightScaledTx.applyScaledTxDeg(Double.NaN, cal), 1e-9);
+    // A missing tx must not read as a centered target.
+    assertTrue(Double.isNaN(LimelightScaledTx.applyScaledTxDeg(Double.NaN, cal)));
+    assertTrue(
+        Double.isNaN(LimelightScaledTx.applyScaledTxDeg(Double.POSITIVE_INFINITY, cal)));
     assertTrue(LimelightScaledTx.fitGyroToTxRatio(10.0, 0.0).isEmpty());
   }
 

@@ -11,6 +11,11 @@ import java.util.Optional;
 /**
  * Simulated Hailo-8 neural detector {@code rawdetections} packer, parser, and pinhole projector
  * matching Limelight OS's 12-double-per-detection NetworkTables layout.
+ *
+ * <p>The projector gives corners in normalized image coordinates, because it doesn't know the
+ * image size: (0, 0) is the principal point, x runs from -1 at the left edge to 1 at the right, and
+ * y from -1 at the bottom to 1 at the top. Limelight's JSON results give detector corners in pixels
+ * with y down, so convert with the resolution before comparing with a real camera's values.
  */
 public final class HailoRawDetectionSim {
 
@@ -26,7 +31,7 @@ public final class HailoRawDetectionSim {
    * @param txncDeg Horizontal offset from principal pixel in degrees.
    * @param tyncDeg Vertical offset from principal pixel in degrees.
    * @param taPercent Target bounding box area percentage in {@code [0, 100]}.
-   * @param corner0X Top-left normalized X corner.
+   * @param corner0X Top-left normalized X corner. All corners are as the class comment describes.
    * @param corner0Y Top-left normalized Y corner.
    * @param corner1X Top-right normalized X corner.
    * @param corner1Y Top-right normalized Y corner.
@@ -49,7 +54,12 @@ public final class HailoRawDetectionSim {
       double corner3X,
       double corner3Y) {}
 
-  /** Packs detections into the flat Limelight OS {@code rawdetections} double array. */
+  /**
+   * Packs detections into the flat Limelight OS {@code rawdetections} double array.
+   *
+   * @param detections Detections to pack, in order.
+   * @return Twelve doubles per detection.
+   */
   public static double[] toRawDetectionsArray(List<RawDetection> detections) {
     Objects.requireNonNull(detections, "detections");
     double[] out = new double[detections.size() * FIELDS_PER_DETECTION];
@@ -72,16 +82,29 @@ public final class HailoRawDetectionSim {
     return out;
   }
 
-  /** Parses a flat Limelight OS {@code rawdetections} double array into typed detections. */
+  /**
+   * Parses a flat Limelight OS {@code rawdetections} double array into typed detections.
+   *
+   * <p>An array that isn't a whole number of detections gives no detections, as in LimelightHelpers'
+   * {@code getRawDetections}: its entries can't be told apart. A class ID beyond the range of an
+   * {@code int} becomes the nearest {@code int}.
+   *
+   * @param raw The {@code rawdetections} array.
+   * @return The detections, in order.
+   */
   public static List<RawDetection> fromRawDetectionsArray(double[] raw) {
     Objects.requireNonNull(raw, "raw");
+    if (raw.length % FIELDS_PER_DETECTION != 0) {
+      return List.of();
+    }
     int count = raw.length / FIELDS_PER_DETECTION;
     List<RawDetection> list = new ArrayList<>(count);
     for (int i = 0; i < count; i++) {
       int base = i * FIELDS_PER_DETECTION;
       list.add(
           new RawDetection(
-              (int) Math.round(raw[base]),
+              (int)
+                  Math.max(Integer.MIN_VALUE, Math.min(Integer.MAX_VALUE, Math.round(raw[base]))),
               raw[base + 1],
               raw[base + 2],
               raw[base + 3],
@@ -101,15 +124,20 @@ public final class HailoRawDetectionSim {
    * Projects a camera-frame 3D game piece into a simulated Hailo-8 {@link RawDetection} if inside
    * the camera frustum and range.
    *
+   * <p>The piece is seen as a flat disc facing the camera. Only its center is checked against the
+   * frustum, and the corners are not clipped: a piece that is partly out of view has corners beyond
+   * -1 or 1. The range is measured along the camera's forward axis.
+   *
    * @param classId Neural class ID for the game piece.
    * @param forwardMeters Camera-frame +X forward distance in meters.
    * @param leftMeters Camera-frame +Y left offset in meters.
    * @param upMeters Camera-frame +Z up offset in meters.
    * @param objectDiameterMeters Physical diameter of the game piece in meters.
-   * @param horizontalFovDeg Camera horizontal field of view in degrees.
-   * @param verticalFovDeg Camera vertical field of view in degrees.
+   * @param horizontalFovDeg Camera horizontal field of view in degrees, above 0 and under 180.
+   * @param verticalFovDeg Camera vertical field of view in degrees, above 0 and under 180.
    * @param maxRangeMeters Maximum detection range in meters.
-   * @return Simulated {@link RawDetection}, or {@link Optional#empty()} if out of frustum/range.
+   * @return Simulated {@link RawDetection}, or {@link Optional#empty()} if out of frustum/range, or
+   *     if an argument is NaN or outside its range.
    */
   public static Optional<RawDetection> projectCameraFrameTarget(
       int classId,
@@ -124,10 +152,12 @@ public final class HailoRawDetectionSim {
         || !Double.isFinite(leftMeters)
         || !Double.isFinite(upMeters)
         || forwardMeters <= 0.05
+        || Double.isNaN(maxRangeMeters)
         || forwardMeters > maxRangeMeters
+        || !Double.isFinite(objectDiameterMeters)
         || objectDiameterMeters <= 0.0
-        || horizontalFovDeg <= 0.0
-        || verticalFovDeg <= 0.0) {
+        || !(horizontalFovDeg > 0.0 && horizontalFovDeg < 180.0)
+        || !(verticalFovDeg > 0.0 && verticalFovDeg < 180.0)) {
       return Optional.empty();
     }
     // Limelight tx convention: +tx is target to the RIGHT of crosshair (-leftMeters)
@@ -139,11 +169,16 @@ public final class HailoRawDetectionSim {
       return Optional.empty();
     }
 
-    double angularSpanDeg = Math.toDegrees(2.0 * Math.atan2(0.5 * objectDiameterMeters, forwardMeters));
-    double normHalfW = Math.min(1.0, angularSpanDeg / horizontalFovDeg);
-    double normHalfH = Math.min(1.0, angularSpanDeg / verticalFovDeg);
-    double cx = txDeg / halfHfov;
-    double cy = tyDeg / halfVfov;
+    // Pinhole image: a point at angle a from the axis lands tan(a) / tan(fov / 2) of the way from
+    // the center to the edge, and the disc is objectDiameterMeters / forwardMeters wide on the image
+    // plane wherever it is.
+    double tanHalfHfov = Math.tan(Math.toRadians(halfHfov));
+    double tanHalfVfov = Math.tan(Math.toRadians(halfVfov));
+    double halfSpan = 0.5 * objectDiameterMeters / forwardMeters;
+    double normHalfW = Math.min(1.0, halfSpan / tanHalfHfov);
+    double normHalfH = Math.min(1.0, halfSpan / tanHalfVfov);
+    double cx = -leftMeters / forwardMeters / tanHalfHfov;
+    double cy = upMeters / forwardMeters / tanHalfVfov;
     double taPercent = Math.min(100.0, 100.0 * normHalfW * normHalfH);
 
     return Optional.of(

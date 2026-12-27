@@ -9,6 +9,16 @@ import java.util.OptionalDouble;
 /**
  * FRC 2910 {@code scaledTx} calibration: corrects the scale of a Limelight's {@code tx} against the
  * robot's gyro.
+ *
+ * <p>The correction is linear in the angle: {@code (tx - offset) * ratio}. A lens whose focal
+ * length is off scales the tangent of the angle instead, so the exact correction is {@code atan(k *
+ * tan(tx))}. The linear one matches it at the center of the image and drifts toward the edges. For
+ * a ratio within 2 % of 1 the two differ by up to 0.11 degree at 30 degrees and 0.26 degree at 41
+ * degrees, the edge of a Limelight 4's view.
+ *
+ * <p>FRC 2910's public robot code divides {@code tx} by its constant, the change in {@code tx} over
+ * the change in gyro heading. This class multiplies, so {@code gyroToTxScaleRatio} is the
+ * reciprocal of such a constant.
  */
 public final class LimelightScaledTx {
 
@@ -44,13 +54,13 @@ public final class LimelightScaledTx {
    *
    * @param rawTxDeg Raw Limelight horizontal target offset in degrees.
    * @param calibration Linear calibration parameters.
-   * @return Calibrated horizontal offset in degrees, or {@code 0.0} if {@code rawTxDeg} is
-   *     non-finite.
+   * @return Calibrated horizontal offset in degrees, or NaN if {@code rawTxDeg} is non-finite, so
+   *     that a missing reading can't pass for a centered target.
    */
   public static double applyScaledTxDeg(double rawTxDeg, ScaledTxCalibration calibration) {
     Objects.requireNonNull(calibration, "calibration");
     if (!Double.isFinite(rawTxDeg)) {
-      return 0.0;
+      return Double.NaN;
     }
     return (rawTxDeg - calibration.txOffsetDeg()) * calibration.gyroToTxScaleRatio();
   }
@@ -58,6 +68,12 @@ public final class LimelightScaledTx {
   /**
    * Fits a positive linear {@code gyroToTxScaleRatio} from a stationary rotation sweep comparing
    * gyro delta against Limelight {@code tx} delta.
+   *
+   * <p>Use a target that is far away compared with the camera's distance from the robot's center of
+   * rotation. With the camera {@code r} in front of that center and the target {@code d} from it,
+   * turning in place moves {@code tx} by {@code d / (d - r)} times the gyro's change, so the ratio
+   * comes out near {@code 1 - r / d} even with a perfect lens: 0.9 for a camera 0.3 m out and a
+   * target 3 m away. Deltas under 0.001 degree of {@code tx} are refused.
    *
    * @param measuredGyroDeltaDeg Reference gyro heading change in degrees.
    * @param measuredTxDeltaDeg Observed Limelight {@code tx} change in degrees.
