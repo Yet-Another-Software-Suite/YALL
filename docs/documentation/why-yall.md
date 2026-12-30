@@ -26,7 +26,7 @@ Every camera then reads the same way:
 
 ## Simulation for every vendor
 
-Limelight and Synapse have no simulation of their own. YALL simulates every camera with PhotonVision's camera simulation: it works out what each camera would see from where the robot is, with a little noise and delay like a real camera. You can even watch it:
+Limelight has no simulation of its own, and Synapse has its own. YALL simulates every camera the same way, with PhotonVision's camera simulation, so a robot with a mix of cameras runs in one simulated world. It works out what each camera would see from where the robot is, with a little noise and delay like a real camera. You can even watch it:
 
 ![The simulated view of the front camera while the robot drives: AprilTags and the field's outline, a crosshair, and the yaw and pitch of the tag nearest the middle.](.gitbook/assets/simulated-camera-view.gif)
 

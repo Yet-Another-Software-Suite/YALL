@@ -24,7 +24,7 @@ YALL is an open-source vision library for FRC. It reads **PhotonVision**, **Lime
 ## Why YALL?
 
 - **One API for every camera.** Switch cameras, or mix them, without rewriting your vision code.
-- **Test without a robot.** Every camera is simulated from its published specs, even Limelight and Synapse.
+- **Test without a robot.** Every camera is simulated from its published specs, with the same simulation whatever its vendor.
 - **Throws out bad guesses.** A pose filter rejects poses that can't be right, and says how much to trust the rest.
 - **Many cameras, one pose.** Every camera's poses go to your pose estimator, each with its own timestamp and trust.
 - **Nothing hidden.** Each camera maker's own library is still there when you need it.
