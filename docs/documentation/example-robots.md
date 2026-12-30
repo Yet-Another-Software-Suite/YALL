@@ -42,7 +42,7 @@ Clone or download [YALL's repository](https://github.com/Yet-Another-Software-Su
 {% step %}
 ### Simulate it
 
-Run **WPILib: Simulate Robot Code**, or `./gradlew simulateJava` in the example's folder.
+Run **WPILib: Simulate Robot Code**, or `./gradlew run` in the example's folder.
 {% endstep %}
 
 {% step %}

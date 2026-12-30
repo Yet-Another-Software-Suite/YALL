@@ -13,7 +13,7 @@ In simulation both cameras are simulated with PhotonVision's simulator, so the e
 ## Run it
 
 ```
-./gradlew simulateJava
+./gradlew run
 ```
 
 Drive with an Xbox controller on port 0 in teleop. The drive's field (`Mechanisms/swerve/field` in NetworkTables)

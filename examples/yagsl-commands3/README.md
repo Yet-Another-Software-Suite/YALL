@@ -13,7 +13,7 @@ In simulation both cameras are simulated with PhotonVision's simulator, so the e
 ## Run it
 
 ```
-./gradlew simulateJava
+./gradlew run
 ```
 
 Pick a teleop opmode on the driver station and drive with an Xbox controller on port 0. The drive's field
