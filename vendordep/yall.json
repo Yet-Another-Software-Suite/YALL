@@ -2,7 +2,7 @@
     "fileName": "yall.json",
     "name": "YALL",
     "version": "${version}",
-    "wpilibYear": "2027_alpha8",
+    "wpilibYear": "2027_alpha7",
     "uuid": "29aa8c8f-05ae-40aa-96f9-552a5c8a0347",
     "mavenUrls": [
         "https://cdn.yassrobotics.com/"
