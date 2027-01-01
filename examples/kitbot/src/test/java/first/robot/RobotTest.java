@@ -1,10 +1,12 @@
 package first.robot;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 import org.wpilib.hardware.hal.HAL;
 import org.wpilib.math.geometry.Pose2d;
+import org.wpilib.networktables.NetworkTableInstance;
 import org.wpilib.simulation.SimHooks;
 
 /** Vision keeps the pose estimate on the true pose while odometry drifts. */
@@ -20,6 +22,14 @@ class RobotTest {
     SimHooks.pauseTiming();
     try {
       var robot = new Robot();
+      // Disabled, the Limelight 4 seeds its own IMU from the robot's heading (mode 1).
+      var imuMode =
+          NetworkTableInstance.getDefault().getTable("limelight-back").getEntry("imumode_set");
+      robot.disabledInit();
+      assertEquals(1, imuMode.getDouble(-1));
+      // Enabled, it uses its own IMU, corrected by the robot's heading (mode 4).
+      robot.disabledExit();
+      assertEquals(4, imuMode.getDouble(-1));
       // Drive a slow arc for 8 seconds.
       for (int i = 0; i < 400; i++) {
         robot.drive(0.4, 0.15);

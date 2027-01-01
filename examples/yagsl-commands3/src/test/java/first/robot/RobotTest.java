@@ -18,6 +18,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.wpilib.hardware.hal.HAL;
 import org.wpilib.networktables.NetworkTableInstance;
+import org.wpilib.simulation.DriverStationSim;
 import org.wpilib.simulation.SimHooks;
 import yall.results.VisionPoseEstimate;
 
@@ -60,6 +61,8 @@ class RobotTest
     assertFalse(estimates.isEmpty(), "no camera saw a tag from the starting pose");
     // The robot is disabled here, so the Limelight 4 skips frames to stay cool.
     assertEquals(150, NetworkTableInstance.getDefault().getTable("limelight-back").getEntry("throttle_set").getDouble(-1));
+    // It is also seeding its own IMU from the robot's heading (mode 1).
+    assertEquals(1, NetworkTableInstance.getDefault().getTable("limelight-back").getEntry("imumode_set").getDouble(-1));
     var truth = robot.swerve.getSimPose();
     for (VisionPoseEstimate estimate : estimates)
     {
@@ -68,5 +71,12 @@ class RobotTest
     }
     double drift = robot.swerve.getPose().getTranslation().getDistance(truth.getTranslation());
     assertTrue(drift < 0.3, "the pose estimate is " + drift + " m from the simulated robot");
+
+    // Once enabled, the Limelight 4 uses its own IMU, corrected by the robot's heading (mode 4).
+    DriverStationSim.setDsAttached(true);
+    DriverStationSim.setEnabled(true);
+    DriverStationSim.notifyNewData();
+    robot.robotPeriodic();
+    assertEquals(4, NetworkTableInstance.getDefault().getTable("limelight-back").getEntry("imumode_set").getDouble(-1));
   }
 }

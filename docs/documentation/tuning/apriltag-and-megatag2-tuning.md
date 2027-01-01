@@ -63,10 +63,12 @@ public void disabledInit() {
 }
 
 @Override
-public void teleopInit() {
+public void disabledExit() {
     limelight.setIMUMode(IMUMode.INTERNAL_EXTERNAL_ASSIST);
 }
 ```
+
+`disabledExit()` runs whenever the robot is enabled, so autonomous gets the assist mode as well as teleop. The examples switch the same way.
 
 ### Complementary filter alpha
 
