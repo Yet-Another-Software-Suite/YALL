@@ -11,7 +11,7 @@ processes every frame again when the robot is enabled (`disabledInit()` and `dis
 ## Run it
 
 ```
-./gradlew simulateJava
+./gradlew run
 ```
 
 Drive with a gamepad on port 0 in teleop. The Field widget (`Field` in NetworkTables) shows:
