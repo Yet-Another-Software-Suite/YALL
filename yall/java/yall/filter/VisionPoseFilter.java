@@ -8,6 +8,7 @@ import static org.wpilib.units.Units.Seconds;
 
 import java.util.Collections;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -18,6 +19,7 @@ import java.util.function.Predicate;
 import java.util.function.Supplier;
 import org.wpilib.fields.Field;
 import org.wpilib.math.geometry.Pose2d;
+import org.wpilib.math.geometry.Pose3d;
 import org.wpilib.math.linalg.Matrix;
 import org.wpilib.math.linalg.VecBuilder;
 import org.wpilib.math.numbers.N1;
@@ -69,9 +71,9 @@ import yall.results.VisionPoseEstimate;
  * <p>Add your own checks with {@link #withCustomCheck(String, Predicate)}. Each has a name, which is
  * the rejection reason and the name its rejections are counted under in {@link PoseFilterStats}.
  *
- * <p>Estimates that used no tags are always rejected by {@link #check}. Pose sources that don't use
- * tags, such as a QuestNav headset, are checked with {@link #checkWithoutTags} instead, which runs
- * only the checks that don't need tags.
+ * <p>Estimates that used no tags or report duplicate tag IDs in a single frame are always rejected
+ * by {@link #check}. Pose sources that don't use tags, such as a QuestNav headset, are checked with
+ * {@link #checkWithoutTags} instead, which runs only the checks that don't need tags.
  *
  * <p>Accepted estimates get standard deviations that grow with the square of the tag distance:
  * {@code base * (1 + distance² / distanceDivisor)}, with a smaller base for multi-tag estimates. See
@@ -91,6 +93,7 @@ public class VisionPoseFilter {
   private Optional<Supplier<Pose2d>> currentPose = Optional.empty();
   private Optional<Distance> maxDistanceFromPose = Optional.empty();
   private static final int YAW_RATE_RING_CAPACITY = 64;
+  private static final boolean WPILIB_FIELD_CENTER_ORIGIN = hasFieldCenterOrigin();
 
   private Optional<Double> minSingleTagAreaPercent = Optional.empty();
   private Optional<Time> yawRateWindowHalf = Optional.empty();
@@ -707,6 +710,9 @@ public class VisionPoseFilter {
     if (tags == 0) {
       return Optional.of("no tags");
     }
+    if (hasDuplicateTagIds(estimate.tagIds())) {
+      return Optional.of("duplicate tag IDs");
+    }
     if (preEnable) {
       if (tags < preEnableMinTagCount) {
         return Optional.of("too few tags");
@@ -769,6 +775,126 @@ public class VisionPoseFilter {
     return checkPoseJumpAndCustom(estimate, isPreEnableAlignmentActive());
   }
 
+  /** Whether a single camera frame reported the same AprilTag ID more than once. */
+  private static boolean hasDuplicateTagIds(List<Integer> tagIds) {
+    int count = tagIds.size();
+    if (count < 2) {
+      return false;
+    }
+    for (int i = 0; i < count; i++) {
+      int id = tagIds.get(i);
+      for (int j = i + 1; j < count; j++) {
+        if (id == tagIds.get(j)) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  private static boolean hasFieldCenterOrigin() {
+    for (var origin : Field.OriginPosition.values()) {
+      if ("FIELD_CENTER".equals(origin.name())) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /**
+   * Whether the pose lies inside the field rectangle (expanded by {@code margin}), accounting for
+   * {@link Field#getOrigin()} under both {@code FIELD_CENTER} ({@code [-L/2, +L/2] x [-W/2, +W/2]})
+   * and {@code BLUE_WALL}/{@code RED_WALL} ({@code [0, L] x [0, W]}) field layouts.
+   */
+  private static boolean isWithinFieldBounds(Pose3d pose, Field field, double margin) {
+    double length = field.getFieldLength();
+    double width = field.getFieldWidth();
+    if (!Double.isFinite(length) || !Double.isFinite(width) || length < 0.0 || width < 0.0) {
+      return false;
+    }
+    double nativeX = pose.getX();
+    double nativeY = pose.getY();
+    Pose3d origin = field.getOrigin();
+    if (origin != null && !Pose3d.ZERO.equals(origin)) {
+      var rotation = origin.getRotation();
+      double yaw = rotation != null ? rotation.getZ() : 0.0;
+      double cos = Math.cos(yaw);
+      double sin = Math.sin(yaw);
+      if (Math.abs(sin) < 1e-12) {
+        sin = 0.0;
+        cos = Math.copySign(1.0, cos);
+      } else if (Math.abs(cos) < 1e-12) {
+        cos = 0.0;
+        sin = Math.copySign(1.0, sin);
+      }
+      double x = nativeX;
+      double y = nativeY;
+      nativeX = origin.getX() + x * cos - y * sin;
+      nativeY = origin.getY() + x * sin + y * cos;
+    }
+    double minX;
+    double maxX;
+    double minY;
+    double maxY;
+    if (isNativeFieldCentered(field, length, width)) {
+      minX = -length * 0.5;
+      maxX = length * 0.5;
+      minY = -width * 0.5;
+      maxY = width * 0.5;
+    } else {
+      minX = 0.0;
+      maxX = length;
+      minY = 0.0;
+      maxY = width;
+    }
+    return nativeX >= minX - margin
+        && nativeX <= maxX + margin
+        && nativeY >= minY - margin
+        && nativeY <= maxY + margin;
+  }
+
+  private static boolean isNativeFieldCentered(Field field, double length, double width) {
+    // Read field.tags directly rather than field.getTags() to avoid per-frame List.copyOf
+    // allocations when Field was deserialized from JSON with a mutable ArrayList.
+    var tags = field.tags;
+    if (tags != null && !tags.isEmpty()) {
+      double tolX = Math.min(0.5, 0.1 * length);
+      double tolY = Math.min(0.5, 0.1 * width);
+      double negThresholdX = -tolX;
+      double negThresholdY = -tolY;
+      double posThresholdX = length * 0.5 + tolX;
+      double posThresholdY = width * 0.5 + tolY;
+      boolean hasNegativeTag = false;
+      boolean hasPastHalfTag = false;
+      for (int i = 0, n = tags.size(); i < n; i++) {
+        var tag = tags.get(i);
+        if (tag == null || tag.getPose() == null) {
+          continue;
+        }
+        var translation = tag.getPose().getTranslation();
+        double x = translation.getX();
+        double y = translation.getY();
+        if (x < negThresholdX || y < negThresholdY) {
+          hasNegativeTag = true;
+        }
+        if (x > posThresholdX || y > posThresholdY) {
+          hasPastHalfTag = true;
+        }
+      }
+      if (hasNegativeTag && !hasPastHalfTag) {
+        return true;
+      }
+      if (hasPastHalfTag && !hasNegativeTag) {
+        return false;
+      }
+    }
+    Pose3d origin = field.getOrigin();
+    if (origin != null && (origin.getX() < -0.25 * length || origin.getY() < -0.25 * width)) {
+      return true;
+    }
+    return WPILIB_FIELD_CENTER_ORIGIN;
+  }
+
   /** Whether the estimate's timestamp and every part of its pose are finite (not NaN or infinite). */
   private static boolean isFinite(VisionPoseEstimate estimate) {
     var pose = estimate.pose();
@@ -796,10 +922,7 @@ public class VisionPoseFilter {
     }
     if (fieldBoundsMargin.isPresent() && field != null) {
       double margin = fieldBoundsMargin.get().in(Meters);
-      if (pose.getX() < -margin
-          || pose.getY() < -margin
-          || pose.getX() > field.getFieldLength() + margin
-          || pose.getY() > field.getFieldWidth() + margin) {
+      if (!isWithinFieldBounds(pose, field, margin)) {
         return Optional.of("off the field");
       }
     }
